@@ -391,36 +391,64 @@
     },
   };
 
-  // 6. Form validation UX. An error fires before touch, then a check appears after blur.
+  // 6. Form validation UX. The same form under :invalid and :user-invalid: the first cries
+  // wolf on load, the second waits until the field is touched and then cleared.
   SC['form-validation'] = {
-    dur: 6.2,
+    dur: 6.4,
     width: 380,
-    label: 'A form shows an error before anyone touches a field, then the error clears and a green check appears after the field loses focus.',
+    label: 'Two forms side by side. The invalid one shows a required error on load. The user-invalid one stays quiet, shows the error only after typing and blurring, then turns green when the email is fixed.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const err = T < 0 ? 0 : E.back(seg(T, 0.6, 1.0)) * (1 - E.soft(seg(T, 2.2, 2.6)));
-      const filled = T < 0 ? 0 : seg(T, 1.8, 2.3) * fade;
-      const check = T < 0 ? 0 : E.back(seg(T, 2.8, 3.2)) * fade;
+      const early = T < 0 ? 0 : E.back(seg(T, 0.6, 1.0)) * fade;
+      const typeK = T < 0 ? 0 : seg(T, 1.3, 2.0);
+      const blurErr = T < 0 ? 0 : E.back(seg(T, 2.2, 2.5)) * (1 - seg(T, 3.2, 3.4));
+      const fixK = T < 0 ? 0 : seg(T, 3.0, 3.5);
+      const okK = T < 0 ? 0 : E.back(seg(T, 3.6, 3.9)) * fade;
 
-      // form
-      box(g, -55, -172, 165, 127, C.paper, 6);
-      text(g, 'Sign up', 27, -156, 10, INK);
-      const fields = [-142, -112, -82];
-      fields.forEach((fy, i) => {
-        box(g, -40, fy, 135, 18, i === 1 && filled > 0.5 ? C.sky : C.paper, 3);
-        if (i === 1 && filled > 0.2) {
-          words(g, -32, fy + 11, 70 * filled, 12, C.muted, 2);
-        }
-      });
-      if (err > 0) {
-        bubble(g, 118, -106, 'required', err, { tail: -26, size: 8.5, fill: '#fdecec', stroke: RED, ink: RED });
+      const LW = -178, RW = 10;
+      const W = 168;
+
+      function fieldRow(x, y, w, label, value, state) {
+        rr(g, x, y, w, 16, 3);
+        inkFill(g, state === 1 ? '#fdecec' : state === 2 ? '#e8f6ee' : C.paper, 1.4, state === 1 ? RED : state === 2 ? C.greenInk : C.faint);
+        text(g, value || label, x + 6, y + 11, 7.5, value ? C.ink : C.faint, 'left');
       }
-      tickBadge(g, 104, -103, check, 8);
 
-      sparks(g, 104, -103, T < 0 ? 0 : seg(T, 2.8, 3.2) * fade, 12, 5);
+      function formWindow(x0, title, email, emailState, statusK, ok) {
+        win(g, x0, -178, W, 150, title);
+        const x = x0 + 10;
+        text(g, 'Sign up', x + 50, -156, 9, C.ink);
+        fieldRow(x, -148, 100, 'name', 'Ada', 0);
+        fieldRow(x, -122, 100, 'email', email, emailState);
+        fieldRow(x, -96, 100, 'password', '••••••', 0);
+        box(g, x, -72, 100, 16, C.chip, 3);
+        text(g, 'Create account', x + 50, -61, 7.5, C.muted);
+        if (statusK > 0) {
+          pill(g, x + 122, -114, 'required', '#fdecec', RED, 7);
+        }
+        if (ok > 0) {
+          tickBadge(g, x + 122, -114, ok, 8);
+        }
+      }
+
+      const leftEmail = '';
+      const typed = 'abc'.slice(0, Math.round(typeK * 3));
+      const rightEmail = typed + (fixK > 0 ? '@mail.co'.slice(0, Math.round(fixK * 8)) : '');
+
+      formWindow(LW, ':invalid', leftEmail, early > 0.5 ? 1 : 0, early, 0);
+      formWindow(RW, ':user-invalid', rightEmail, blurErr > 0.5 ? 1 : okK > 0.5 ? 2 : 0, blurErr, okK);
+
+      // captions
+      const cap = T < 0 ? 1 : fade;
+      g.save();
+      g.globalAlpha *= cap;
+      text(g, 'error on load', LW + W / 2, -12, 8.5, RED);
+      text(g, 'error after blur', RW + W / 2, -12, 8.5, C.muted);
+      g.restore();
     },
   };
+
 
   // 7. Never run out of ideas. Turn the valve, the well refills.
   SC['ideas'] = {
