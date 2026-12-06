@@ -5,7 +5,7 @@
   const R = window.RIG;
   const {
     C, E, P, mix, legs, walkSeg, fig, inkFill, rr, ln, text, seg, breathe, pulse, lp,
-    sparks, tickBadge, tick, bubble, words, pill, arrow, arcArrow, circle, poly, plane, floatText,
+    sparks, tickBadge, tick, bubble, words, pill, arrow, arcArrow, circle, poly, plane, floatText, win, term,
   } = R;
 
   const INK = '#141414';
@@ -42,88 +42,130 @@
     });
   }
 
-  // 1. TUI vs CLI. One control on the left, a full panel on the right.
+  // 1. TUI vs CLI. The same repository task in both interfaces: the CLI takes a typed command and
+  // prints text, the TUI shows the same information as panels navigated with keys.
   SC['tui-vs-cli'] = {
-    dur: 6.4,
+    dur: 6.6,
     width: 380,
-    label: 'A figure presses one button on a CLI bench, then points at a full panel of buttons on a TUI bench.',
+    label: 'A CLI terminal receives a typed git status command and prints its text output, while a TUI shows the same repository as panels navigated with keys.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const t = S.t;
-      const X = -130;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const press = T < 0 ? 0 : E.soft(seg(T, 0.7, 1.1)) * (1 - E.soft(seg(T, 1.3, 1.6)));
-      const point = T < 0 ? 0 : E.soft(seg(T, 2.0, 2.4)) * (1 - E.soft(seg(T, 2.7, 3.0)));
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.4, 3.8)) * (1 - E.soft(seg(T, 4.4, 4.8)));
-      const lit = T < 0 ? 0 : seg(T, 1.1, 1.35) * fade;
-      const all = T < 0 ? 0 : seg(T, 2.6, 2.95) * fade;
+      const fade = T < 0 ? 0 : 1 - seg(T, this.dur - 0.5, this.dur);
+      const typeK = T < 0 ? 0 : seg(T, 0.5, 1.3);
+      const outK = T < 0 ? 0 : seg(T, 1.3, 2.3);
+      const navK = T < 0 ? 0 : seg(T, 2.2, 4.0);
 
-      let pose = breathe(P({ hF: [12, -60], hB: [-4, -52] }), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: lp([-100, -76], X, 0, 1), hB: [-4, -54], head: [8, -114], chest: [2, -88] }), press);
-        pose = mix(pose, P({ hF: [40, -98], hB: [-4, -54], head: [10, -116], chest: [2, -88] }), point);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
+      // Two windows, same size, one per interface.
+      const LW = { x: -178, y: -178, w: 168, h: 150 };
+      const RW = { x: 10, y: -178, w: 168, h: 150 };
+
+      term(g, LW.x, LW.y, LW.w, LW.h, 'CLI');
+      win(g, RW.x, RW.y, RW.w, RW.h, 'TUI');
+
+      // CLI: a prompt that types, a cursor, then a text stream.
+      const cmd = 'git status';
+      const shown = cmd.slice(0, Math.round(typeK * cmd.length));
+      const promptX = LW.x + 10;
+      const promptY = LW.y + 30;
+      text(g, '$ ' + shown, promptX, promptY, 8.5, '#e6e6e6', 'left');
+      const caret = pulse(t, 1.1, 0, 0.55);
+      if (caret > 0.35) {
+        const cx = promptX + 10 + shown.length * 4.35;
+        g.fillStyle = '#e6e6e6';
+        g.fillRect(cx, promptY - 7.5, 4, 9);
       }
-      pose = legs(pose, 0, 0, { arms: false });
 
-      bench(g, -170, 170, -58);
-      box(g, -120, -92, 40, 34, C.chip);
-      text(g, 'CLI', -100, -100, 8.5, C.muted);
-      const btn = lit;
-      circle(g, -100, -76, 7);
-      inkFill(g, btn > 0.5 ? C.green : C.paper, 1.6, btn > 0.5 ? C.greenInk : C.ink);
-      tick(g, -100, -76, lit, 0.7, C.greenInk);
-
-      box(g, 45, -112, 110, 54, C.chip);
-      text(g, 'TUI', 100, -120, 8.5, C.muted);
-      const cells = [
-        [68, -94], [100, -94], [132, -94],
-        [68, -70], [100, -70], [132, -70],
+      const lines = [
+        ['On branch main', '#cfcfcf'],
+        ['Changes not staged for commit:', '#cfcfcf'],
+        ['  modified: index.md', '#e8c07d'],
+        ['  modified: about.md', '#e8c07d'],
+        ['no changes added to commit', '#8f8f8f'],
       ];
-      cells.forEach(([cx, cy], i) => {
-        circle(g, cx, cy, 5.5);
-        inkFill(g, all > 0.5 ? C.green : C.paper, 1.4, all > 0.5 ? C.greenInk : C.ink);
-        if (all > 0.5 && i === 1) {
-          tick(g, cx, cy, all, 0.55, C.greenInk);
+      lines.forEach(([s, col], i) => {
+        const k = seg(outK, i * 0.13, i * 0.13 + 0.35) * fade;
+        if (k > 0) {
+          g.save();
+          g.globalAlpha *= k;
+          text(g, s, LW.x + 10, LW.y + 47 + i * 13, 7.8, col, 'left');
+          g.restore();
         }
       });
 
-      fig(g, pose, X, 0, { wave: S.wave, wt: S.wt });
-      bubble(g, X + 18, -124, 'one tool', press, { tail: -8, size: 8.5 });
-      bubble(g, X + 24, -124, 'all tools', point, { tail: -10, size: 8.5 });
-      sparks(g, -100, -76, T < 0 ? 0 : seg(T, 1.1, 1.5) * fade, 10, 5);
-      tickBadge(g, 140, -100, all, 7);
+      // TUI: the same repository as a panel layout.
+      const px = RW.x + 6;
+      const py = RW.y + 21;
+      const sideW = 52;
+      const mainX = px + sideW + 4;
+      const mainW = RW.w - sideW - 16;
+      const paneH = 104;
+
+      // sidebar
+      box(g, px, py, sideW, paneH, C.paper, 2);
+      text(g, 'files', px + sideW / 2, py + 11, 7.5, C.muted);
+      ln(g, px, py + 15, px + sideW, py + 15, 1, C.faint);
+      const rows = [
+        ['M', 'index.md'],
+        ['M', 'about.md'],
+      ];
+      const sel = T < 0 ? 0 : navK * (rows.length - 1);
+      rows.forEach(([tag, name], i) => {
+        const ry = py + 30 + i * 16;
+        const near = 1 - Math.min(1, Math.abs(sel - i));
+        if (near > 0) {
+          g.save();
+          g.globalAlpha *= 0.14 * near * (T < 0 ? 1 : 1);
+          g.fillStyle = C.ink;
+          g.fillRect(px + 2, ry - 9, sideW - 4, 13);
+          g.restore();
+        }
+        text(g, tag, px + 7, ry, 7.5, C.amber, 'left');
+        text(g, name, px + 16, ry, 7.5, C.ink, 'left');
+      });
+
+      // main pane, content depends on the selected file
+      box(g, mainX, py, mainW, paneH, C.paper, 2);
+      text(g, sel < 0.5 ? 'index.md' : 'about.md', mainX + mainW / 2, py + 11, 7.5, C.muted);
+      ln(g, mainX, py + 15, mainX + mainW, py + 15, 1, C.faint);
+      for (let i = 0; i < 5; i++) {
+        const y = py + 26 + i * 11;
+        const add = (i + (sel < 0.5 ? 0 : 2)) % 3 !== 0;
+        g.fillStyle = add ? C.green : C.red;
+        g.fillRect(mainX + 5, y - 5, mainW - 10, 7);
+        ln(g, mainX + 8, y - 1.5, mainX + mainW - 8 - ((i * 17) % 24), y - 1.5, 1.2, add ? C.greenInk : C.redInk);
+      }
+
+      // status bar
+      box(g, px, py + paneH + 4, RW.w - 16, 15, C.chip, 2);
+      text(g, 'main', px + 8, py + paneH + 14, 7, C.ink, 'left');
+      text(g, '2 modified', px + sideW + 8, py + paneH + 14, 7, C.muted, 'left');
+      text(g, '↑↓ move   enter open', px + RW.w - 28, py + paneH + 14, 7, C.muted, 'right');
+
+      // captions under each window
+      const capA = T < 0 ? 1 : fade;
+      g.save();
+      g.globalAlpha *= capA;
+      text(g, 'type the command', LW.x + LW.w / 2, -12, 8.5, C.muted);
+      text(g, 'pick from panels', RW.x + RW.w / 2, -12, 8.5, C.muted);
+      g.restore();
     },
   };
+
 
   // 2. AI-ready docs. Clip a machine-readable tag to the page, a robot reads it.
   SC['ai-ready-docs'] = {
     dur: 6.4,
     width: 380,
-    label: 'A figure clips an llms.txt tag to a documentation page, and a robot reader scans the page.',
+    label: 'An llms.txt tag appears on a documentation page, and a robot reader scans the page.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const t = S.t;
-      const X = -72;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const clip = T < 0 ? 0 : E.soft(seg(T, 0.8, 1.2)) * (1 - E.soft(seg(T, 1.4, 1.7)));
       const tagK = T < 0 ? 0 : E.back(seg(T, 1.2, 1.6)) * fade;
       const glow = T < 0 ? 0 : seg(T, 1.6, 2.2) * fade;
       const scan = T < 0 ? 0 : seg(T, 2.0, 3.0) * fade;
       const done = T < 0 ? 0 : seg(T, 3.2, 3.5) * fade;
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.5, 3.8)) * (1 - E.soft(seg(T, 4.4, 4.8)));
-
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: lp([-48, -100], X, 0, 1), hB: [-4, -54], head: [8, -114], chest: [2, -88] }), clip);
-        pose = mix(pose, P({ hF: [42, -104], hB: [-4, -54], head: [12, -116], chest: [3, -88] }), done);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, 0, 0, { arms: false });
 
       // page on an easel
       box(g, -55, -168, 100, 126, C.paper, 5);
@@ -148,7 +190,6 @@
       }
 
       const botPose = P({ hF: [16, -88], hB: [-4, -52], head: [-6, -116] });
-      fig(g, pose, X, 0, { wave: S.wave, wt: S.wt });
       const J = robot(g, 112, botPose, glow, done > 0.5, pulse(t, 4.3, 1.2, 0.16) > 0.5);
 
       // scan beam from the robot to the page
@@ -173,27 +214,14 @@
   SC['searchapi'] = {
     dur: 6.6,
     width: 380,
-    label: 'Result cards fall from two search funnels onto a scale, while a figure times the run and the scale tips toward SearchApi.',
+    label: 'Result cards fall from two search funnels onto a scale, the stopwatch times the run, and the scale tips toward SearchApi.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const X = 148;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const drop = T < 0 ? 0 : seg(T, 0.8, 1.7);
       const sweep = T < 0 ? 0 : seg(T, 1.0, 2.6) * fade;
       const tip = T < 0 ? 0 : E.soft(seg(T, 2.0, 2.8)) * fade;
       const done = T < 0 ? 0 : seg(T, 3.0, 3.3) * fade;
-      const point = T < 0 ? 0 : E.soft(seg(T, 2.6, 3.0)) * (1 - E.soft(seg(T, 3.2, 3.5)));
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.6, 3.9)) * (1 - E.soft(seg(T, 4.6, 5.0)));
-
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: [40, -100], hB: [-4, -54], head: [10, -116] }), point);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, 0, 0, { arms: false });
 
       // funnels
       function funnel(cx, name) {
@@ -242,9 +270,7 @@
       circle(g, 26, -104, 1.6);
       inkFill(g, INK, 0.8);
 
-      fig(g, pose, X, 0, { sx: -1 });
       tickBadge(g, panL[0], panL[1] + 4, done, 7);
-      bubble(g, X - 20, -124, 'timed', point, { tail: 8, size: 8.5 });
       sparks(g, panL[0], panL[1] + 4, T < 0 ? 0 : seg(T, 3.0, 3.4) * fade, 14, 6);
     },
   };
@@ -253,27 +279,13 @@
   SC['revealing-module'] = {
     dur: 6.2,
     width: 380,
-    label: 'A figure turns a handle on a box, the outside label changes to one, but the value behind the glass stays at zero.',
+    label: 'A handle on a box turns, the outside label changes to one, but the value behind the glass stays at zero.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const X = -60;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const turn = T < 0 ? 0 : E.soft(seg(T, 0.8, 1.3)) * (1 - E.soft(seg(T, 1.5, 1.8)));
       const flip = T < 0 ? 0 : seg(T, 1.5, 2.0) * fade;
       const stale = T < 0 ? 0 : seg(T, 2.2, 2.6) * fade;
-      const point = T < 0 ? 0 : E.soft(seg(T, 2.8, 3.2)) * (1 - E.soft(seg(T, 3.5, 3.8)));
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.9, 4.2)) * (1 - E.soft(seg(T, 4.8, 5.1)));
-
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: lp([-30, -88], X, 0, 1), hB: [-4, -54], head: [8, -114], chest: [2, -88] }), turn);
-        pose = mix(pose, P({ hF: [40, -96], hB: [-4, -54], head: [10, -116], chest: [2, -88] }), point);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, 0, 0, { arms: false });
 
       // box with a glass window
       box(g, -35, -150, 100, 95, C.paper, 5);
@@ -298,9 +310,6 @@
         pill(g, 58, -66, 'stale', '#fdecec', RED, 7.5);
       }
 
-      fig(g, pose, X, 0, { wave: S.wave, wt: S.wt });
-      bubble(g, X + 16, -124, '0 inside', point, { tail: -8, size: 8.5 });
-      bubble(g, X + 12, -124, 'turned', turn, { tail: -6, size: 8.5 });
       tickBadge(g, 58, -146, flip, 7);
     },
   };
@@ -386,26 +395,13 @@
   SC['form-validation'] = {
     dur: 6.2,
     width: 380,
-    label: 'A figure points at a form, an error appears before anyone touches a field, then the error clears and a green check appears after the field loses focus.',
+    label: 'A form shows an error before anyone touches a field, then the error clears and a green check appears after the field loses focus.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const X = -100;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const err = T < 0 ? 0 : E.back(seg(T, 0.6, 1.0)) * (1 - E.soft(seg(T, 2.2, 2.6)));
-      const point = T < 0 ? 0 : E.soft(seg(T, 1.2, 1.6)) * (1 - E.soft(seg(T, 1.9, 2.2)));
       const filled = T < 0 ? 0 : seg(T, 1.8, 2.3) * fade;
       const check = T < 0 ? 0 : E.back(seg(T, 2.8, 3.2)) * fade;
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.5, 3.8)) * (1 - E.soft(seg(T, 4.4, 4.8)));
-
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: [42, -98], hB: [-4, -54], head: [10, -116], chest: [2, -88] }), point);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, 0, 0, { arms: false });
 
       // form
       box(g, -55, -172, 165, 127, C.paper, 6);
@@ -422,9 +418,6 @@
       }
       tickBadge(g, 104, -103, check, 8);
 
-      fig(g, pose, X, 0, { wave: S.wave, wt: S.wt });
-      bubble(g, X + 14, -124, 'too early', err, { tail: -6, size: 8.5 });
-      bubble(g, X + 16, -124, 'after blur', check, { tail: -6, size: 8.5 });
       sparks(g, 104, -103, T < 0 ? 0 : seg(T, 2.8, 3.2) * fade, 12, 5);
     },
   };
@@ -433,26 +426,14 @@
   SC['ideas'] = {
     dur: 6.4,
     width: 380,
-    label: 'A figure turns a valve fed by a stack of notes, water flows, a basin fills, and an idea bulb lights up.',
+    label: 'A valve fed by a stack of notes turns, water flows, a basin fills, and an idea bulb lights up.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const X = 2;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const turn = T < 0 ? 0 : E.soft(seg(T, 0.8, 1.4)) * (1 - E.soft(seg(T, 1.6, 1.9)));
       const flow = T < 0 ? 0 : seg(T, 1.4, 2.2) * fade;
       const fill = T < 0 ? 0 : seg(T, 1.4, 2.8) * fade;
       const bulb = T < 0 ? 0 : E.back(seg(T, 2.8, 3.3)) * fade;
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.6, 3.9)) * (1 - E.soft(seg(T, 4.6, 5.0)));
-
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        pose = mix(pose, P({ hF: lp([30, -88], X, 0, 1), hB: [-4, -54], head: [8, -114], chest: [2, -88] }), turn);
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, 0, 0, { arms: false });
 
       // note stack feeding the pipe
       for (let i = 0; i < 4; i++) {
@@ -529,9 +510,6 @@
         g.restore();
       }
 
-      fig(g, pose, X, 0, { wave: S.wave, wt: S.wt });
-      bubble(g, X + 12, -124, 'refill', turn, { tail: -4, size: 8.5 });
-      bubble(g, X + 18, -124, 'new idea', bulb, { tail: -8, size: 8.5 });
       sparks(g, 85, -172, T < 0 ? 0 : seg(T, 2.8, 3.3) * fade, 14, 6);
     },
   };
@@ -623,29 +601,14 @@
   SC['arcium'] = {
     dur: 6.4,
     width: 380,
-    label: 'A figure drops a question into a vault slot, the vault returns an encrypted answer card to a doctor, and the input stays locked.',
+    label: 'A question slides into a vault slot, the vault returns an encrypted answer card to a doctor, and the input stays locked.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const insert = T < 0 ? 0 : seg(T, 1.0, 1.6);
-      const reach = T < 0 ? 0 : E.soft(seg(T, 0.9, 1.3)) * (1 - E.soft(seg(T, 1.6, 1.9)));
       const glow = T < 0 ? 0 : seg(T, 1.6, 2.4) * fade;
       const out = T < 0 ? 0 : seg(T, 2.4, 3.0) * fade;
       const done = T < 0 ? 0 : seg(T, 3.4, 3.7) * fade;
-
-      let x = -72, gait = { ph: 0, amp: 0 };
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        const ws = T < 3.8 ? walkSeg(T, 0.4, 0.9, -72, -38) : walkSeg(T, 3.8, 4.6, -38, -72);
-        x = ws.x;
-        gait = T < 3.8 ? ws : { ...ws, ph: -ws.ph };
-        pose = mix(pose, P({ hF: lp([-14, -98], x, 0, 1), hB: [-4, -54], head: [8, -114], chest: [2, -88] }), reach);
-        pose = mix(pose, P({ hF: [40, -100], hB: [-4, -54], head: [10, -116] }), E.soft(seg(T, 2.6, 3.0)) * (1 - E.soft(seg(T, 3.2, 3.5))));
-      }
-      pose = legs(pose, gait.ph, gait.amp, { arms: false, stride: gait.stride });
 
       // vault with a round door
       box(g, -20, -168, 105, 118, C.chip, 6);
@@ -681,24 +644,24 @@
         text(g, 'answer', cx, -69, 7, C.greenInk);
       }
 
-      fig(g, pose, x, 0, {
-        held: (gg, J) => {
-          if (insert < 0.92) {
-            const h = J.W(J.handF);
-            box(gg, h[0] - 9, h[1] - 6, 18, 12, C.butterSoft, 2);
-            text(gg, '?', h[0], h[1] + 3, 9, C.umber);
-          }
-        },
-      });
-      text(g, 'you', x, 16, 8, C.muted);
+      // the question card slides into the vault slot
+      if (insert < 1) {
+        const k = E.soft(insert);
+        const cx = -120 + 100 * k;
+        g.save();
+        g.globalAlpha *= 1 - seg(insert, 0.8, 1);
+        box(g, cx - 9, -104, 18, 12, C.butterSoft, 2);
+        text(g, '?', cx, -95, 9, C.umber);
+        g.restore();
+      }
 
-      // the question sits in the slot after the hand leaves
+      // the question sits in the slot after it enters
       if (insert >= 0.92) {
         box(g, -19, -101, 7, 6, C.butterSoft, 1.5);
       }
 
       tickBadge(g, 148, -140, done, 7);
-      bubble(g, x + 16, -124, 'sealed', glow, { tail: -6, size: 8.5 });
+      bubble(g, 126, -108, 'sealed', glow, { tail: 0, size: 8.5 });
       sparks(g, 32, -110, T < 0 ? 0 : seg(T, 1.6, 2.2) * fade, 16, 6);
     },
   };
