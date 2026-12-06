@@ -54,7 +54,7 @@ export function StickScene({ scene, play = "view", className, height = 230 }: St
   }, []);
 
   return (
-    <div className={className} style={{ height }}>
+    <div className={className} style={{ height, backgroundColor: "#fff" }}>
       <stick-scene play={play} scene={scene} style={{ height: "100%" }} />
     </div>
   );
