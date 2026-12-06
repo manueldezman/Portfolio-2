@@ -26,14 +26,14 @@ export default function Home() {
       <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-start">
         <div>
           <div className="flex items-center gap-3">
-            <Heading className="whitespace-nowrap" level={1}>
+            <Heading level={1}>
               AbdulGaniy Adeleke.
             </Heading>
             <AudioToggle />
           </div>
           <RotatingRoles />
 
-          <div className="mt-8 space-y-6 text-base leading-8 text-[var(--muted)]">
+          <div className="mt-8 space-y-6 text-body-lg text-[var(--muted)]">
             <p>
               I create developer resources that help both humans and AI
               agents understand and use technical products effectively:
@@ -143,7 +143,7 @@ export default function Home() {
             ].map((item) => (
               <li className="w-max" key={item.href}>
                 <Link
-                  className="link-ring font-mono text-[var(--text)]"
+                  className="link-ring font-mono text-label-lg text-[var(--text)]"
                   href={item.href}
                 >
                   <span aria-hidden="true">[&nbsp;</span>
