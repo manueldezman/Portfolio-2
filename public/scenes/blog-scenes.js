@@ -153,62 +153,152 @@
   };
 
 
-  // 2. AI-ready docs. Clip a machine-readable tag to the page, a robot reads it.
+  // 2. AI-ready docs, following the storyboard: the doc catches the eye, the agent slides in,
+  // its eyes scan the marked line, the information flows into the agent, and it understands.
   SC['ai-ready-docs'] = {
-    dur: 6.4,
+    dur: 5.2,
     width: 380,
-    label: 'An llms.txt tag appears on a documentation page, and a robot reader scans the page.',
+    label: 'A documentation page marks an important line, an agent slides in, scans that line, pulls the information into itself, and understands it.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const t = S.t;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const tagK = T < 0 ? 0 : E.back(seg(T, 1.2, 1.6)) * fade;
-      const glow = T < 0 ? 0 : seg(T, 1.6, 2.2) * fade;
-      const scan = T < 0 ? 0 : seg(T, 2.0, 3.0) * fade;
-      const done = T < 0 ? 0 : seg(T, 3.2, 3.5) * fade;
+      const out = T < 0 ? 0 : 1 - seg(T, this.dur - 0.5, this.dur);
+      const focus = T < 0 ? 0 : E.soft(seg(T, 0.0, 0.9)) * out;
+      const agent = T < 0 ? 0 : E.soft(seg(T, 1.0, 1.8));
+      const scan = T < 0 ? 0 : seg(T, 2.0, 2.7) * out;
+      const info = T < 0 ? 0 : seg(T, 3.0, 3.9) * out;
+      const done = T < 0 ? 0 : E.back(seg(T, 4.0, 4.4)) * out;
 
-      // page on an easel
-      box(g, -55, -168, 100, 126, C.paper, 5);
-      standEasel(g, -55, 45, -42);
-      text(g, 'docs page', -5, -154, 8.5, C.muted);
-      words(g, -45, -138, 78, 2, '#d6d6d6', 2);
-      words(g, -45, -128, 60, 9, '#d6d6d6', 2);
-      box(g, -45, -120, 54, 20, '#2b2b2b', 3);
-      words(g, -40, -113, 42, 4, '#9a9a9a', 1.8);
-      words(g, -45, -90, 72, 6, '#c9c9c9', 2);
-      words(g, -45, -80, 50, 7, '#c9c9c9', 2);
-      ln(g, -45, -68, -15, -68, 2, BLUE);
-      ln(g, -45, -60, 5, -60, 2, BLUE);
+      const ax = -100 - 60 * (1 - agent);
+      const targetY = -120;
 
-      // tag clipped to the page corner
-      if (tagK > 0) {
+      // the page, drawn as a real docs interface
+      win(g, 8, -178, 150, 146, 'docs.example');
+
+      // sidebar
+      text(g, 'Docs', 18, -150, 8, C.ink, 'left');
+      ['Overview', 'Guides', 'Agents', 'API'].forEach((s, i) => {
+        const y = -134 + i * 14;
+        if (i === 2) {
+          g.fillStyle = 'rgba(23,21,18,0.08)';
+          g.fillRect(14, y - 8, 38, 11);
+        }
+        text(g, s, 18, y, 6.5, i === 2 ? C.ink : C.muted, 'left');
+      });
+      ln(g, 56, -160, 56, -42, 1, C.faint);
+
+      // main column
+      text(g, 'Guides / Agents', 62, -152, 6, C.muted, 'left');
+      text(g, 'Agent-ready docs', 62, -140, 8.5, C.ink, 'left');
+      ln(g, 62, -130, 142, -130, 2, '#d6d6d6');
+
+      // the line worth reading
+      if (focus > 0) {
         g.save();
-        g.translate(-48, -104);
-        g.scale(tagK, tagK);
-        pill(g, 0, 0, 'llms.txt', C.butterSoft, C.umber, 8);
-        g.restore();
-      }
-
-      const botPose = P({ hF: [16, -88], hB: [-4, -52], head: [-6, -116] });
-      const J = robot(g, 112, botPose, glow, done > 0.5, pulse(t, 4.3, 1.2, 0.16) > 0.5);
-
-      // scan beam from the robot to the page
-      if (scan > 0) {
-        g.save();
-        g.globalAlpha *= 0.55 * (1 - seg(scan, 0.9, 1));
-        g.strokeStyle = '#d97757';
-        g.lineWidth = 2;
-        g.setLineDash([4, 5]);
-        g.beginPath();
-        g.moveTo(J.w.head[0] - 6, J.w.head[1] + 2);
-        g.lineTo(40, -112);
+        g.globalAlpha *= focus;
+        rr(g, 60, targetY - 5, 86, 10, 2);
+        g.fillStyle = 'rgba(253, 230, 138, 0.55)';
+        g.fill();
+        g.strokeStyle = C.amber;
+        g.lineWidth = 1.4;
         g.stroke();
         g.restore();
       }
-      tickBadge(g, 40, -150, done, 7);
-      bubble(g, 130, -128, 'reads it', glow, { tail: -12, size: 8.5 });
+      ln(g, 62, targetY, 124, targetY, 2, '#b8b0a4');
+
+      // code block
+      rr(g, 62, -110, 86, 27, 3);
+      inkFill(g, '#2b2b2b', 1.2);
+      ln(g, 67, -101, 122, -101, 1.6, '#8f8f8f');
+      ln(g, 67, -93, 108, -93, 1.6, '#8f8f8f');
+
+      // package tabs
+      ['npm', 'pnpm', 'yarn'].forEach((s, i) => {
+        const tx = 62 + i * 26;
+        rr(g, tx, -76, 22, 11, 2);
+        inkFill(g, i === 0 ? C.butterSoft : C.paper, 1, i === 0 ? C.umber : C.faint);
+        text(g, s, tx + 11, -68, 6, i === 0 ? C.umber : C.muted);
+      });
+
+      // footer chips
+      pill(g, 78, -50, 'llms.txt', C.chip, C.muted, 6);
+      pill(g, 118, -50, 'markdown', C.chip, C.muted, 6);
+
+      // the agent
+      function agentRobot(x, k, glowK, happy) {
+        if (k <= 0) {
+          return;
+        }
+        g.save();
+        g.globalAlpha *= k;
+        g.fillStyle = 'rgba(0,0,0,0.08)';
+        g.beginPath();
+        g.ellipse(x, 1.2, 30, 3, 0, 0, Math.PI * 2);
+        g.fill();
+        if (glowK > 0) {
+          g.save();
+          g.globalAlpha *= 0.4 * glowK;
+          circle(g, x, -112, 32 + 8 * glowK);
+          inkFill(g, C.butter, 0);
+          g.restore();
+        }
+        // body
+        rr(g, x - 15, -84, 30, 16, 8);
+        inkFill(g, C.paper, 1.6);
+        // head
+        rr(g, x - 25, -132, 50, 42, 9);
+        inkFill(g, happy ? '#e8f6ee' : C.paper, 1.8, happy ? C.greenInk : C.ink);
+        // antenna
+        ln(g, x, -132, x, -143, 2);
+        circle(g, x, -146, 4);
+        inkFill(g, glowK > 0.5 ? C.amber : C.paper, 1.6);
+        // eyes and mouth
+        circle(g, x - 10, -114, 3.2);
+        inkFill(g, glowK > 0.5 ? C.amber : C.ink, 1);
+        circle(g, x + 10, -114, 3.2);
+        inkFill(g, glowK > 0.5 ? C.amber : C.ink, 1);
+        ln(g, x - 6, -102, x + 6, -102, 1.6, C.faint);
+        g.restore();
+      }
+      agentRobot(ax, agent, info, done > 0.5);
+      if (agent > 0) {
+        text(g, 'agent', ax, 16, 8, C.muted);
+      }
+
+      // eyes scan the marked line
+      if (scan > 0) {
+        const ex = ax + 26 + (44 - ax - 26) * scan;
+        const ey = -114 + (targetY - 1 + 114) * scan;
+        g.save();
+        g.globalAlpha *= 0.7 * scan;
+        g.strokeStyle = C.amber;
+        g.lineWidth = 1.8;
+        g.setLineDash([4, 5]);
+        g.beginPath();
+        g.moveTo(ax + 26, -114);
+        g.lineTo(ex, ey);
+        g.stroke();
+        g.restore();
+      }
+
+      // the information comes back with the agent
+      for (let i = 0; i < 3; i++) {
+        const k = E.soft(seg(info, i * 0.16, 0.55 + i * 0.16));
+        if (k > 0 && k < 1) {
+          const dx = 44 + (ax + 30 - 44) * k;
+          const dy = targetY - 1 + (-114 - (targetY - 1)) * k;
+          circle(g, dx, dy, 2.6);
+          inkFill(g, C.amber, 1);
+        }
+      }
+
+      // understood
+      if (done > 0) {
+        tickBadge(g, ax + 36, -142, done, 8);
+      }
     },
   };
+
 
   // 3. SearchApi benchmark. Two funnels, a stopwatch, a scale that tips.
   SC['searchapi'] = {
