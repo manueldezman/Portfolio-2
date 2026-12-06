@@ -478,59 +478,80 @@
   };
 
   // 6. Form validation UX. The same form under :invalid and :user-invalid: the first cries
-  // wolf on load, the second waits until the field is touched and then cleared.
+  // wolf on load, the second waits until the field is touched, then clears when it is fixed.
   SC['form-validation'] = {
-    dur: 6.4,
+    dur: 6.2,
     width: 380,
     label: 'Two forms side by side. The invalid one shows a required error on load. The user-invalid one stays quiet, shows the error only after typing and blurring, then turns green when the email is fixed.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const early = T < 0 ? 0 : E.back(seg(T, 0.6, 1.0)) * fade;
-      const typeK = T < 0 ? 0 : seg(T, 1.3, 2.0);
-      const blurErr = T < 0 ? 0 : E.back(seg(T, 2.2, 2.5)) * (1 - seg(T, 3.2, 3.4));
-      const fixK = T < 0 ? 0 : seg(T, 3.0, 3.5);
-      const okK = T < 0 ? 0 : E.back(seg(T, 3.6, 3.9)) * fade;
+      const early = T < 0 ? 0 : E.back(seg(T, 0.5, 0.9)) * fade;
+      const typeK = T < 0 ? 0 : seg(T, 1.1, 1.9);
+      const blurErr = T < 0 ? 0 : E.back(seg(T, 2.0, 2.3)) * (1 - seg(T, 3.0, 3.2));
+      const fixK = T < 0 ? 0 : seg(T, 2.8, 3.4);
+      const okK = T < 0 ? 0 : E.back(seg(T, 3.5, 3.8)) * fade;
 
-      const LW = -178, RW = 10;
-      const W = 168;
+      const LW = -178;
+      const RW = 10;
 
-      function fieldRow(x, y, w, label, value, state) {
+      function field(x, y, w, value, state, typed, ok) {
         rr(g, x, y, w, 16, 3);
-        inkFill(g, state === 1 ? '#fdecec' : state === 2 ? '#e8f6ee' : C.paper, 1.4, state === 1 ? RED : state === 2 ? C.greenInk : C.faint);
-        text(g, value || label, x + 6, y + 11, 7.5, value ? C.ink : C.faint, 'left');
+        inkFill(
+          g,
+          state === 1 ? '#fdecec' : state === 2 ? '#e8f6ee' : C.paper,
+          1.4,
+          state === 1 ? RED : state === 2 ? C.greenInk : C.faint,
+        );
+        text(g, value, x + 6, y + 11, 7, typed ? C.ink : C.faint, 'left');
+        if (state === 1) {
+          text(g, '!', x + w - 9, y + 12, 8, RED);
+        }
+        if (state === 2) {
+          tick(g, x + w - 10, y + 8, ok, 0.8, C.greenInk);
+        }
       }
 
-      function formWindow(x0, title, email, emailState, statusK, ok) {
-        win(g, x0, -178, W, 150, title);
+      function form(x0, title, email, errK, ok, typed) {
+        win(g, x0, -180, 168, 156, title);
         const x = x0 + 10;
-        text(g, 'Sign up', x + 50, -156, 9, C.ink);
-        fieldRow(x, -148, 100, 'name', 'Ada', 0);
-        fieldRow(x, -122, 100, 'email', email, emailState);
-        fieldRow(x, -96, 100, 'password', '••••••', 0);
-        box(g, x, -72, 100, 16, C.chip, 3);
-        text(g, 'Create account', x + 50, -61, 7.5, C.muted);
-        if (statusK > 0) {
-          pill(g, x + 122, -114, 'required', '#fdecec', RED, 7);
+        box(g, x, -162, 148, 128, C.paper, 6);
+        text(g, 'Create account', x + 74, -150, 8.5, C.ink);
+
+        text(g, 'Name', x + 8, -138, 6.5, C.muted, 'left');
+        field(x + 8, -134, 132, 'Ada Lovelace', 0, true, 0);
+
+        text(g, 'Email', x + 8, -112, 6.5, C.muted, 'left');
+        field(x + 8, -108, 132, email || 'you@example.com', errK > 0.5 ? 1 : ok > 0.5 ? 2 : 0, typed, ok);
+
+        if (errK > 0.05) {
+          g.save();
+          g.globalAlpha *= errK;
+          circle(g, x + 12, -89, 2);
+          inkFill(g, RED, 0);
+          text(g, 'Enter a valid email', x + 18, -86, 6.5, RED, 'left');
+          g.restore();
         }
-        if (ok > 0) {
-          tickBadge(g, x + 122, -114, ok, 8);
-        }
+
+        text(g, 'Password', x + 8, -76, 6.5, C.muted, 'left');
+        field(x + 8, -72, 132, '••••••••', 0, true, 0);
+
+        rr(g, x + 8, -50, 132, 15, 3);
+        inkFill(g, C.ink, 0);
+        text(g, 'Create account', x + 74, -40, 7, C.paper);
       }
 
-      const leftEmail = '';
-      const typed = 'abc'.slice(0, Math.round(typeK * 3));
-      const rightEmail = typed + (fixK > 0 ? '@mail.co'.slice(0, Math.round(fixK * 8)) : '');
+      const typedEmail = 'ada@'.slice(0, Math.round(typeK * 4));
+      const fixedEmail = typedEmail + 'mail.co'.slice(0, Math.round(fixK * 7));
 
-      formWindow(LW, ':invalid', leftEmail, early > 0.5 ? 1 : 0, early, 0);
-      formWindow(RW, ':user-invalid', rightEmail, blurErr > 0.5 ? 1 : okK > 0.5 ? 2 : 0, blurErr, okK);
+      form(LW, ':invalid', '', early, 0, false);
+      form(RW, ':user-invalid', fixedEmail, blurErr, okK, true);
 
-      // captions
       const cap = T < 0 ? 1 : fade;
       g.save();
       g.globalAlpha *= cap;
-      text(g, 'error on load', LW + W / 2, -12, 8.5, RED);
-      text(g, 'error after blur', RW + W / 2, -12, 8.5, C.muted);
+      text(g, 'error on load', LW + 84, -10, 8.5, RED);
+      text(g, 'error after blur', RW + 84, -10, 8.5, C.muted);
       g.restore();
     },
   };
