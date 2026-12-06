@@ -480,20 +480,22 @@
   // 6. Form validation UX. The same form under :invalid and :user-invalid: the first cries
   // wolf on load, the second waits until the field is touched, then clears when it is fixed.
   SC['form-validation'] = {
-    dur: 6.2,
+    dur: 6.6,
     width: 380,
-    label: 'Two forms side by side. The invalid one shows a required error on load. The user-invalid one stays quiet, shows the error only after typing and blurring, then turns green when the email is fixed.',
+    label: 'The invalid form shows a required error on load. An arrow points to the same form done right: it stays quiet, shows the error only after the user interacts with the field, then turns green when the email is fixed.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const early = T < 0 ? 0 : E.back(seg(T, 0.5, 0.9)) * fade;
-      const typeK = T < 0 ? 0 : seg(T, 1.1, 1.9);
-      const blurErr = T < 0 ? 0 : E.back(seg(T, 2.0, 2.3)) * (1 - seg(T, 3.0, 3.2));
-      const fixK = T < 0 ? 0 : seg(T, 2.8, 3.4);
-      const okK = T < 0 ? 0 : E.back(seg(T, 3.5, 3.8)) * fade;
+      const early = T < 0 ? 0 : E.back(seg(T, 0.4, 0.8)) * fade;
+      const handover = T < 0 ? 0 : E.soft(seg(T, 0.9, 1.5)) * (1 - seg(T, this.dur - 0.5, this.dur));
+      const typeK = T < 0 ? 0 : seg(T, 1.6, 2.3);
+      const blurErr = T < 0 ? 0 : E.back(seg(T, 2.4, 2.7)) * (1 - seg(T, 3.5, 3.7));
+      const fixK = T < 0 ? 0 : seg(T, 3.3, 3.9);
+      const okK = T < 0 ? 0 : E.back(seg(T, 4.0, 4.3)) * fade;
 
       const LW = -178;
-      const RW = 10;
+      const RW = 28;
+      const W = 150;
 
       function field(x, y, w, value, state, typed, ok) {
         rr(g, x, y, w, 16, 3);
@@ -513,16 +515,16 @@
       }
 
       function form(x0, title, email, errK, ok, typed) {
-        win(g, x0, -180, 168, 156, title);
+        win(g, x0, -180, W, 156, title);
         const x = x0 + 10;
-        box(g, x, -162, 148, 128, C.paper, 6);
-        text(g, 'Create account', x + 74, -150, 8.5, C.ink);
+        box(g, x, -162, W - 20, 128, C.paper, 6);
+        text(g, 'Create account', x + (W - 20) / 2, -150, 8.5, C.ink);
 
         text(g, 'Name', x + 8, -138, 6.5, C.muted, 'left');
-        field(x + 8, -134, 132, 'Ada Lovelace', 0, true, 0);
+        field(x + 8, -134, W - 36, 'Ada Lovelace', 0, true, 0);
 
         text(g, 'Email', x + 8, -112, 6.5, C.muted, 'left');
-        field(x + 8, -108, 132, email || 'you@example.com', errK > 0.5 ? 1 : ok > 0.5 ? 2 : 0, typed, ok);
+        field(x + 8, -108, W - 36, email || 'you@example.com', errK > 0.5 ? 1 : ok > 0.5 ? 2 : 0, typed, ok);
 
         if (errK > 0.05) {
           g.save();
@@ -534,24 +536,34 @@
         }
 
         text(g, 'Password', x + 8, -76, 6.5, C.muted, 'left');
-        field(x + 8, -72, 132, '••••••••', 0, true, 0);
+        field(x + 8, -72, W - 36, '••••••••', 0, true, 0);
 
-        rr(g, x + 8, -50, 132, 15, 3);
+        rr(g, x + 8, -50, W - 36, 15, 3);
         inkFill(g, C.ink, 0);
-        text(g, 'Create account', x + 74, -40, 7, C.paper);
+        text(g, 'Create account', x + (W - 20) / 2, -40, 7, C.paper);
       }
 
       const typedEmail = 'ada@'.slice(0, Math.round(typeK * 4));
       const fixedEmail = typedEmail + 'mail.co'.slice(0, Math.round(fixK * 7));
 
       form(LW, ':invalid', '', early, 0, false);
+
+      // the better form waits its turn, dimmed, until the handover
+      g.save();
+      g.globalAlpha *= 0.32 + 0.68 * handover;
       form(RW, ':user-invalid', fixedEmail, blurErr, okK, true);
+      g.restore();
+
+      // the handover from the problem form to the better one
+      if (handover > 0) {
+        arrow(g, [[-24, -100], [24, -100]], { lw: 2, col: C.muted, head: 7, k: handover });
+      }
 
       const cap = T < 0 ? 1 : fade;
       g.save();
       g.globalAlpha *= cap;
-      text(g, 'error on load', LW + 84, -10, 8.5, RED);
-      text(g, 'error after blur', RW + 84, -10, 8.5, C.muted);
+      text(g, 'error on load', LW + W / 2, -10, 8.5, RED);
+      text(g, 'error after interaction', RW + W / 2, -10, 8.5, C.muted);
       g.restore();
     },
   };
