@@ -113,7 +113,8 @@ export type DeveloperCommunityEntry =
 
 export const apiDocumentationItems: PortfolioItem[] = [
   {
-    title: "Hookline docs: a documentation pipeline",
+    title:
+      "Built an AI-assisted documentation pipeline that drafts docs updates as product code changes, while a human reviews the changes",
     description:
       "A docs-as-code pipeline on Docusaurus: Vale, codespell, front matter, code example, and link checks in CI, plus Markdown twins and llms.txt for AI agents.",
     href: "https://github.com/manueldezman/hookline-docs#hookline-docs-a-documentation-pipeline",
