@@ -1,54 +1,50 @@
-import Link from "next/link";
 import type { OpenSourceRepository } from "@/content/portfolio";
 
-const contributionTitleClass =
-  "link-ring inline text-left underline decoration-[var(--rule-soft)] underline-offset-4 transition-colors duration-150 group-hover:text-[var(--accent)]";
+function anchorId(repository: string): string {
+  return repository.replace("/", "-").toLowerCase();
+}
 
 export function OpenSourceContributions({ repositories }: { repositories: OpenSourceRepository[] }) {
   return (
-    <div className="mt-4 space-y-7">
+    <div className="mt-4 space-y-2">
       {repositories.map((repository) => {
-        const repositoryId = repository.repository.replace("/", "-").toLowerCase();
+        const count = repository.prs.length;
 
         return (
-          <div className="scroll-mt-28" id={repositoryId} key={repository.repository}>
-            <ul className="space-y-7 pl-8 list-disc">
-              {repository.contributions.map((contribution) => (
-                <li className="group" key={`${repository.repository}-${contribution.title}`}>
-                  <h3 className="text-sm font-semibold leading-7 text-[var(--text)]">
-                    {contribution.href ? (
-                      contribution.href.startsWith("/") ? (
-                        <Link className={contributionTitleClass} href={contribution.href}>
-                          {contribution.title}
-                        </Link>
-                      ) : (
-                        <a
-                          className={contributionTitleClass}
-                          href={contribution.href}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          {contribution.title}
-                        </a>
-                      )
-                    ) : contribution.slug ? (
-                      <Link className={contributionTitleClass} href={`/portfolio/${contribution.slug}/`}>
-                        {contribution.title}
-                      </Link>
-                    ) : (
-                      <span className={contributionTitleClass}>{contribution.title}</span>
-                    )}{" "}
-                    <span className="font-normal text-[var(--muted)]">— {repository.organization}</span>
-                  </h3>
+          <details
+            className="group scroll-mt-28 border-b border-[var(--rule-soft)] pb-3"
+            key={repository.repository}
+          >
+            <summary
+              className="flex cursor-pointer list-none items-baseline gap-2 py-2 font-semibold leading-7 text-[var(--text)] marker:hidden [&::-webkit-details-marker]:hidden"
+              id={anchorId(repository.repository)}
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block text-[var(--muted)] transition-transform duration-150 group-open:rotate-90"
+              >
+                ▸
+              </span>
+              <span className="link-ring underline decoration-[var(--rule-soft)] underline-offset-4">
+                {`Contributed ${count} PR${count === 1 ? "" : "s"} to ${repository.repository}`}
+              </span>
+            </summary>
+            <ul className="mt-1 space-y-2 pl-6">
+              {repository.prs.map((pr) => (
+                <li className="leading-7" key={pr.href}>
+                  <a
+                    className="link-ring font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
+                    href={pr.href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {pr.title}
+                  </a>
+                  <span className="text-[var(--muted)]"> · {pr.status}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 pl-8 text-sm leading-7 text-[var(--muted)]">
-              {`${repository.prLinks.length} merged PR${
-                repository.prLinks.length === 1 ? "" : "s"
-              } to this repository`}
-            </p>
-          </div>
+          </details>
         );
       })}
     </div>

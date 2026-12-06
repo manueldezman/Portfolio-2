@@ -1,16 +1,14 @@
 import type { StaticImageData } from "next/image";
 import {
   apiDocumentationItems,
+  articleItems,
   communityEvent,
   developerCommunityEntries,
-  openSourceRepositories,
-  tutorialItems,
   type AgentReadiness,
   type ArticleNote,
   type CommunityActivity,
   type CommunityEvent,
   type CommunityProofImage,
-  type OpenSourceContributionImage,
 } from "@/content/portfolio";
 
 export type DetailLink = { href: string; label: string; status?: string };
@@ -30,18 +28,6 @@ export type PortfolioDetail =
       href: string;
       kind: "article";
       note: ArticleNote;
-      slug: string;
-      summary: string;
-      title: string;
-    }
-  | {
-      image?: OpenSourceContributionImage;
-      kind: "contribution";
-      links: DetailLink[];
-      otherLinks: DetailLink[];
-      problem: string;
-      contribution: string;
-      impact: string;
       slug: string;
       summary: string;
       title: string;
@@ -126,7 +112,7 @@ export const portfolioDetails: PortfolioDetail[] = [
         ]
       : [],
   ),
-  ...tutorialItems.flatMap((item): PortfolioDetail[] =>
+  ...articleItems.flatMap((item): PortfolioDetail[] =>
     item.slug && item.articleNote
       ? [
           {
@@ -139,28 +125,6 @@ export const portfolioDetails: PortfolioDetail[] = [
           },
         ]
       : [],
-  ),
-  ...openSourceRepositories.flatMap((repository) =>
-    repository.contributions.flatMap((contribution): PortfolioDetail[] => {
-      if (!contribution.slug) {
-        return [];
-      }
-      const usedHrefs = new Set(contribution.links.map((link) => link.href));
-      return [
-        {
-          kind: "contribution",
-          slug: contribution.slug,
-          title: contribution.title,
-          summary: `Contribution to ${repository.organization}.`,
-          problem: contribution.problem,
-          contribution: contribution.contribution,
-          impact: contribution.impact,
-          image: contribution.image,
-          links: contribution.links,
-          otherLinks: repository.prLinks.filter((link) => !usedHrefs.has(link.href)),
-        },
-      ];
-    }),
   ),
   ...developerCommunityEntries.flatMap((entry): PortfolioDetail[] => {
     if (entry.kind === "activity") {

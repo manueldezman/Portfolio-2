@@ -618,3 +618,65 @@ body::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Portfolio section pills: a native radio group driving CSS panels, no JS. */
+.portfolio-filter > input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.portfolio-filter > label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.portfolio-filter > label:hover {
+  color: var(--text);
+  border-color: var(--rule);
+}
+
+.portfolio-filter > input[type="radio"]:checked + label {
+  color: var(--text);
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  font-weight: 700;
+}
+
+.portfolio-filter > input[type="radio"]:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.portfolio-filter > .portfolio-panel {
+  display: none;
+}
+
+#pf-all:checked ~ .portfolio-panel {
+  display: block;
+}
+
+#pf-articles:checked ~ .portfolio-panel[data-section="articles"],
+#pf-documentation:checked ~ .portfolio-panel[data-section="documentation"],
+#pf-tooling:checked ~ .portfolio-panel[data-section="tooling"],
+#pf-videos:checked ~ .portfolio-panel[data-section="videos"],
+#pf-open-source:checked ~ .portfolio-panel[data-section="open-source"],
+#pf-community:checked ~ .portfolio-panel[data-section="community"] {
+  display: block;
+}

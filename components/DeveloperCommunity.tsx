@@ -11,7 +11,7 @@ export function DeveloperCommunity({ entries }: DeveloperCommunityProps) {
       <ul className="space-y-3 pl-8 list-disc">
         {entries.map((entry) => {
           const title = entry.kind === "activity" ? entry.activity.title : entry.event.title;
-          const label = entry.kind === "activity" ? entry.activity.label : entry.event.label;
+          const meta = entry.kind === "activity" ? entry.activity.meta : entry.event.meta;
           const slug = entry.kind === "activity" ? entry.activity.slug : entry.event.slug;
 
           return (
@@ -26,7 +26,7 @@ export function DeveloperCommunity({ entries }: DeveloperCommunityProps) {
               ) : (
                 <span className="font-semibold text-[var(--text)]">{title}</span>
               )}
-              <span className="text-[var(--muted)]"> — {label}</span>
+              {meta ? <span className="text-[var(--muted)]"> — {meta}</span> : null}
             </li>
           );
         })}

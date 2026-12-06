@@ -9,7 +9,6 @@ import type { DetailField, DetailImage, DetailLink, PortfolioDetail } from "@/co
 const kindLabels: Record<PortfolioDetail["kind"], string> = {
   readiness: "API documentation",
   article: "Tutorial",
-  contribution: "Open-source contribution",
   activity: "Developer community",
   event: "Developer community",
 };
@@ -175,32 +174,6 @@ export function PortfolioDetailPage({ detail }: { detail: PortfolioDetail }) {
               </ol>
               <RichText className="mt-4 leading-7 text-[var(--muted)]" text={detail.note.processNote} />
             </Section>
-          </>
-        ) : null}
-
-        {detail.kind === "contribution" ? (
-          <>
-            <Section title="Problem">
-              <RichText className="mt-2 leading-7 text-[var(--muted)]" text={detail.problem} />
-            </Section>
-            <Section title="Contribution">
-              <RichText className="mt-2 leading-7 text-[var(--muted)]" text={detail.contribution} />
-            </Section>
-            <Section title="Impact">
-              <RichText className="mt-2 leading-7 text-[var(--muted)]" text={detail.impact} />
-            </Section>
-            {detail.image ? (
-              <Figure image={{ alt: detail.image.alt, caption: detail.image.caption, image: detail.image.image }} />
-            ) : null}
-            <Section title="Links for this contribution">
-              <LinkList links={detail.links} />
-            </Section>
-            {detail.otherLinks.length > 0 ? (
-              <section className="border-t border-[var(--rule-soft)] pt-8">
-                <Heading level={2}>Other contributions to this repository</Heading>
-                <LinkList links={detail.otherLinks} />
-              </section>
-            ) : null}
           </>
         ) : null}
 

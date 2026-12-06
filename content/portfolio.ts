@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import apiDocsScorecardImage from "@/images/portfolio/empay-afdocs-scorecard.png";
-import intuitionLlmsBeforeAfterImage from "@/images/portfolio/intuition-llms-before-after.png";
 import cohortAnnouncementImage from "@/images/community/kodespot-cohort-2-announcement.png";
 import cohortStudentThreadImage from "@/images/community/kodespot-cohort-2-student-thread.png";
 import eventFeedbackImage from "@/images/community/techie-soiree-feedback.jpg";
@@ -13,7 +12,6 @@ export type PortfolioItem = {
   title: string;
   description: string;
   href: string;
-  source: string;
   slug?: string;
   caseStudySlug?: string;
   articleNote?: ArticleNote;
@@ -35,9 +33,15 @@ export type ArticleNote = {
   processNote: string;
 };
 
-export type ExplainerPlaylistNote = {
-  text: string;
-  playlists: Array<{ label: string; href: string }>;
+export type PortfolioVideo = {
+  title: string;
+  href: string;
+};
+
+export type PortfolioPlaylist = {
+  title: string;
+  href: string;
+  videos: PortfolioVideo[];
 };
 
 export type PortfolioCaseStudy = {
@@ -50,34 +54,15 @@ export type PortfolioCaseStudy = {
   sections: Array<{ id: string; label: string; body: string }>;
 };
 
-export type OpenSourceContributionLink = {
-  label: string;
+export type OpenSourcePullRequest = {
+  title: string;
   href: string;
   status: string;
 };
 
-export type OpenSourceContributionImage = {
-  alt: string;
-  caption: string;
-  image: StaticImageData;
-};
-
-export type OpenSourceContribution = {
-  title: string;
-  slug?: string;
-  problem: string;
-  contribution: string;
-  impact: string;
-  href?: string;
-  image?: OpenSourceContributionImage;
-  links: OpenSourceContributionLink[];
-};
-
 export type OpenSourceRepository = {
   repository: string;
-  organization: string;
-  prLinks: OpenSourceContributionLink[];
-  contributions: OpenSourceContribution[];
+  prs: OpenSourcePullRequest[];
 };
 
 export type CommunityActivityField = {
@@ -88,7 +73,7 @@ export type CommunityActivityField = {
 export type CommunityActivity = {
   title: string;
   slug?: string;
-  label: string;
+  meta?: string;
   detail: string;
   fields: CommunityActivityField[];
   images?: CommunityProofImage[];
@@ -105,7 +90,7 @@ export type CommunityProofImage = {
 export type CommunityEvent = {
   title: string;
   slug?: string;
-  label: string;
+  meta?: string;
   fields: CommunityActivityField[];
   proofLinks: Array<{ label: string; href: string }>;
   images: CommunityProofImage[];
@@ -127,7 +112,6 @@ export const apiDocumentationItems: PortfolioItem[] = [
     description:
       "OpenAPI 3.1 and Mintlify documentation for the EmPay HRMS product, scored 99/100 on the AFDocs agent-friendly docs check.",
     href: "https://empay-sample.mintlify.site/product-overview",
-    source: "Mintlify",
     readiness: {
       image: {
         alt: "Terminal output of an AFDocs agent-friendly docs scorecard showing an overall score of 99 out of 100 for empay-sample.mintlify.app",
@@ -162,36 +146,25 @@ export const apiDocumentationItems: PortfolioItem[] = [
     description:
       "A docs-as-code pipeline on Docusaurus: Vale, codespell, front matter, code example, and link checks in CI, plus Markdown twins and llms.txt for AI agents.",
     href: "https://github.com/manueldezman/hookline-docs#hookline-docs-a-documentation-pipeline",
-    source: "Docusaurus",
     caseStudySlug: "hookline-docs-pipeline",
   },
 ];
 
 export const developerToolItems: PortfolioItem[] = [
-  // Unlisted: GitHub README Generator card pulled until its issues are fixed. Restore this block to re-list it.
-  // {
-  //   title: "GitHub README Generator",
-  //   description: "A developer tool for generating structured GitHub documentation from repository details.",
-  //   href: "https://github-docs-generator.vercel.app/",
-  //   source: "Live demo",
-  //   caseStudySlug: "github-readme-generator",
-  // },
   {
     title: "botchain skills and MCP",
     description: "A toolkit for building BOT Chain skills and Model Context Protocol integrations.",
     href: "https://github.com/manueldezman/botchain-init-toolkit/tree/main",
-    source: "GitHub",
     caseStudySlug: "botchain-skills-and-mcp",
   },
 ];
 
-export const tutorialItems: PortfolioItem[] = [
+export const articleItems: PortfolioItem[] = [
   {
     title: "How to make technical documentation AI-ready: prevent information loss in Markdown",
     slug: "ai-ready-documentation-information-loss",
     description: "Covers Markdown practices that make developer documentation easier for AI systems to consume.",
     href: "https://hackmamba.io/technical-documentation/how-to-make-technical-documentation-ai-ready-with-markdown/",
-    source: "Hackmamba",
     articleNote: {
       why: "I noticed tab components kept vanishing in the AI-facing Markdown representations of three documentation sites I examined, which impacted the correctness of the answers the agents gave me. I traced the root cause in each case and found they arose from decisions made during the conversion process, so I wrote this article to help documentation teams avoid those issues.",
       audience: "Documentation engineers and teams",
@@ -211,267 +184,171 @@ export const tutorialItems: PortfolioItem[] = [
     title: "How to Fix CORS Errors in Your Frontend App Using a Proxy Server",
     description: "Guides developers through diagnosing failed browser requests and fixing them with a proxy server.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
-    source: "Hashnode",
   },
   {
     title: "How to Fix Form Validation UX: Switching from :invalid to :user-invalid",
     description: "Teaches a modern CSS approach for avoiding premature validation messages.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
-    source: "Hashnode",
   },
   {
     title: "Why the Revealing Module Pattern property won't update (and how to fix it)",
     description: "Walks through a JavaScript closure and IIFE pitfall that causes stale returned properties.",
     href: "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
-    source: "Hashnode",
   },
-];
-
-export const explainerItems: PortfolioItem[] = [
   {
     title: "TUI vs CLI: Is There Any Difference?",
     description:
-      "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation — with Git and Lazygit.",
+      "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation, with Git and Lazygit.",
     href: "/blog/tui-vs-cli/",
-    source: "Blog",
   },
   {
-    title: "AI Tokens Video Explainer",
-    description: "A short video explainer on AI tokens and how models use them to process text.",
-    href: "https://x.com/0xDezman/status/2085081363410202639?s=20",
-    source: "X · Video",
+    title: "Is SearchApi a Good SerpApi Alternative for RAG and AI Automation Workflows? A Data-Backed Comparison",
+    description:
+      "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
+    href: "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
   },
 ];
 
-export const explainerPlaylistNote: ExplainerPlaylistNote = {
-  text: "I also publish video explainers on AI and blockchain fundamentals on YouTube:",
-  playlists: [
-    {
-      label: "AI fundamentals",
-      href: "https://youtube.com/playlist?list=PLBrXj7vjmXss&si=4vLMGWKEl5Hfsddl",
-    },
-    {
-      label: "Blockchain fundamentals",
-      href: "https://youtube.com/playlist?list=PLXTXM9gvoaaI&si=G1pfMZGY6dVjHSRw",
-    },
-  ],
-};
+export const playlistItems: PortfolioPlaylist[] = [
+  {
+    title: "AI fundamentals",
+    href: "https://youtube.com/playlist?list=PLBrXj7vjmXss&si=4vLMGWKEl5Hfsddl",
+    videos: [
+      {
+        title: "AI Tokens Video Explainer",
+        href: "https://x.com/0xDezman/status/2085081363410202639?s=20",
+      },
+      {
+        title: "Slopsquatting and AI-Generated Dependency Risk",
+        href: "https://www.youtube.com/shorts/Nvkev1CmVOw",
+      },
+    ],
+  },
+  {
+    title: "Blockchain fundamentals",
+    href: "https://youtube.com/playlist?list=PLXTXM9gvoaaI&si=G1pfMZGY6dVjHSRw",
+    videos: [],
+  },
+];
+
+export const demoVideoItems: PortfolioVideo[] = [
+  {
+    title: "Botchain skills and MCP demo",
+    href: "https://www.youtube.com/watch?v=BXJV3aDqKaQ",
+  },
+  {
+    title: "GitHub README Generator demo",
+    href: "https://youtu.be/kzzgYXSS7og",
+  },
+];
 
 export const openSourceRepositories: OpenSourceRepository[] = [
   {
     repository: "mezo-org/documentation",
-    organization: "Mezo",
-    prLinks: [
+    prs: [
       {
-        label: "PR #345",
+        title: "docs: fix SUMMARY.md link extensions (.md vs .mdx)",
         href: "https://github.com/mezo-org/documentation/pull/345",
         status: "Merged · October 21, 2026",
       },
       {
-        label: "PR #347",
+        title: "docs: add missing descriptions to 8 non-stub pages",
         href: "https://github.com/mezo-org/documentation/pull/347",
         status: "Merged · October 21, 2026",
       },
       {
-        label: "PR #349",
+        title: "feat(docs): add per-page markdown representatives for AI Agents",
         href: "https://github.com/mezo-org/documentation/pull/349",
         status: "Merged · October 21, 2026",
       },
       {
-        label: "PR #352",
+        title: "docs: unpublish SUMMARY nav data from site and sitemap",
         href: "https://github.com/mezo-org/documentation/pull/352",
         status: "Merged · October 28, 2026",
       },
       {
-        label: "PR #354",
+        title: "Docs/llms txt generation",
         href: "https://github.com/mezo-org/documentation/pull/354",
         status: "Merged · October 28, 2026",
       },
       {
-        label: "PR #357",
+        title: "docs: point agents at the llms.txt index from every page",
         href: "https://github.com/mezo-org/documentation/pull/357",
         status: "Merged · November 9, 2026",
       },
       {
-        label: "PR #360",
+        title: "docs: add the llms.txt pointer to generated markdown pages",
         href: "https://github.com/mezo-org/documentation/pull/360",
         status: "Merged · November 12, 2026",
       },
       {
-        label: "PR #362",
+        title: "docs: write full links in generated markdown",
         href: "https://github.com/mezo-org/documentation/pull/362",
         status: "Merged · November 12, 2026",
-      },
-    ],
-    contributions: [
-      {
-        title:
-          "Made Mezo's documentation agent-ready and raised its AFDocs score from 41 to 100.",
-        slug: "mezo-agent-ready-documentation",
-        problem:
-          "Mezo's documentation scored 41/100 on the AFDocs agent-readiness check. Agents could not discover or consume reliable Markdown versions of the docs, and five of seven scorecard categories could not be tested.",
-        contribution:
-          "I opened an issue for each gap and fixed them in eight pull requests. I generated and validated per-page Markdown, built llms.txt and llms-full.txt, added missing descriptions, fixed internal links, and added the llms.txt directive to both HTML and Markdown pages.",
-        impact:
-          "Mezo's documentation score rose from 41/100 (F) to 100/100 (A+). Every AFDocs category now scores 100, and the generated files rebuild automatically when the docs change.",
-        href: "/blog/how-i-made-mezo-documentation-agent-ready/",
-        links: [],
       },
     ],
   },
   {
     repository: "TheOdinProject/curriculum",
-    organization: "Odin Project",
-    prLinks: [
+    prs: [
       {
-        label: "PR #30815",
+        title: "Forms validations: Replace :valid with mordern :user-valid pseudo-class",
         href: "https://github.com/TheOdinProject/curriculum/pull/30815",
         status: "Merged · February 17, 2026",
       },
       {
-        label: "PR #30994",
-        href: "https://github.com/TheOdinProject/curriculum/pull/30994",
-        status: "Merged · April 16, 2026",
-      },
-      {
-        label: "PR #30905",
+        title: "webpack: add Node.js version requirement",
         href: "https://github.com/TheOdinProject/curriculum/pull/30905",
         status: "Merged · March 12, 2026",
       },
-    ],
-    contributions: [
       {
-        title: "Update the form validation lesson to reflect the modern :user-valid and :user-invalid pseudo-classes.",
-        slug: "odin-form-validation-lesson",
-        problem:
-          "While completing The Odin Project's Sign-up Form project immediately after its form validation lesson, I noticed validation styles appearing before I interacted with the form. Required fields matched `:invalid` on page load because HTML5 treats empty required fields as invalid, while fields such as email and password could match `:valid` before the user had provided meaningful input.",
-        contribution:
-          "I researched the behavior and updated the lesson to replace `:valid` and `:invalid` with `:user-valid` and `:user-invalid`. These pseudo-classes apply validation styles only after meaningful interaction, such as changing the value, blurring the field, or attempting to submit the form.",
-        impact:
-          "The update resolved a confusing form-validation developer UX issue in a 13k-star open-source platform and improved the learning experience for over 1.8 million global learners.",
-        links: [
-          {
-            label: "Issue #30786",
-            href: "https://github.com/TheOdinProject/curriculum/issues/30786",
-            status: "Closed · February 17, 2026",
-          },
-          {
-            label: "PR #30815",
-            href: "https://github.com/TheOdinProject/curriculum/pull/30815",
-            status: "Merged · February 17, 2026",
-          },
-        ],
+        title: "Form Validation with JavaScript: Update CSS pseudo-classes for form validation",
+        href: "https://github.com/TheOdinProject/curriculum/pull/30994",
+        status: "Merged · April 16, 2026",
       },
     ],
   },
   {
     repository: "0xIntuition/intuition-docs",
-    organization: "Intuition",
-    prLinks: [
+    prs: [
       {
-        label: "PR #90",
+        title: "fix(docs): correct protocol package name",
         href: "https://github.com/0xIntuition/intuition-docs/pull/90",
-        status: "Merged · fixed invalid npm installation command",
+        status: "Merged · July 29, 2026",
       },
       {
-        label: "PR #91",
+        title: "fix(docs): correct browser extension links",
         href: "https://github.com/0xIntuition/intuition-docs/pull/91",
-        status: "Merged · fixed broken/self-referential Browser Extension links",
+        status: "Merged · July 29, 2026",
       },
       {
-        label: "PR #92",
+        title: "docs: correct staking currency from ETH to TRUST",
         href: "https://github.com/0xIntuition/intuition-docs/pull/92",
-        status: "Merged · corrected 19 outdated ETH references across 7 pages to TRUST",
+        status: "Merged · July 29, 2026",
       },
       {
-        label: "PR #110",
+        title: "fix(docs): fix tab content loss in llms-full.txt and llms-medium.txt",
         href: "https://github.com/0xIntuition/intuition-docs/pull/110",
-        status: "Merged · preserved MDX tab content in generated LLM docs",
-      },
-    ],
-    contributions: [
-      {
-        title: "Audit the developer documentation against the live product and fix the inconsistencies.",
-        slug: "intuition-docs-audit",
-        problem:
-          "While building on Intuition with AI coding agents, I noticed the agents kept citing ETH instead of TRUST. The protocol migrated in August 2025 from the Base-based `EthMultiVault`, where deposits were denominated in ETH, to the current Intuition Network `MultiVault`, where payable deposits use the network's native TRUST currency. Several current and general documentation pages still used terminology from the earlier deployment.",
-        contribution:
-          "I corrected the staking and deposit documentation to identify TRUST—not ETH—as the native currency used by the current Intuition Network and `MultiVault` deployment.",
-        impact:
-          "The updated documentation now matches the current protocol, improving agent readiness and the developer experience for anyone building on Intuition.",
-        links: [
-          {
-            label: "PR #92",
-            href: "https://github.com/0xIntuition/intuition-docs/pull/92",
-            status: "Merged · corrected 19 outdated ETH references across 7 pages to TRUST",
-          },
-        ],
-      },
-      {
-        title: "Fixed markdown content loss in AI agent-facing documentation.",
-        slug: "intuition-markdown-content-loss",
-        problem:
-          "The LLM documentation generator removed multi-line MDX component blocks before preserving their useful child content. Package-manager tabs and network-specific tabs disappeared from `llms-full.txt` and `llms-medium.txt`, so generated Markdown omitted installation commands and configuration examples that readers and AI agents need to complete setup tasks.",
-        contribution:
-          "Added MDX component serialization before the general JSX cleanup, added regression tests for tab serialization and current docs pages with tabbed commands, wired the serialization test into the `generate-llms-txt` workflow, and regenerated `static/llms-full.txt` and `static/llms-medium.txt`.",
-        impact:
-          "The generated Markdown now keeps tab labels and commands, so readers and AI agents can follow package-manager and network-specific setup instructions without losing the content in the rendered docs.",
-        image: {
-          alt: "Before and after comparison of the generated Intuition docs Markdown. The before pane omits the npm and pnpm installation tabs, while the after pane includes both commands.",
-          caption: "Generated Markdown for the Intuition SDK install guide before and after the fix.",
-          image: intuitionLlmsBeforeAfterImage,
-        },
-        links: [
-          {
-            label: "Issue #109",
-            href: "https://github.com/0xIntuition/intuition-docs/issues/109",
-            status: "Closed · October 20, 2026",
-          },
-          {
-            label: "PR #110",
-            href: "https://github.com/0xIntuition/intuition-docs/pull/110",
-            status: "Merged · October 20, 2026",
-          },
-        ],
+        status: "Merged · October 20, 2026",
       },
     ],
   },
   {
     repository: "rushikesh-bobade/empay-hrms",
-    organization: "EmPay HRMS",
-    prLinks: [
+    prs: [
       {
-        label: "PR #145",
+        title: "Docs/openapi api reference",
         href: "https://github.com/rushikesh-bobade/empay-hrms/pull/145",
-        status: "Merged · positive maintainer feedback",
-      },
-    ],
-    contributions: [
-      {
-        title: "Added an OpenAPI 3.1 specification for the REST API endpoints (49 total endpoints).",
-        slug: "empay-openapi-specification",
-        problem:
-          "After finishing Hackmamba's eight-week API documentation learning sprint, I wanted to contribute to an open-source project that needed API documentation. I found EmPay, an HRMS platform with 49 endpoints documented in `API.md` but no OpenAPI specification.",
-        contribution:
-          "I generated the OpenAPI 3.1 `openapi.yaml` contract with my coding agent, validated it with Redocly CLI to ensure the agent's structural choices did not violate API conventions, and then converted the validated YAML structure into the final `API.md` document.",
-        impact:
-          "The contribution produced a validated OpenAPI contract and clearer API documentation for EmPay's 49 endpoints. PR #145 was merged and received positive feedback from the maintainer.",
-        links: [
-          {
-            label: "PR #145",
-            href: "https://github.com/rushikesh-bobade/empay-hrms/pull/145",
-            status: "Merged · positive maintainer feedback",
-          },
-        ],
+        status: "Merged · August 1, 2026",
       },
     ],
   },
 ];
 
+
 const educationWorkshopsActivity: CommunityActivity = {
   title: "Education & Workshops",
   slug: "kodespot-learning-hub",
-  label: "Kodespot Learning Hub",
   detail:
     "Co-founded Kodespot with friends as an undergraduate community where we tutored fellow students in DeFi, smart contract development, and software development. It ran for two cohorts until we graduated.",
   fields: [
@@ -503,7 +380,7 @@ const educationWorkshopsActivity: CommunityActivity = {
 const speakingActivity: CommunityActivity = {
   title: "Speaking & Thought Leadership",
   slug: "speaking-and-thought-leadership",
-  label: "Open to opportunities",
+  meta: "Open to opportunities",
   detail: "I'm open to talks, AMAs, panels, and recorded sessions.",
   fields: [],
 };
@@ -511,7 +388,6 @@ const speakingActivity: CommunityActivity = {
 export const communityEvent: CommunityEvent = {
   title: "Developer Events — Techie Soiree",
   slug: "techie-soiree",
-  label: "Kodespot × AngelHack",
   fields: [
     { label: "Role", value: "Co-organizer" },
     { label: "Date", value: "July 2024" },
