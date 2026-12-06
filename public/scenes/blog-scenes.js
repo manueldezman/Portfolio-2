@@ -220,8 +220,6 @@
       const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
       const drop = T < 0 ? 0 : seg(T, 0.8, 1.7);
       const sweep = T < 0 ? 0 : seg(T, 1.0, 2.6) * fade;
-      const tip = T < 0 ? 0 : E.soft(seg(T, 2.0, 2.8)) * fade;
-      const done = T < 0 ? 0 : seg(T, 3.0, 3.3) * fade;
 
       // funnels
       function funnel(cx, name) {
@@ -233,8 +231,8 @@
       funnel(-118, 'SearchApi');
       funnel(118, 'SerpApi');
 
-      // scale: beam tips toward SearchApi (left)
-      const ang = -0.16 * tip;
+      // scale: balanced, this is a comparison and not a ranking
+      const ang = 0;
       g.save();
       g.translate(0, -46);
       g.rotate(ang);
@@ -270,8 +268,6 @@
       circle(g, 26, -104, 1.6);
       inkFill(g, INK, 0.8);
 
-      tickBadge(g, panL[0], panL[1] + 4, done, 7);
-      sparks(g, panL[0], panL[1] + 4, T < 0 ? 0 : seg(T, 3.0, 3.4) * fade, 14, 6);
     },
   };
 
