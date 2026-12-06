@@ -106,15 +106,17 @@ function Contents() {
           <ul className="mt-2 space-y-2 pl-8 list-disc">
             {group.playlists.map((playlist) => (
               <li className="leading-7" key={playlist.href}>
-                <a className={titleLinkClass} href={playlist.href} rel="noreferrer" target="_blank">
-                  {playlist.title} playlist
+                <span>{playlist.title}</span>{" "}
+                <a className={actionLinkClass} href={playlist.href} rel="noreferrer" target="_blank">
+                  [ playlist ]
                 </a>
               </li>
             ))}
             {group.videos.map((video) => (
               <li className="leading-7" key={video.href}>
-                <a className={titleLinkClass} href={video.href} rel="noreferrer" target="_blank">
-                  {video.title}
+                <span>{video.title}</span>{" "}
+                <a className={actionLinkClass} href={video.href} rel="noreferrer" target="_blank">
+                  [ watch ]
                 </a>
               </li>
             ))}
