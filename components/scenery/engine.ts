@@ -10,7 +10,7 @@ import {
 import { GRASS_TONES, STAR_TONES, SKY_GRADIENT, type ThemeName } from "./palette";
 import { clamp } from "./random";
 import { ditherTest, getBayerDither } from "./dither";
-import { enableAudio, playBirdFlightSound, playPlaneSound, playTransitionSound } from "./audio";
+import { playBirdFlightSound, playPlaneSound, playTransitionSound } from "./audio";
 
 const STEP = 4;
 const REDUCED_MOTION =
@@ -96,11 +96,10 @@ export function mountSky(skyCanvas: HTMLCanvasElement) {
     return dx * dx + dy * dy <= (r + 10) * (r + 10);
   }
 
-  async function onSkyClick(ev: PointerEvent) {
+  function onSkyClick(ev: PointerEvent) {
     if (inTransition) return;
     const { x, y } = localPoint(ev);
     if (hitOrb(x, y)) {
-      await enableAudio();
       toggleTheme();
     }
   }

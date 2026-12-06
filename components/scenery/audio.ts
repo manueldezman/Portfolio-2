@@ -10,8 +10,8 @@ let ambientAudio: HTMLAudioElement | null = null;
 let enabled = false;
 let audioRequestId = 0;
 
-function playClip(source: string, volume: number, maxDurationMs?: number) {
-  if (!enabled || typeof window === "undefined") return;
+function playClip(source: string, volume: number, maxDurationMs?: number, force = false) {
+  if ((!enabled && !force) || typeof window === "undefined") return;
   const clip = new Audio(source);
   clip.volume = volume;
   void clip.play().catch(() => undefined);
@@ -54,7 +54,9 @@ export function isAudioEnabled() {
 }
 
 export function playTransitionSound() {
-  playClip(transitionUrl, 0.35);
+  // Theme switches play the whoosh on their own; they must not start the
+  // ambient wind track or any other sound.
+  playClip(transitionUrl, 0.35, undefined, true);
 }
 
 export function playBirdFlightSound() {
