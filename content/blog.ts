@@ -18,6 +18,7 @@ export type BlogPost = {
   tags: string[];
   type: BlogType;
   preview: string;
+  previewAnim?: string;
 };
 
 export const blogPosts: BlogPost[] = blogData as BlogPost[];

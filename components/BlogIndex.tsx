@@ -60,6 +60,17 @@ export function BlogRow({ post }: { post: BlogPost }) {
                 sizes="244px"
                 src={post.preview}
               />
+              {post.previewAnim ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 hidden h-full w-full object-cover group-hover:block"
+                  decoding="async"
+                  loading="lazy"
+                  src={post.previewAnim}
+                />
+              ) : null}
             </span>
           </span>
         </span>
@@ -113,6 +124,17 @@ export function RecentPosts({ currentHref }: { currentHref?: string }) {
                         sizes="204px"
                         src={post.preview}
                       />
+                      {post.previewAnim ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 hidden h-full w-full object-cover group-hover:block"
+                          decoding="async"
+                          loading="lazy"
+                          src={post.previewAnim}
+                        />
+                      ) : null}
                     </span>
                   </span>
                 </span>
