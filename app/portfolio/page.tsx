@@ -35,52 +35,64 @@ const sections = [
   { id: "community", label: "Community" },
 ] as const;
 
-const linkClass =
+const titleLinkClass =
   "link-ring font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4";
+
+const actionLinkClass =
+  "link-ring font-semibold text-[var(--accent)] underline decoration-[var(--rule-soft)] underline-offset-4";
 
 function PortfolioList({ items }: { items: PortfolioItem[] }) {
   return (
     <ul className="mt-4 space-y-3 pl-8 list-disc">
-      {items.map((item) => (
-        <li className="leading-7 text-[var(--text)]" key={item.caseStudySlug || item.href}>
-          {item.readiness ? (
-            <ApiDocumentationItem item={item} />
-          ) : item.articleNote ? (
-            <ArticleNoteItem item={item} />
-          ) : item.linkLabel ? (
-            <>
-              <span>
+      {items.map((item) => {
+        const labelHref = item.caseStudySlug ? `/portfolio/${item.caseStudySlug}` : item.href;
+
+        return (
+          <li className="leading-7 text-[var(--text)]" key={item.caseStudySlug || item.href}>
+            {item.readiness ? (
+              <ApiDocumentationItem item={item} />
+            ) : item.articleNote ? (
+              <ArticleNoteItem item={item} />
+            ) : item.linkLabel ? (
+              <>
+                <span>
+                  {item.prefix}
+                  {item.title}
+                </span>{" "}
+                {labelHref.startsWith("/") ? (
+                  <Link className={actionLinkClass} href={labelHref}>
+                    [ {item.linkLabel} ]
+                  </Link>
+                ) : (
+                  <a
+                    className={actionLinkClass}
+                    href={labelHref}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    [ {item.linkLabel} ]
+                  </a>
+                )}
+              </>
+            ) : item.caseStudySlug ? (
+              <Link className={titleLinkClass} href={`/portfolio/${item.caseStudySlug}`}>
                 {item.prefix}
                 {item.title}
-              </span>{" "}
-              {item.href.startsWith("/") ? (
-                <Link className={linkClass} href={item.href}>
-                  [ {item.linkLabel} ]
-                </Link>
-              ) : (
-                <a className={linkClass} href={item.href} rel="noreferrer" target="_blank">
-                  [ {item.linkLabel} ]
-                </a>
-              )}
-            </>
-          ) : item.caseStudySlug ? (
-            <Link className={linkClass} href={`/portfolio/${item.caseStudySlug}`}>
-              {item.prefix}
-              {item.title}
-            </Link>
-          ) : item.href.startsWith("/") ? (
-            <Link className={linkClass} href={item.href}>
-              {item.prefix}
-              {item.title}
-            </Link>
-          ) : (
-            <a className={linkClass} href={item.href} rel="noreferrer" target="_blank">
-              {item.prefix}
-              {item.title}
-            </a>
-          )}
-        </li>
-      ))}
+              </Link>
+            ) : item.href.startsWith("/") ? (
+              <Link className={titleLinkClass} href={item.href}>
+                {item.prefix}
+                {item.title}
+              </Link>
+            ) : (
+              <a className={titleLinkClass} href={item.href} rel="noreferrer" target="_blank">
+                {item.prefix}
+                {item.title}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -94,14 +106,14 @@ function Contents() {
           <ul className="mt-2 space-y-2 pl-8 list-disc">
             {group.playlists.map((playlist) => (
               <li className="leading-7" key={playlist.href}>
-                <a className={linkClass} href={playlist.href} rel="noreferrer" target="_blank">
+                <a className={titleLinkClass} href={playlist.href} rel="noreferrer" target="_blank">
                   {playlist.title} playlist
                 </a>
               </li>
             ))}
             {group.videos.map((video) => (
               <li className="leading-7" key={video.href}>
-                <a className={linkClass} href={video.href} rel="noreferrer" target="_blank">
+                <a className={titleLinkClass} href={video.href} rel="noreferrer" target="_blank">
                   {video.title}
                 </a>
               </li>
@@ -190,11 +202,11 @@ export default function PortfolioPage() {
 
       <p className="mt-16 border-t-[3px] border-[var(--rule)] pt-8 text-base leading-8 text-[var(--muted)]">
         Looking to hire?{" "}
-        <a className="link-ring text-[var(--text)]" href={socials.email.href}>
+        <a className="link-ring text-[var(--accent)]" href={socials.email.href}>
           [ Email me ]
         </a>{" "}
         <a
-          className="link-ring text-[var(--text)]"
+          className="link-ring text-[var(--accent)]"
           href={socials.linkedin.href}
           rel="noreferrer"
           target="_blank"

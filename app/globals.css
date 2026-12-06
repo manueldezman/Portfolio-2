@@ -656,7 +656,7 @@ body::after {
 }
 
 .portfolio-filter > input[type="radio"]:checked + label {
-  color: var(--text);
+  color: var(--accent);
   background: transparent;
   font-weight: 400;
 }

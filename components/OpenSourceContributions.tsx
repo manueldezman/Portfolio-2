@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { OpenSourceGroup } from "@/content/portfolio";
 
 const linkClass =
-  "link-ring text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4";
+  "link-ring text-[var(--accent)] underline decoration-[var(--rule-soft)] underline-offset-4";
 
 const LINK_PATTERN = /\[([^\]]+)\]\(([^)]+)\)/g;
 

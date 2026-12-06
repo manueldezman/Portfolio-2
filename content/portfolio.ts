@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import apiDocsScorecardImage from "@/images/portfolio/empay-afdocs-scorecard.png";
 import cohortAnnouncementImage from "@/images/community/kodespot-cohort-2-announcement.png";
 import cohortStudentThreadImage from "@/images/community/kodespot-cohort-2-student-thread.png";
 import eventFeedbackImage from "@/images/community/techie-soiree-feedback.jpg";
@@ -114,53 +113,18 @@ export type DeveloperCommunityEntry =
 
 export const apiDocumentationItems: PortfolioItem[] = [
   {
-    title: "Agent ready API documentation",
-    prefix: "Empay: ",
-    slug: "empay-agent-ready-api-documentation",
-    description:
-      "OpenAPI 3.1 and Mintlify documentation for the EmPay HRMS product, scored 99/100 on the AFDocs agent-friendly docs check.",
-    href: "https://empay-sample.mintlify.site/product-overview",
-    readiness: {
-      image: {
-        alt: "Terminal output of an AFDocs agent-friendly docs scorecard showing an overall score of 99 out of 100 for empay-sample.mintlify.app",
-        caption: "AFDocs agent-friendly docs scorecard: 99/100 for the EmPay HRMS documentation, September 2026.",
-        image: apiDocsScorecardImage,
-      },
-      command: "npx afdocs check https://empay-sample.mintlify.app/ --format scorecard",
-      tools: [
-        { name: "Redocly", role: "API spec contract validation" },
-        { name: "Mintlify", role: "Publishing" },
-        { name: "GitHub", role: "Version control" },
-        { name: "AFDocs", role: "AI readiness evaluation" },
-        { name: "Codex", role: "AI coding assistance" },
-      ],
-      practices: [
-        "Enabled Markdown output for every page so agents read clean Markdown instead of scraped HTML.",
-        "Kept llms.txt valid — existence, size, link coverage, and links that point at Markdown, in both HTML and Markdown directive variants.",
-        "Verified Markdown URL support and `Accept: text/markdown` content negotiation.",
-        "Held page size and content-start position in check; raw `/openapi.json` and `/openapi.yaml` stay published because agents need them.",
-        "Made tabbed content serialize correctly for agents.",
-        "Checked URL stability — redirect behavior and HTTP status codes.",
-        "Kept the documentation readable without a login wall.",
-        "Applied cache-header hygiene so agents and proxies get consistent responses.",
-        "Served the OpenAPI spec from the configured source with valid code fences and an interactive reference.",
-        "Verified Markdown and HTML content parity so agents do not see different content.",
-        "Ran readiness checks as a repeatable gate instead of a one-off audit.",
-      ],
-    },
-  },
-  {
     title: "Hookline docs: a documentation pipeline",
     description:
       "A docs-as-code pipeline on Docusaurus: Vale, codespell, front matter, code example, and link checks in CI, plus Markdown twins and llms.txt for AI agents.",
     href: "https://github.com/manueldezman/hookline-docs#hookline-docs-a-documentation-pipeline",
     caseStudySlug: "hookline-docs-pipeline",
+    linkLabel: "case study",
   },
 ];
 
 export const developerToolItems: PortfolioItem[] = [
   {
-    title: "I built agent skills and MCP server for BotChain",
+    title: "Built agent skills and MCP server for BotChain",
     description: "A toolkit for building BOT Chain skills and Model Context Protocol integrations.",
     href: "https://www.youtube.com/watch?v=BXJV3aDqKaQ",
     linkLabel: "see demo",
@@ -171,7 +135,7 @@ export const articleItems: PortfolioItem[] = [
   {
     title: "how to prevent content loss in agent documentation",
     fullTitle: "How to make technical documentation AI-ready: prevent information loss in Markdown",
-    prefix: "tutorial: ",
+    prefix: "Tutorial: ",
     linkLabel: "read",
     slug: "ai-ready-documentation-information-loss",
     description: "Covers Markdown practices that make developer documentation easier for AI systems to consume.",
@@ -193,28 +157,28 @@ export const articleItems: PortfolioItem[] = [
   },
   {
     title: "how to fix CORS errors with a proxy server",
-    prefix: "tutorial: ",
+    prefix: "Tutorial: ",
     linkLabel: "read",
     description: "Guides developers through diagnosing failed browser requests and fixing them with a proxy server.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
   },
   {
     title: "how to fix form validation UX problem",
-    prefix: "tutorial: ",
+    prefix: "Tutorial: ",
     linkLabel: "read",
     description: "Teaches a modern CSS approach for avoiding premature validation messages.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
   },
   {
     title: "how to fix a revealing module property that won't update",
-    prefix: "tutorial: ",
+    prefix: "Tutorial: ",
     linkLabel: "read",
     description: "Walks through a JavaScript closure and IIFE pitfall that causes stale returned properties.",
     href: "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
   },
   {
     title: "TUI vs CLI",
-    prefix: "explainer: ",
+    prefix: "Explainer: ",
     linkLabel: "read",
     description:
       "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation, with Git and Lazygit.",
@@ -222,7 +186,7 @@ export const articleItems: PortfolioItem[] = [
   },
   {
     title: "SearchAPI vs SerpAPI",
-    prefix: "benchmark: ",
+    prefix: "Benchmark: ",
     linkLabel: "read",
     description:
       "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
@@ -281,8 +245,7 @@ export const openSourceGroups: OpenSourceGroup[] = [
     repository: "mezo-org/documentation",
     mergedCount: 8,
     points: [
-      "Prepared the documentation to be discovered and consumed by coding agents.",
-      "Published a [case study](/blog/how-i-made-mezo-documentation-agent-ready/) of the process, including how I found that a hidden instruction can be invisible to some coding agents.",
+      "Prepared the documentation to be discovered and consumed by coding agents [case study](/blog/how-i-made-mezo-documentation-agent-ready/).",
     ],
   },
   {

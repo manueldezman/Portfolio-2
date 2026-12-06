@@ -21,7 +21,7 @@ export function DeveloperCommunity({ entries }: DeveloperCommunityProps) {
                 <>
                   {" "}
                   <Link
-                    className="link-ring text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
+                    className="link-ring text-[var(--accent)] underline decoration-[var(--rule-soft)] underline-offset-4"
                     href={`/portfolio/${slug}/`}
                   >
                     [ see details ]

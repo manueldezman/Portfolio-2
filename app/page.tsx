@@ -143,7 +143,7 @@ export default function Home() {
             ].map((item) => (
               <li className="w-max" key={item.href}>
                 <Link
-                  className="link-ring font-mono text-label-lg text-[var(--text)]"
+                  className="link-ring font-mono text-label-lg text-[var(--accent)]"
                   href={item.href}
                 >
                   <span aria-hidden="true">[&nbsp;</span>

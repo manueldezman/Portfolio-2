@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { PortfolioItem } from "@/content/portfolio";
 
 const titleClass =
-  "link-ring inline font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4";
+  "link-ring inline font-semibold text-[var(--accent)] underline decoration-[var(--rule-soft)] underline-offset-4";
 
 export function ArticleNoteItem({ item }: { item: PortfolioItem }) {
   const label = `${item.prefix ?? ""}${item.title}`;
