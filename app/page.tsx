@@ -26,14 +26,14 @@ export default function Home() {
       <div className="grid gap-10 lg:grid-cols-[1fr_0.42fr] lg:items-start">
         <div>
           <div className="flex items-center gap-3">
-            <Heading className="whitespace-nowrap" level={1}>
+            <Heading level={1}>
               AbdulGaniy Adeleke.
             </Heading>
             <AudioToggle />
           </div>
           <RotatingRoles />
 
-          <div className="mt-8 space-y-6 text-base leading-8 text-[var(--muted)]">
+          <div className="mt-8 space-y-6 text-body-lg text-[var(--muted)]">
             <p>
               I create developer resources that help both humans and AI
               agents understand and use technical products effectively:
@@ -137,18 +137,19 @@ export default function Home() {
         <nav aria-label="Main sections">
           <ul className="flex flex-wrap gap-x-8 gap-y-4">
             {[
-              { href: "/portfolio", label: "portfolio", description: "see my works" },
-              { href: "/blog", label: "blog", description: "writings on technology and ideas" },
-              { href: "/resume", label: "resume", description: "experience and skills" },
+              { href: "/portfolio", label: "portfolio" },
+              { href: "/blog", label: "blog" },
+              { href: "/resume", label: "resume" },
             ].map((item) => (
-              <li className="flex w-max flex-col items-start px-1" key={item.href}>
+              <li className="w-max" key={item.href}>
                 <Link
-                  className="link-ring font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
+                  className="link-ring font-mono text-label-lg text-[var(--text)]"
                   href={item.href}
                 >
+                  <span aria-hidden="true">[&nbsp;</span>
                   {item.label}
+                  <span aria-hidden="true">&nbsp;]</span>
                 </Link>
-                <span className="mt-1 text-sm text-[var(--muted)]">{item.description}</span>
               </li>
             ))}
           </ul>

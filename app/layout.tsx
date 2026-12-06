@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 import { Header } from "@/components/Header";
@@ -6,6 +7,22 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { SkyScenery, GroundScenery } from "@/components/Scenery";
 import { AudioNotice } from "@/components/AudioNotice";
 import { socials } from "@/content/socials";
+
+// Stand-ins for Cassette / Cassette Mono (both commercial, from Displaay).
+// Replace these two files with the licensed webfonts when available.
+const sansFont = localFont({
+  src: "./fonts/instrument-sans-latin.woff2",
+  variable: "--font-sans",
+  display: "swap",
+  weight: "400 700",
+});
+
+const monoFont = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  variable: "--font-mono",
+  display: "swap",
+  weight: "100 800",
+});
 
 const siteUrl = "https://0xdezman.cv";
 const siteDescription =
@@ -70,7 +87,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      className={`${sansFont.variable} ${monoFont.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript />
         <script

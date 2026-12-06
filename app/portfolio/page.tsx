@@ -140,7 +140,11 @@ export default function PortfolioPage() {
               type="radio"
               value={pill.id}
             />
-            <label htmlFor={`pf-${pill.id}`}>{pill.label}</label>
+            <label htmlFor={`pf-${pill.id}`}>
+              <span aria-hidden="true">[&nbsp;</span>
+              {pill.label}
+              <span aria-hidden="true">&nbsp;]</span>
+            </label>
           </Fragment>
         ))}
 

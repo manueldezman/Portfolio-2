@@ -188,9 +188,10 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 14px;
-  line-height: 1.625;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* body-md token: 16 / 22 */
+  font-size: 16px;
+  line-height: 22px;
 }
 
 body::before,
@@ -213,7 +214,7 @@ body::after {
 
 .eyebrow {
   color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -635,28 +636,29 @@ body::after {
 .portfolio-filter > label {
   display: inline-flex;
   align-items: center;
-  margin: 0 0.5rem 0.5rem 0;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--rule-soft);
-  border-radius: 999px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  margin: 0 1.25rem 0.5rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* label-md token: 15 / 22, 0.48px tracking */
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.48px;
   color: var(--muted);
   cursor: pointer;
-  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+  transition: color 150ms ease-out;
 }
 
 .portfolio-filter > label:hover {
   color: var(--text);
-  border-color: var(--rule);
 }
 
 .portfolio-filter > input[type="radio"]:checked + label {
   color: var(--text);
-  border-color: var(--text);
-  background: color-mix(in srgb, var(--text) 7%, transparent);
-  font-weight: 700;
+  background: transparent;
+  font-weight: 400;
 }
 
 .portfolio-filter > input[type="radio"]:focus-visible + label {
