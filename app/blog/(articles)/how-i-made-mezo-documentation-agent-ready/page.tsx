@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { RecentPosts } from "@/components/BlogIndex";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Heading } from "@/components/Heading";
 import { MobileTableOfContents } from "@/components/MobileTableOfContents";
 import { PageActions } from "@/components/PageActions";
 import { ShareButtons } from "@/components/ShareButtons";
 import { TableOfContents } from "@/components/TableOfContents";
-import { blogPosts, buildBlogMetadata, getBlogPost } from "@/content/blog";
+import { buildBlogMetadata, getBlogPost } from "@/content/blog";
 
 const post = getBlogPost("/blog/how-i-made-mezo-documentation-agent-ready/");
 
@@ -39,18 +40,6 @@ Below the table, print the directive text for each passing surface. State the pa
 const currentHref = "/blog/how-i-made-mezo-documentation-agent-ready/";
 const liveDocsHref = "https://mezo.org/docs/";
 const bookingHref = "https://calendly.com/adelekeabdulganiy/30min";
-
-const recentByYear = (() => {
-  const groups: Record<string, typeof blogPosts> = {};
-  [...blogPosts]
-    .filter((post) => post.href !== currentHref)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .forEach((post) => {
-      const year = post.date.slice(0, 4);
-      groups[year] = [...(groups[year] ?? []), post];
-    });
-  return Object.entries(groups);
-})();
 
 const toc = [
   ["overview", "Overview"],
@@ -97,37 +86,7 @@ export default function MezoDocumentationAgentReadyPost() {
       <article className="grid gap-x-6 gap-y-8 lg:grid-cols-[220px_1fr_220px]">
         <aside className="hidden lg:col-start-1 lg:row-start-2 lg:block">
           <div className="sticky top-32">
-            <p className="text-base font-semibold leading-6 text-[var(--text)]">Recent posts</p>
-            {recentByYear.map(([year, posts]) => (
-              <div className="mt-5" key={year}>
-                <p className="font-mono text-xs text-[var(--muted)]">{year}</p>
-                <ul className="mt-2 space-y-2">
-                  {posts.map((post) =>
-                    post.href.startsWith("/") ? (
-                      <li key={post.href}>
-                        <Link
-                          className="link-ring text-[0.8rem] leading-6 text-[var(--muted)]"
-                          href={post.href}
-                        >
-                          {post.title}
-                        </Link>
-                      </li>
-                    ) : (
-                      <li key={post.href}>
-                        <a
-                          className="link-ring text-[0.8rem] leading-6 text-[var(--muted)]"
-                          href={post.href}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          {post.title}
-                        </a>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              </div>
-            ))}
+            <RecentPosts currentHref={currentHref} />
           </div>
         </aside>
 

@@ -4,27 +4,89 @@
     "href": "/blog/how-i-made-mezo-documentation-agent-ready/",
     "date": "2026-11-16",
     "description": "How I improved Mezo's documentation agent-readiness score from 41 to 100 with 8 PRs.",
-    "tags": ["documentation", "ai agents", "afdocs", "mezo"]
+    "tags": ["documentation", "ai agents", "afdocs", "mezo"],
+    "type": "Case study",
+    "preview": "/og/how-i-made-mezo-documentation-agent-ready.png"
   },
   {
     "title": "TUI vs CLI: Is There Any Difference?",
     "href": "/blog/tui-vs-cli/",
     "date": "2026-10-13",
-    "description": "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation — with Git and Lazygit.",
-    "tags": ["cli", "tui", "terminal", "git"]
+    "description": "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation, with Git and Lazygit.",
+    "tags": ["cli", "tui", "terminal", "git"],
+    "type": "Explainer",
+    "preview": "/blog/previews/tui-vs-cli.png"
+  },
+  {
+    "title": "How to make technical documentation AI-ready: prevent information loss in Markdown",
+    "href": "https://hackmamba.io/technical-documentation/how-to-make-technical-documentation-ai-ready-with-markdown/",
+    "date": "2026-09-10",
+    "description": "How Markdown conversion can drop information from developer docs, and the practices that keep tabbed content and code intact for AI readers.",
+    "tags": ["documentation", "markdown", "ai agents"],
+    "type": "Tutorial",
+    "preview": "/blog/previews/ai-ready-docs.png"
   },
   {
     "title": "How to Never Run Out of Ideas",
     "href": "https://0xdezman.substack.com/p/how-to-never-run-out-of-ideas",
     "date": "2026-08-08",
     "description": "A practical system for generating better ideas, consistently.",
-    "tags": ["writing", "creativity", "process"]
+    "tags": ["writing", "creativity", "process"],
+    "type": "Essay",
+    "preview": "/blog/previews/ideas.png"
   },
   {
     "title": "Is SearchApi a Good SerpApi Alternative for RAG and AI Automation Workflows? A Data-Backed Comparison",
     "href": "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
     "date": "2026-07-16",
     "description": "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
-    "tags": ["search api", "rag", "benchmark"]
+    "tags": ["search api", "rag", "benchmark"],
+    "type": "Benchmark",
+    "preview": "/blog/previews/searchapi.png"
+  },
+  {
+    "title": "Why the Revealing Module Pattern property won't update (and how to fix it)",
+    "href": "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
+    "date": "2026-04-13",
+    "description": "A walk through the JavaScript closure and IIFE pitfall that leaves a returned property stale.",
+    "tags": ["javascript", "closures", "modules"],
+    "type": "Explainer",
+    "preview": "/blog/previews/revealing-module.png"
+  },
+  {
+    "title": "How to Fix CORS Errors in Your Frontend App Using a Proxy Server",
+    "href": "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
+    "date": "2026-03-27",
+    "description": "Why browser API calls fail with a failed to fetch error and how a proxy server fixes them.",
+    "tags": ["cors", "proxy", "frontend"],
+    "type": "Tutorial",
+    "preview": "/blog/previews/cors.png"
+  },
+  {
+    "title": "How to Fix Form Validation UX: Switching from :invalid to :user-invalid",
+    "href": "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
+    "date": "2026-02-16",
+    "description": "How to stop premature validation messages by moving from :invalid to :user-invalid.",
+    "tags": ["css", "forms", "ux"],
+    "type": "Tutorial",
+    "preview": "/blog/previews/form-validation.png"
+  },
+  {
+    "title": "How SEDA Revolutionizes Solana Perps Feeds",
+    "href": "https://x.com/0xDezman/status/1977466528674025543?s=20",
+    "date": "2025-10-12",
+    "description": "How SEDA data feeds can outperform traditional oracle setups for Solana perpetual futures.",
+    "tags": ["seda", "solana", "oracles"],
+    "type": "X post",
+    "preview": "/blog/previews/seda.png"
+  },
+  {
+    "title": "Private Intelligence: Medical AI with Arcium Secure Compute",
+    "href": "https://x.com/0xDezman/status/1971693881252073983?s=20",
+    "date": "2025-09-26",
+    "description": "A look at privacy-preserving compute for medical AI with Arcium Secure Compute.",
+    "tags": ["arcium", "privacy", "medical ai"],
+    "type": "X post",
+    "preview": "/blog/previews/arcium.png"
   }
 ]

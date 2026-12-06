@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
 import blogData from "./blog.json";
 
+export type BlogType =
+  | "Case study"
+  | "Tutorial"
+  | "Explainer"
+  | "Benchmark"
+  | "Essay"
+  | "X post";
+
 export type BlogPost = {
   title: string;
   href: string;
   date: string;
   description: string;
   tags: string[];
+  type: BlogType;
+  preview: string;
 };
 
-export const blogPosts: BlogPost[] = blogData;
+export const blogPosts: BlogPost[] = blogData as BlogPost[];
 
 export function isInternalPost(post: BlogPost): boolean {
   return post.href.startsWith("/blog/");
