@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type HeadingTag = "h1" | "h2" | "h3";
 
 const levelClasses = {
-  1: "text-headline-md sm:text-headline-lg lg:text-headline-display",
+  1: "text-headline-md sm:text-headline-lg",
   2: "text-headline-sm",
   3: "text-body-lg",
 } as const;

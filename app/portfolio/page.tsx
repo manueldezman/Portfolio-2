@@ -125,7 +125,7 @@ export default function PortfolioPage() {
 
       <header className="mt-10">
         <Heading level={1}>Portfolio</Heading>
-        <p className="mt-4 text-base leading-7 text-[var(--muted)]">
+        <p className="mt-4 text-body-md text-[var(--muted)]">
           Selected work samples. Each link opens the original document.
         </p>
       </header>

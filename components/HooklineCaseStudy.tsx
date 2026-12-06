@@ -183,7 +183,7 @@ export function HooklineCaseStudy() {
 
       <section className="py-12" id="system-architecture">
         <SectionHeading title="How the system works" />
-        <p className="mt-4 text-base leading-7 text-[var(--text)]">
+        <p className="mt-4 text-body-md text-[var(--text)]">
           Every step of the pipeline runs on one of these tools.
         </p>
         <ul className="mt-8 border-t-2 border-[var(--rule)]">
@@ -219,7 +219,7 @@ export function HooklineCaseStudy() {
             <SectionHeading index={pillar.index} title={pillar.title} />
 
             <div className="mt-6">
-              <RichText className="text-base leading-7 text-[var(--text)]" text={pillar.body} />
+              <RichText className="text-body-md text-[var(--text)]" text={pillar.body} />
 
               {pillar.notes && pillar.notes.length > 0 ? (
                 <ul className="mt-4 space-y-2">

@@ -139,7 +139,7 @@ export function FeedbackSection() {
                   @{testimonial.name} <span className="font-normal text-[var(--muted)]">({testimonial.role})</span>
                 </p>
               </div>
-              <blockquote className="mt-5 truncate border-b border-[var(--rule-soft)] pb-3 text-base leading-7 text-[var(--text)]">
+              <blockquote className="mt-5 truncate border-b border-[var(--rule-soft)] pb-3 text-body-md text-[var(--text)]">
                 &ldquo;{snippet(testimonial.quote)}&rdquo;
               </blockquote>
               <p className="mt-3 text-right text-xs text-[var(--muted)]">Read full review</p>

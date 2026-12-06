@@ -23,18 +23,19 @@ const config: Config = {
       // Typography tokens from the design spec. The font family stays on the
       // system monospace stack; only the scale is tokenized here.
       fontSize: {
+        // headline-display stays reserved for a true hero; page H1s cap at lg.
         "headline-display": ["71px", { lineHeight: "85px", letterSpacing: "-2.13px", fontWeight: "400" }],
         "headline-lg": ["49px", { lineHeight: "59px", letterSpacing: "0px", fontWeight: "400" }],
-        "headline-md": ["34px", { lineHeight: "41px", letterSpacing: "0px", fontWeight: "400" }],
+        "headline-md": ["32px", { lineHeight: "38px", letterSpacing: "0px", fontWeight: "400" }],
         "headline-sm": ["23px", { lineHeight: "28px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-lg": ["18px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-md": ["16px", { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" }],
-        "body-sm": ["15px", { lineHeight: "21px", letterSpacing: "0px", fontWeight: "400" }],
-        "label-lg": ["16px", { lineHeight: "24px", letterSpacing: "0.48px", fontWeight: "400" }],
-        "label-md": ["15px", { lineHeight: "22px", letterSpacing: "0.48px", fontWeight: "400" }],
-        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.48px", fontWeight: "400" }],
-        "code-md": ["16px", { lineHeight: "22px", letterSpacing: "0.48px", fontWeight: "400" }],
-        "nav-md": ["15px", { lineHeight: "21px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-lg": ["17px", { lineHeight: "26px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" }],
+        "body-sm": ["13px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "22px", letterSpacing: "0.4px", fontWeight: "400" }],
+        "label-md": ["13px", { lineHeight: "20px", letterSpacing: "0.4px", fontWeight: "400" }],
+        "label-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.4px", fontWeight: "400" }],
+        "code-md": ["14px", { lineHeight: "22px", letterSpacing: "0.4px", fontWeight: "400" }],
+        "nav-md": ["14px", { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" }],
       },
       boxShadow: {
         glow:
