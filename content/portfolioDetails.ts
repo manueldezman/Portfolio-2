@@ -118,7 +118,7 @@ export const portfolioDetails: PortfolioDetail[] = [
           {
             kind: "article",
             slug: item.slug,
-            title: item.title,
+            title: item.fullTitle ?? item.title,
             summary: item.description,
             href: item.href,
             note: item.articleNote,

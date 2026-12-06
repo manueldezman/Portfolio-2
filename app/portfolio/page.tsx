@@ -9,11 +9,10 @@ import { OpenSourceContributions } from "@/components/OpenSourceContributions";
 import {
   apiDocumentationItems,
   articleItems,
-  demoVideoItems,
+  contentsGroups,
   developerCommunityEntries,
   developerToolItems,
-  openSourceRepositories,
-  playlistItems,
+  openSourceGroups,
   type PortfolioItem,
 } from "@/content/portfolio";
 import { socials } from "@/content/socials";
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
 const sections = [
   { id: "articles", label: "Articles" },
   { id: "documentation", label: "Documentation" },
-  { id: "tooling", label: "AI agents and developer tooling" },
-  { id: "videos", label: "Videos" },
+  { id: "tooling", label: "Agent tooling" },
+  { id: "contents", label: "Contents" },
   { id: "open-source", label: "Open source" },
   { id: "community", label: "Community" },
 ] as const;
@@ -48,6 +47,22 @@ function PortfolioList({ items }: { items: PortfolioItem[] }) {
             <ApiDocumentationItem item={item} />
           ) : item.articleNote ? (
             <ArticleNoteItem item={item} />
+          ) : item.linkLabel ? (
+            <>
+              <span>
+                {item.prefix}
+                {item.title}
+              </span>{" "}
+              {item.href.startsWith("/") ? (
+                <Link className={linkClass} href={item.href}>
+                  [ {item.linkLabel} ]
+                </Link>
+              ) : (
+                <a className={linkClass} href={item.href} rel="noreferrer" target="_blank">
+                  [ {item.linkLabel} ]
+                </a>
+              )}
+            </>
           ) : item.caseStudySlug ? (
             <Link className={linkClass} href={`/portfolio/${item.caseStudySlug}`}>
               {item.prefix}
@@ -70,40 +85,31 @@ function PortfolioList({ items }: { items: PortfolioItem[] }) {
   );
 }
 
-function Videos() {
+function Contents() {
   return (
-    <ul className="mt-4 space-y-4 pl-8 list-disc">
-      {playlistItems.map((playlist) => (
-        <li className="leading-7" key={playlist.href}>
-          <a className={linkClass} href={playlist.href} rel="noreferrer" target="_blank">
-            {playlist.title} playlist
-          </a>
-          {playlist.videos.length > 0 ? (
-            <ul className="mt-1 space-y-1 pl-5 list-[circle]">
-              {playlist.videos.map((video) => (
-                <li className="leading-7" key={video.href}>
-                  <a
-                    className="link-ring text-[var(--muted)] underline decoration-[var(--rule-soft)] underline-offset-4"
-                    href={video.href}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {video.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </li>
+    <div className="mt-4 space-y-8">
+      {contentsGroups.map((group) => (
+        <div key={group.title}>
+          <Heading level={3}>{group.title}</Heading>
+          <ul className="mt-2 space-y-2 pl-8 list-disc">
+            {group.playlists.map((playlist) => (
+              <li className="leading-7" key={playlist.href}>
+                <a className={linkClass} href={playlist.href} rel="noreferrer" target="_blank">
+                  {playlist.title} playlist
+                </a>
+              </li>
+            ))}
+            {group.videos.map((video) => (
+              <li className="leading-7" key={video.href}>
+                <a className={linkClass} href={video.href} rel="noreferrer" target="_blank">
+                  {video.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-      {demoVideoItems.map((video) => (
-        <li className="leading-7" key={video.href}>
-          <a className={linkClass} href={video.href} rel="noreferrer" target="_blank">
-            {video.title}
-          </a>
-        </li>
-      ))}
-    </ul>
+    </div>
   );
 }
 
@@ -125,9 +131,6 @@ export default function PortfolioPage() {
 
       <header className="mt-10">
         <Heading level={1}>Portfolio</Heading>
-        <p className="mt-4 text-body-md text-[var(--muted)]">
-          Selected work samples. Each link opens the original document.
-        </p>
       </header>
 
       <div className="portfolio-filter mt-8">
@@ -161,20 +164,20 @@ export default function PortfolioPage() {
         </div>
 
         <div className="portfolio-panel" data-section="tooling">
-          <Section title="AI agents and developer tooling">
+          <Section title="Agent tooling">
             <PortfolioList items={developerToolItems} />
           </Section>
         </div>
 
-        <div className="portfolio-panel" data-section="videos">
-          <Section title="Videos">
-            <Videos />
+        <div className="portfolio-panel" data-section="contents">
+          <Section title="Contents">
+            <Contents />
           </Section>
         </div>
 
         <div className="portfolio-panel" data-section="open-source">
           <Section title="Open source">
-            <OpenSourceContributions repositories={openSourceRepositories} />
+            <OpenSourceContributions groups={openSourceGroups} />
           </Section>
         </div>
 
@@ -187,19 +190,17 @@ export default function PortfolioPage() {
 
       <p className="mt-16 border-t-[3px] border-[var(--rule)] pt-8 text-base leading-8 text-[var(--muted)]">
         Looking to hire?{" "}
-        <a className="link-ring font-semibold text-[var(--text)] underline underline-offset-4" href={socials.email.href}>
-          Email me
+        <a className="link-ring text-[var(--text)]" href={socials.email.href}>
+          [ Email me ]
         </a>{" "}
-        or reach me on{" "}
         <a
-          className="link-ring font-semibold text-[var(--text)] underline underline-offset-4"
+          className="link-ring text-[var(--text)]"
           href={socials.linkedin.href}
           rel="noreferrer"
           target="_blank"
         >
-          LinkedIn
+          [ LinkedIn ]
         </a>
-        .
       </p>
     </main>
   );

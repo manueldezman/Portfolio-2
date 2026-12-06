@@ -8,59 +8,73 @@ const monthYear = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
-function PostLink({ post, className }: { post: BlogPost; className: string }) {
+function PostLink({
+  post,
+  className,
+  label,
+}: {
+  post: BlogPost;
+  className: string;
+  label?: string;
+}) {
+  const text = label ?? post.title;
+
   if (post.href.startsWith("/")) {
     return (
       <Link className={className} href={post.href}>
-        {post.title}
+        {text}
       </Link>
     );
   }
 
   return (
     <a className={className} href={post.href} rel="noreferrer" target="_blank">
-      {post.title}
+      {text}
     </a>
   );
 }
 
+function typeLabel(type: BlogPost["type"]): string {
+  return type === "X post" ? type : type.toLowerCase();
+}
+
 export function BlogRow({ post }: { post: BlogPost }) {
   const date = new Date(post.date);
+  const title = `${typeLabel(post.type)}: ${post.shortTitle}`;
 
   return (
-    <li className="flex items-center gap-3 border-b border-[var(--rule-soft)] py-3 last:border-b-0">
-      <time
-        className="w-[4.75rem] shrink-0 font-mono text-[0.68rem] text-[var(--muted)]"
-        dateTime={post.date}
-      >
-        {monthYear.format(date)}
-      </time>
-
-      <span className="group relative min-w-0 flex-1">
-        <PostLink
-          className="link-ring block truncate text-[0.875rem] font-semibold leading-6 text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
-          post={post}
-        />
-        <span
-          aria-hidden="true"
-          className="brand-preview pointer-events-none absolute bottom-full left-0 z-30 mb-3 hidden w-[260px] md:block"
-          style={{ height: 160 }}
-        >
-          <span className="relative block h-full w-full overflow-hidden border border-[var(--rule)] bg-[var(--surface)]">
-            <Image
-              alt=""
-              className="brand-preview-media object-cover"
-              fill
-              sizes="244px"
-              src={post.preview}
-            />
+    <li className="py-3">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
+        <span className="group relative min-w-0 flex-1">
+          <PostLink
+            className="link-ring block text-[0.875rem] font-semibold leading-6 text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4 sm:truncate"
+            label={title}
+            post={post}
+          />
+          <span
+            aria-hidden="true"
+            className="brand-preview pointer-events-none absolute bottom-full left-0 z-30 mb-3 hidden w-[260px] md:block"
+            style={{ height: 160 }}
+          >
+            <span className="relative block h-full w-full overflow-hidden border border-[var(--rule)] bg-[var(--surface)]">
+              <Image
+                alt=""
+                className="brand-preview-media object-cover"
+                fill
+                sizes="244px"
+                src={post.preview}
+              />
+            </span>
           </span>
         </span>
-      </span>
 
-      <span className="shrink-0 rounded-full border border-[var(--rule-soft)] px-2 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-[var(--muted)]">
-        {post.type}
-      </span>
+        <time
+          className="shrink-0 font-mono text-[0.68rem] text-[var(--muted)]"
+          dateTime={post.date}
+        >
+          {monthYear.format(date)}
+        </time>
+      </div>
     </li>
   );
 }

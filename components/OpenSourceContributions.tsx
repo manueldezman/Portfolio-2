@@ -1,52 +1,65 @@
-import type { OpenSourceRepository } from "@/content/portfolio";
+import Link from "next/link";
+import type { OpenSourceGroup } from "@/content/portfolio";
 
-function anchorId(repository: string): string {
-  return repository.replace("/", "-").toLowerCase();
+const linkClass =
+  "link-ring text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4";
+
+const LINK_PATTERN = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+function InlineText({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  LINK_PATTERN.lastIndex = 0;
+  while ((match = LINK_PATTERN.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+
+    const [, label, href] = match;
+    const key = `${href}-${match.index}`;
+
+    parts.push(
+      href.startsWith("/") ? (
+        <Link className={linkClass} href={href} key={key}>
+          [ {label} ]
+        </Link>
+      ) : (
+        <a className={linkClass} href={href} key={key} rel="noreferrer" target="_blank">
+          [ {label} ]
+        </a>
+      ),
+    );
+
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return <>{parts}</>;
 }
 
-export function OpenSourceContributions({ repositories }: { repositories: OpenSourceRepository[] }) {
+export function OpenSourceContributions({ groups }: { groups: OpenSourceGroup[] }) {
   return (
-    <div className="mt-4 space-y-2">
-      {repositories.map((repository) => {
-        const count = repository.prs.length;
-
-        return (
-          <details
-            className="group scroll-mt-28 border-b border-[var(--rule-soft)] pb-3"
-            key={repository.repository}
-          >
-            <summary
-              className="flex cursor-pointer list-none items-baseline gap-2 py-2 font-semibold leading-7 text-[var(--text)] marker:hidden [&::-webkit-details-marker]:hidden"
-              id={anchorId(repository.repository)}
-            >
-              <span
-                aria-hidden="true"
-                className="inline-block text-[var(--muted)] transition-transform duration-150 group-open:rotate-90"
-              >
-                ▸
-              </span>
-              <span className="link-ring underline decoration-[var(--rule-soft)] underline-offset-4">
-                {`Contributed ${count} PR${count === 1 ? "" : "s"} to ${repository.repository}`}
-              </span>
-            </summary>
-            <ul className="mt-1 space-y-2 pl-6">
-              {repository.prs.map((pr) => (
-                <li className="leading-7" key={pr.href}>
-                  <a
-                    className="link-ring font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
-                    href={pr.href}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {pr.title}
-                  </a>
-                  <span className="text-[var(--muted)]"> · {pr.status}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        );
-      })}
+    <div className="mt-6 space-y-8">
+      {groups.map((group) => (
+        <div key={group.repository}>
+          <h3 className="font-semibold leading-7 text-[var(--text)]">
+            {group.name} ({group.repository}) – {group.mergedCount} merged PR
+            {group.mergedCount === 1 ? "" : "s"}
+          </h3>
+          <ul className="mt-2 space-y-2 pl-5 list-disc">
+            {group.points.map((point) => (
+              <li className="leading-7" key={point}>
+                <InlineText text={point} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

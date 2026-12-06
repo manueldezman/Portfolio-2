@@ -11,6 +11,7 @@ export type BlogType =
 
 export type BlogPost = {
   title: string;
+  shortTitle: string;
   href: string;
   date: string;
   description: string;

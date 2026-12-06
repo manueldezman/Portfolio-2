@@ -11,22 +11,23 @@ export function DeveloperCommunity({ entries }: DeveloperCommunityProps) {
       <ul className="space-y-3 pl-8 list-disc">
         {entries.map((entry) => {
           const title = entry.kind === "activity" ? entry.activity.title : entry.event.title;
-          const meta = entry.kind === "activity" ? entry.activity.meta : entry.event.meta;
+          const summary = entry.kind === "activity" ? entry.activity.summary : entry.event.summary;
           const slug = entry.kind === "activity" ? entry.activity.slug : entry.event.slug;
 
           return (
             <li className="leading-7" key={title}>
+              <span className="text-[var(--text)]">{summary ?? title}</span>
               {slug ? (
-                <Link
-                  className="link-ring inline font-semibold text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
-                  href={`/portfolio/${slug}/`}
-                >
-                  {title}
-                </Link>
-              ) : (
-                <span className="font-semibold text-[var(--text)]">{title}</span>
-              )}
-              {meta ? <span className="text-[var(--muted)]"> — {meta}</span> : null}
+                <>
+                  {" "}
+                  <Link
+                    className="link-ring text-[var(--text)] underline decoration-[var(--rule-soft)] underline-offset-4"
+                    href={`/portfolio/${slug}/`}
+                  >
+                    [ see details ]
+                  </Link>
+                </>
+              ) : null}
             </li>
           );
         })}

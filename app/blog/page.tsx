@@ -5,12 +5,10 @@ import { Heading } from "@/components/Heading";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { blogPosts } from "@/content/blog";
 
-const subtitle =
-  "Every piece I have written, from case studies and tutorials to short posts on X. Each row opens the piece.";
-
 export const metadata: Metadata = {
   title: "Blog",
-  description: subtitle,
+  description:
+    "Blog posts by Abdulganiy Adeleke on developer tools, documentation, open source, and community.",
   alternates: {
     canonical: "/blog/",
   },
@@ -27,7 +25,6 @@ export default function BlogPage() {
 
       <header className="mt-10">
         <Heading level={1}>Blog</Heading>
-        <p className="mt-3 text-base leading-8 text-[var(--muted)]">{subtitle}</p>
       </header>
 
       {posts.length === 0 ? (

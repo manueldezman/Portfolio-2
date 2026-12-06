@@ -12,8 +12,11 @@ export function ArticleNoteItem({ item }: { item: PortfolioItem }) {
   }
 
   return (
-    <Link className={titleClass} href={`/portfolio/${item.slug}/`}>
-      {label}
-    </Link>
+    <>
+      <span className="font-semibold text-[var(--text)]">{label}</span>{" "}
+      <Link className={titleClass} href={`/portfolio/${item.slug}/`}>
+        [ {item.linkLabel ?? "read"} ]
+      </Link>
+    </>
   );
 }

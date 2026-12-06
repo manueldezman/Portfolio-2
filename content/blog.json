@@ -1,6 +1,7 @@
 [
   {
     "title": "Case Study: How I Made Mezo's Documentation Agent-Ready",
+    "shortTitle": "making Mezo's documentation agent-ready",
     "href": "/blog/how-i-made-mezo-documentation-agent-ready/",
     "date": "2026-11-16",
     "description": "How I improved Mezo's documentation agent-readiness score from 41 to 100 with 8 PRs.",
@@ -10,6 +11,7 @@
   },
   {
     "title": "TUI vs CLI: Is There Any Difference?",
+    "shortTitle": "TUI vs CLI",
     "href": "/blog/tui-vs-cli/",
     "date": "2026-10-13",
     "description": "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation, with Git and Lazygit.",
@@ -19,6 +21,7 @@
   },
   {
     "title": "How to make technical documentation AI-ready: prevent information loss in Markdown",
+    "shortTitle": "making technical documentation AI-ready",
     "href": "https://hackmamba.io/technical-documentation/how-to-make-technical-documentation-ai-ready-with-markdown/",
     "date": "2026-09-10",
     "description": "How Markdown conversion can drop information from developer docs, and the practices that keep tabbed content and code intact for AI readers.",
@@ -28,6 +31,7 @@
   },
   {
     "title": "How to Never Run Out of Ideas",
+    "shortTitle": "how to never run out of ideas",
     "href": "https://0xdezman.substack.com/p/how-to-never-run-out-of-ideas",
     "date": "2026-08-08",
     "description": "A practical system for generating better ideas, consistently.",
@@ -37,6 +41,7 @@
   },
   {
     "title": "Is SearchApi a Good SerpApi Alternative for RAG and AI Automation Workflows? A Data-Backed Comparison",
+    "shortTitle": "SearchAPI vs SerpAPI",
     "href": "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
     "date": "2026-07-16",
     "description": "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
@@ -46,15 +51,17 @@
   },
   {
     "title": "Why the Revealing Module Pattern property won't update (and how to fix it)",
+    "shortTitle": "how to fix a revealing module property that won't update",
     "href": "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
     "date": "2026-04-13",
     "description": "A walk through the JavaScript closure and IIFE pitfall that leaves a returned property stale.",
     "tags": ["javascript", "closures", "modules"],
-    "type": "Explainer",
+    "type": "Tutorial",
     "preview": "/blog/previews/revealing-module.png"
   },
   {
     "title": "How to Fix CORS Errors in Your Frontend App Using a Proxy Server",
+    "shortTitle": "how to fix CORS errors with a proxy server",
     "href": "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
     "date": "2026-03-27",
     "description": "Why browser API calls fail with a failed to fetch error and how a proxy server fixes them.",
@@ -64,6 +71,7 @@
   },
   {
     "title": "How to Fix Form Validation UX: Switching from :invalid to :user-invalid",
+    "shortTitle": "how to fix form validation UX",
     "href": "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
     "date": "2026-02-16",
     "description": "How to stop premature validation messages by moving from :invalid to :user-invalid.",
@@ -73,6 +81,7 @@
   },
   {
     "title": "How SEDA Revolutionizes Solana Perps Feeds",
+    "shortTitle": "how SEDA revolutionizes Solana perps feeds",
     "href": "https://x.com/0xDezman/status/1977466528674025543?s=20",
     "date": "2025-10-12",
     "description": "How SEDA data feeds can outperform traditional oracle setups for Solana perpetual futures.",
@@ -82,6 +91,7 @@
   },
   {
     "title": "Private Intelligence: Medical AI with Arcium Secure Compute",
+    "shortTitle": "private intelligence in medical AI",
     "href": "https://x.com/0xDezman/status/1971693881252073983?s=20",
     "date": "2025-09-26",
     "description": "A look at privacy-preserving compute for medical AI with Arcium Secure Compute.",

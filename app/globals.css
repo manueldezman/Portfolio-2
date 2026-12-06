@@ -677,7 +677,7 @@ body::after {
 #pf-articles:checked ~ .portfolio-panel[data-section="articles"],
 #pf-documentation:checked ~ .portfolio-panel[data-section="documentation"],
 #pf-tooling:checked ~ .portfolio-panel[data-section="tooling"],
-#pf-videos:checked ~ .portfolio-panel[data-section="videos"],
+#pf-contents:checked ~ .portfolio-panel[data-section="contents"],
 #pf-open-source:checked ~ .portfolio-panel[data-section="open-source"],
 #pf-community:checked ~ .portfolio-panel[data-section="community"] {
   display: block;

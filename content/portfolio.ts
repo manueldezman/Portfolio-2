@@ -17,6 +17,10 @@ export type PortfolioItem = {
   articleNote?: ArticleNote;
   readiness?: AgentReadiness;
   prefix?: string;
+  /** Short bracketed link label, e.g. `read` or `see demo`. */
+  linkLabel?: string;
+  /** Full title for detail pages when the list title is shortened. */
+  fullTitle?: string;
 };
 
 export type AgentReadiness = {
@@ -41,6 +45,11 @@ export type PortfolioVideo = {
 export type PortfolioPlaylist = {
   title: string;
   href: string;
+};
+
+export type ContentsGroup = {
+  title: string;
+  playlists: PortfolioPlaylist[];
   videos: PortfolioVideo[];
 };
 
@@ -54,15 +63,12 @@ export type PortfolioCaseStudy = {
   sections: Array<{ id: string; label: string; body: string }>;
 };
 
-export type OpenSourcePullRequest = {
-  title: string;
-  href: string;
-  status: string;
-};
-
-export type OpenSourceRepository = {
+export type OpenSourceGroup = {
+  name: string;
   repository: string;
-  prs: OpenSourcePullRequest[];
+  mergedCount: number;
+  /** Sentences with optional inline `[label](url)` links. */
+  points: string[];
 };
 
 export type CommunityActivityField = {
@@ -74,6 +80,7 @@ export type CommunityActivity = {
   title: string;
   slug?: string;
   meta?: string;
+  summary?: string;
   detail: string;
   fields: CommunityActivityField[];
   images?: CommunityProofImage[];
@@ -91,6 +98,7 @@ export type CommunityEvent = {
   title: string;
   slug?: string;
   meta?: string;
+  summary?: string;
   fields: CommunityActivityField[];
   proofLinks: Array<{ label: string; href: string }>;
   images: CommunityProofImage[];
@@ -152,16 +160,19 @@ export const apiDocumentationItems: PortfolioItem[] = [
 
 export const developerToolItems: PortfolioItem[] = [
   {
-    title: "botchain skills and MCP",
+    title: "I built agent skills and MCP server for BotChain",
     description: "A toolkit for building BOT Chain skills and Model Context Protocol integrations.",
-    href: "https://github.com/manueldezman/botchain-init-toolkit/tree/main",
-    caseStudySlug: "botchain-skills-and-mcp",
+    href: "https://www.youtube.com/watch?v=BXJV3aDqKaQ",
+    linkLabel: "see demo",
   },
 ];
 
 export const articleItems: PortfolioItem[] = [
   {
-    title: "How to make technical documentation AI-ready: prevent information loss in Markdown",
+    title: "how to prevent content loss in agent documentation",
+    fullTitle: "How to make technical documentation AI-ready: prevent information loss in Markdown",
+    prefix: "tutorial: ",
+    linkLabel: "read",
     slug: "ai-ready-documentation-information-loss",
     description: "Covers Markdown practices that make developer documentation easier for AI systems to consume.",
     href: "https://hackmamba.io/technical-documentation/how-to-make-technical-documentation-ai-ready-with-markdown/",
@@ -181,43 +192,58 @@ export const articleItems: PortfolioItem[] = [
     },
   },
   {
-    title: "How to Fix CORS Errors in Your Frontend App Using a Proxy Server",
+    title: "how to fix CORS errors with a proxy server",
+    prefix: "tutorial: ",
+    linkLabel: "read",
     description: "Guides developers through diagnosing failed browser requests and fixing them with a proxy server.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
   },
   {
-    title: "How to Fix Form Validation UX: Switching from :invalid to :user-invalid",
+    title: "how to fix form validation UX problem",
+    prefix: "tutorial: ",
+    linkLabel: "read",
     description: "Teaches a modern CSS approach for avoiding premature validation messages.",
     href: "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
   },
   {
-    title: "Why the Revealing Module Pattern property won't update (and how to fix it)",
+    title: "how to fix a revealing module property that won't update",
+    prefix: "tutorial: ",
+    linkLabel: "read",
     description: "Walks through a JavaScript closure and IIFE pitfall that causes stale returned properties.",
     href: "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
   },
   {
-    title: "TUI vs CLI: Is There Any Difference?",
+    title: "TUI vs CLI",
+    prefix: "explainer: ",
+    linkLabel: "read",
     description:
       "A simple explainer on how TUIs and CLIs differ in expressing intent, terminal output, and automation, with Git and Lazygit.",
     href: "/blog/tui-vs-cli/",
   },
   {
-    title: "Is SearchApi a Good SerpApi Alternative for RAG and AI Automation Workflows? A Data-Backed Comparison",
+    title: "SearchAPI vs SerpAPI",
+    prefix: "benchmark: ",
+    linkLabel: "read",
     description:
       "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
     href: "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
   },
 ];
 
-export const playlistItems: PortfolioPlaylist[] = [
+export const contentsGroups: ContentsGroup[] = [
   {
-    title: "AI fundamentals",
-    href: "https://youtube.com/playlist?list=PLBrXj7vjmXss&si=4vLMGWKEl5Hfsddl",
-    videos: [
+    title: "Shorts",
+    playlists: [
       {
-        title: "AI Tokens Video Explainer",
-        href: "https://x.com/0xDezman/status/2085081363410202639?s=20",
+        title: "AI fundamentals",
+        href: "https://youtube.com/playlist?list=PLBrXj7vjmXss&si=4vLMGWKEl5Hfsddl",
       },
+      {
+        title: "Blockchain fundamentals",
+        href: "https://youtube.com/playlist?list=PLXTXM9gvoaaI&si=G1pfMZGY6dVjHSRw",
+      },
+    ],
+    videos: [
       {
         title: "Slopsquatting and AI-Generated Dependency Risk",
         href: "https://www.youtube.com/shorts/Nvkev1CmVOw",
@@ -225,122 +251,65 @@ export const playlistItems: PortfolioPlaylist[] = [
     ],
   },
   {
-    title: "Blockchain fundamentals",
-    href: "https://youtube.com/playlist?list=PLXTXM9gvoaaI&si=G1pfMZGY6dVjHSRw",
-    videos: [],
+    title: "Product demo",
+    playlists: [],
+    videos: [
+      {
+        title: "Botchain skills and MCP demo",
+        href: "https://www.youtube.com/watch?v=BXJV3aDqKaQ",
+      },
+      {
+        title: "GitHub README Generator demo",
+        href: "https://youtu.be/kzzgYXSS7og",
+      },
+    ],
   },
 ];
 
-export const demoVideoItems: PortfolioVideo[] = [
+export const openSourceGroups: OpenSourceGroup[] = [
   {
-    title: "Botchain skills and MCP demo",
-    href: "https://www.youtube.com/watch?v=BXJV3aDqKaQ",
+    name: "Flagsmith",
+    repository: "Flagsmith/flagsmith",
+    mergedCount: 2,
+    points: [
+      "Walked through the getting-started guide as a new user and found a blocker: the feature flag toggle on the onboarding page returned an error, so new users could not complete setup. Found the cause and fixed it [issue #9085](https://github.com/Flagsmith/flagsmith/issues/9085), [PR #9086](https://github.com/Flagsmith/flagsmith/pull/9086).",
+      "Fixed a link that was hard to read in dark mode [PR #9083](https://github.com/Flagsmith/flagsmith/pull/9083).",
+    ],
   },
   {
-    title: "GitHub README Generator demo",
-    href: "https://youtu.be/kzzgYXSS7og",
-  },
-];
-
-export const openSourceRepositories: OpenSourceRepository[] = [
-  {
+    name: "Mezo",
     repository: "mezo-org/documentation",
-    prs: [
-      {
-        title: "docs: fix SUMMARY.md link extensions (.md vs .mdx)",
-        href: "https://github.com/mezo-org/documentation/pull/345",
-        status: "Merged · October 21, 2026",
-      },
-      {
-        title: "docs: add missing descriptions to 8 non-stub pages",
-        href: "https://github.com/mezo-org/documentation/pull/347",
-        status: "Merged · October 21, 2026",
-      },
-      {
-        title: "feat(docs): add per-page markdown representatives for AI Agents",
-        href: "https://github.com/mezo-org/documentation/pull/349",
-        status: "Merged · October 21, 2026",
-      },
-      {
-        title: "docs: unpublish SUMMARY nav data from site and sitemap",
-        href: "https://github.com/mezo-org/documentation/pull/352",
-        status: "Merged · October 28, 2026",
-      },
-      {
-        title: "Docs/llms txt generation",
-        href: "https://github.com/mezo-org/documentation/pull/354",
-        status: "Merged · October 28, 2026",
-      },
-      {
-        title: "docs: point agents at the llms.txt index from every page",
-        href: "https://github.com/mezo-org/documentation/pull/357",
-        status: "Merged · November 9, 2026",
-      },
-      {
-        title: "docs: add the llms.txt pointer to generated markdown pages",
-        href: "https://github.com/mezo-org/documentation/pull/360",
-        status: "Merged · November 12, 2026",
-      },
-      {
-        title: "docs: write full links in generated markdown",
-        href: "https://github.com/mezo-org/documentation/pull/362",
-        status: "Merged · November 12, 2026",
-      },
+    mergedCount: 8,
+    points: [
+      "Prepared the documentation to be discovered and consumed by coding agents.",
+      "Published a [case study](/blog/how-i-made-mezo-documentation-agent-ready/) of the process, including how I found that a hidden instruction can be invisible to some coding agents.",
     ],
   },
   {
-    repository: "TheOdinProject/curriculum",
-    prs: [
-      {
-        title: "Forms validations: Replace :valid with mordern :user-valid pseudo-class",
-        href: "https://github.com/TheOdinProject/curriculum/pull/30815",
-        status: "Merged · February 17, 2026",
-      },
-      {
-        title: "webpack: add Node.js version requirement",
-        href: "https://github.com/TheOdinProject/curriculum/pull/30905",
-        status: "Merged · March 12, 2026",
-      },
-      {
-        title: "Form Validation with JavaScript: Update CSS pseudo-classes for form validation",
-        href: "https://github.com/TheOdinProject/curriculum/pull/30994",
-        status: "Merged · April 16, 2026",
-      },
-    ],
-  },
-  {
+    name: "Intuition",
     repository: "0xIntuition/intuition-docs",
-    prs: [
-      {
-        title: "fix(docs): correct protocol package name",
-        href: "https://github.com/0xIntuition/intuition-docs/pull/90",
-        status: "Merged · July 29, 2026",
-      },
-      {
-        title: "fix(docs): correct browser extension links",
-        href: "https://github.com/0xIntuition/intuition-docs/pull/91",
-        status: "Merged · July 29, 2026",
-      },
-      {
-        title: "docs: correct staking currency from ETH to TRUST",
-        href: "https://github.com/0xIntuition/intuition-docs/pull/92",
-        status: "Merged · July 29, 2026",
-      },
-      {
-        title: "fix(docs): fix tab content loss in llms-full.txt and llms-medium.txt",
-        href: "https://github.com/0xIntuition/intuition-docs/pull/110",
-        status: "Merged · October 20, 2026",
-      },
+    mergedCount: 4,
+    points: [
+      "Fixed the documentation generator dropping tabbed content (install commands, network tabs) from the files coding agents read [PR #110](https://github.com/0xIntuition/intuition-docs/pull/110).",
+      "Corrected 19 outdated currency references across 7 pages after coding agents kept citing the wrong one [PR #92](https://github.com/0xIntuition/intuition-docs/pull/92).",
+      "Fixed a broken install command and broken links [PR #90](https://github.com/0xIntuition/intuition-docs/pull/90), [PR #91](https://github.com/0xIntuition/intuition-docs/pull/91).",
     ],
   },
   {
+    name: "The Odin Project",
+    repository: "TheOdinProject/curriculum",
+    mergedCount: 4,
+    points: [
+      "Updated the form validation lesson, which showed validation styles before any user interaction, to teach :user-valid and :user-invalid instead [issue #30786](https://github.com/TheOdinProject/curriculum/issues/30786), [PR #30815](https://github.com/TheOdinProject/curriculum/pull/30815).",
+      "Removed an instruction that sent learners to documentation relying on a concept taught in a later lesson [PR #31104](https://github.com/TheOdinProject/curriculum/pull/31104). The curriculum serves 1.8M+ learners.",
+    ],
+  },
+  {
+    name: "EmPay HRMS",
     repository: "rushikesh-bobade/empay-hrms",
-    prs: [
-      {
-        title: "Docs/openapi api reference",
-        href: "https://github.com/rushikesh-bobade/empay-hrms/pull/145",
-        status: "Merged · August 1, 2026",
-      },
+    mergedCount: 1,
+    points: [
+      "Wrote the API specification for all 49 endpoints of an open-source HR platform, then used it to rewrite the API docs [PR #145](https://github.com/rushikesh-bobade/empay-hrms/pull/145), merged with positive maintainer feedback.",
     ],
   },
 ];
@@ -349,6 +318,8 @@ export const openSourceRepositories: OpenSourceRepository[] = [
 const educationWorkshopsActivity: CommunityActivity = {
   title: "Education & Workshops",
   slug: "kodespot-learning-hub",
+  summary:
+    "Tutored undergraduate students on smart contract and blockchain development for 2 cohorts",
   detail:
     "Co-founded Kodespot with friends as an undergraduate community where we tutored fellow students in DeFi, smart contract development, and software development. It ran for two cohorts until we graduated.",
   fields: [
@@ -377,17 +348,11 @@ const educationWorkshopsActivity: CommunityActivity = {
   ],
 };
 
-const speakingActivity: CommunityActivity = {
-  title: "Speaking & Thought Leadership",
-  slug: "speaking-and-thought-leadership",
-  meta: "Open to opportunities",
-  detail: "I'm open to talks, AMAs, panels, and recorded sessions.",
-  fields: [],
-};
-
 export const communityEvent: CommunityEvent = {
   title: "Developer Events — Techie Soiree",
   slug: "techie-soiree",
+  summary:
+    "Hosted Techie Soiree in partnership with AngelHack with 200+ developers in attendance.",
   fields: [
     { label: "Role", value: "Co-organizer" },
     { label: "Date", value: "July 2024" },
@@ -442,7 +407,6 @@ export const communityEvent: CommunityEvent = {
 export const developerCommunityEntries: DeveloperCommunityEntry[] = [
   { kind: "activity", activity: educationWorkshopsActivity },
   { kind: "event", event: communityEvent },
-  { kind: "activity", activity: speakingActivity },
 ];
 
 // Unlisted: GitHub README Generator case study pulled until its issues are fixed.
@@ -489,36 +453,5 @@ export const portfolioCaseStudies: PortfolioCaseStudy[] = [
       { label: "Docs Repo", href: "https://github.com/manueldezman/hookline-docs" },
     ],
     sections: [],
-  },
-  {
-    slug: "botchain-skills-and-mcp",
-    title: "botchain skills and MCP",
-    summary:
-      "A single-command BOT Chain agent toolkit that combines a reusable skill with MCP tool calling for AI-assisted on-chain development.",
-    links: [
-      { label: "Documentation", href: "https://manueldezman.github.io/botchain-init-toolkit/#install" },
-      { label: "GitHub", href: "https://github.com/manueldezman/botchain-init-toolkit/tree/main" },
-    ],
-    demoVideo: {
-      youtubeId: "BXJV3aDqKaQ",
-      title: "Demo of the botchain skills and MCP toolkit",
-    },
-    sections: [
-      {
-        id: "problem",
-        label: "Problem",
-        body: "I wanted to build on BOT Chain for a hackathon using my coding agent. The available AI agent resources were limited to a prompt, which was not enough for my workflow because the project involved tool calling and reliable on-chain actions.",
-      },
-      {
-        id: "approach",
-        label: "My solution",
-        body: "I built a BOT Chain agent skill and MCP server for the workflow. The skill packages BOT Chain engineering context, while the MCP gives the agent executable tools, so it can act instead of only following prompt instructions.",
-      },
-      {
-        id: "outcome",
-        label: "Outcome",
-        body: "The result is a single-command toolkit that turns Claude Code, Codex, Cursor, and Windsurf into specialized BOT Chain engineering agents. It supports scaffold, compile, deploy, and verify workflows without leaving the prompt.",
-      },
-    ],
   },
 ];
