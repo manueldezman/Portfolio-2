@@ -31,21 +31,6 @@
     "previewAnim": "/blog/previews/tui-vs-cli.webp"
   },
   {
-    "title": "How to make technical documentation AI-ready: prevent information loss in Markdown",
-    "shortTitle": "making technical documentation AI-ready",
-    "href": "https://hackmamba.io/technical-documentation/how-to-make-technical-documentation-ai-ready-with-markdown/",
-    "date": "2026-09-10",
-    "description": "How Markdown conversion can drop information from developer docs, and the practices that keep tabbed content and code intact for AI readers.",
-    "tags": [
-      "documentation",
-      "markdown",
-      "ai agents"
-    ],
-    "type": "Tutorial",
-    "preview": "/blog/previews/ai-ready-docs.png",
-    "previewAnim": "/blog/previews/ai-ready-docs.webp"
-  },
-  {
     "title": "How to Never Run Out of Ideas",
     "shortTitle": "how to never run out of ideas",
     "href": "https://0xdezman.substack.com/p/how-to-never-run-out-of-ideas",
@@ -63,7 +48,8 @@
   {
     "title": "Is SearchApi a Good SerpApi Alternative for RAG and AI Automation Workflows? A Data-Backed Comparison",
     "shortTitle": "SearchAPI vs SerpAPI",
-    "href": "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
+    "canonical": "https://0xdezman.hashnode.dev/is-searchapi-a-good-serpapi-alternative-for-rag-and-ai-automation-workflows-a-data-backed-comparison",
+    "href": "/blog/searchapi/",
     "date": "2026-07-16",
     "description": "Two benchmark runs comparing SearchApi and SerpApi on latency, usable-result availability, relevance, LLM answer completeness, pricing, and search-engine support.",
     "tags": [
@@ -78,7 +64,8 @@
   {
     "title": "Why the Revealing Module Pattern property won't update (and how to fix it)",
     "shortTitle": "how to fix a revealing module property that won't update",
-    "href": "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
+    "canonical": "https://0xdezman.hashnode.dev/why-the-revealing-module-pattern-property-won-t-update-and-how-to-fix-it",
+    "href": "/blog/revealing-module/",
     "date": "2026-04-13",
     "description": "A walk through the JavaScript closure and IIFE pitfall that leaves a returned property stale.",
     "tags": [
@@ -93,7 +80,8 @@
   {
     "title": "How to Fix CORS Errors in Your Frontend App Using a Proxy Server",
     "shortTitle": "how to fix CORS errors with a proxy server",
-    "href": "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
+    "canonical": "https://0xdezman.hashnode.dev/how-to-fix-cors-errors-in-your-frontend-app-using-a-proxy-server",
+    "href": "/blog/cors/",
     "date": "2026-03-27",
     "description": "Why browser API calls fail with a failed to fetch error and how a proxy server fixes them.",
     "tags": [
@@ -108,7 +96,8 @@
   {
     "title": "How to Fix Form Validation UX: Switching from :invalid to :user-invalid",
     "shortTitle": "how to fix form validation UX",
-    "href": "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
+    "canonical": "https://0xdezman.hashnode.dev/how-to-fix-form-validation-ux-switching-from-invalid-to-user-invalid",
+    "href": "/blog/form-validation/",
     "date": "2026-02-16",
     "description": "How to stop premature validation messages by moving from :invalid to :user-invalid.",
     "tags": [
@@ -121,9 +110,25 @@
     "previewAnim": "/blog/previews/form-validation.webp"
   },
   {
+    "title": "Mercenaries vs Missionaries",
+    "shortTitle": "mercenaries vs missionaries",
+    "href": "/blog/mercenaries/",
+    "date": "2026-12-07",
+    "description": "What makes an ideal community member. Mercenaries follow rewards. Missionaries follow the project mission.",
+    "tags": [
+      "community",
+      "crypto",
+      "incentives"
+    ],
+    "type": "Essay",
+    "preview": "/blog/previews/mercenaries.png",
+    "previewAnim": "/blog/previews/mercenaries.webp"
+  },
+  {
     "title": "How SEDA Revolutionizes Solana Perps Feeds",
     "shortTitle": "how SEDA revolutionizes Solana perps feeds",
-    "href": "https://x.com/0xDezman/status/1977466528674025543?s=20",
+    "canonical": "https://x.com/0xDezman/status/1977466528674025543?s=20",
+    "href": "/blog/seda/",
     "date": "2025-10-12",
     "description": "How SEDA data feeds can outperform traditional oracle setups for Solana perpetual futures.",
     "tags": [
@@ -138,7 +143,8 @@
   {
     "title": "Private Intelligence: Medical AI with Arcium Secure Compute",
     "shortTitle": "private intelligence in medical AI",
-    "href": "https://x.com/0xDezman/status/1971693881252073983?s=20",
+    "canonical": "https://x.com/0xDezman/status/1971693881252073983?s=20",
+    "href": "/blog/arcium/",
     "date": "2025-09-26",
     "description": "A look at privacy-preserving compute for medical AI with Arcium Secure Compute.",
     "tags": [

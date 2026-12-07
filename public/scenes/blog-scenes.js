@@ -15,13 +15,357 @@
   const TEAL_FAR = '#a9c9d1';
   const HOME = { hF: [12, -60], hB: [-4, -52] };
 
-  function box(g, x, y, w, h, fill, r) {
+  function box(g, x, y, w, h, fill, r, lw, col) {
     rr(g, x, y, w, h, r == null ? 4 : r);
-    inkFill(g, fill || C.paper, 1.4);
+    inkFill(g, fill || C.paper, lw == null ? 1.4 : lw, col);
   }
 
   function line(g, x0, y0, x1, y1, lw, col) {
     ln(g, x0, y0, x1, y1, lw || 1.6, col || C.ink);
+  }
+
+  const PURPLE = '#7c5cbf';
+  const GREEN = '#2f855a';
+  const GREEN_SOFT = '#eef7f0';
+  const RED_SOFT = '#fdecec';
+  const CONSOLE = '#2b2b2b';
+  const CREAM = '#fffaf0';
+  const BUTTER = '#fdf0cf';
+
+  function dashed(g, x, y, w, h, r, col) {
+    g.save();
+    g.strokeStyle = col || C.faint;
+    g.lineWidth = 1.2;
+    g.setLineDash([4, 3]);
+    rr(g, x, y, w, h, r);
+    g.stroke();
+    g.restore();
+  }
+
+  function typeOf(s, k) {
+    return s.slice(0, Math.round(Math.max(0, Math.min(1, k)) * s.length));
+  }
+
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  // ---------- the beat clock, shared by every option ----------
+  function beats(T) {
+    const at = (a, b) => (T < 0 ? 0 : seg(T, a, b));
+    const pop = (a, b) => (T < 0 ? 0 : E.back(seg(T, a, b)));
+    return {
+      press: T < 0 ? 0 : E.in(seg(T, 0.48, 0.6)) * (1 - E.out(seg(T, 0.62, 0.8))),
+      directK: at(0.82, 1.3),
+      blockK: pop(1.28, 1.6),
+      consoleK: at(1.42, 1.78),
+      directOut: at(3.85, 4.15),
+      curlK: at(2.15, 2.6),
+      curlOk: pop(2.62, 2.82),
+      nodeK: at(2.98, 3.5),
+      nodeOk: pop(3.52, 3.72),
+      proxyK: at(4.05, 4.45),
+      upK: at(4.45, 4.8),
+      ytOk: pop(4.82, 5.05),
+      fillK: at(5.05, 5.95),
+      appOk: pop(5.88, 6.12),
+      capA: T < 0 ? 1 : 1 - seg(T, 2.85, 3.15),
+      capB: at(5.7, 6.0),
+    };
+  }
+
+  function captions(g, b, capY) {
+    g.save();
+    if (b.capA > 0.02) {
+      g.save();
+      g.globalAlpha *= b.capA;
+      text(g, 'blocked in the browser', 0, capY, 10.5, C.muted);
+      g.restore();
+    }
+    if (b.capB > 0.02) {
+      g.save();
+      g.globalAlpha *= b.capB;
+      text(g, 'the proxy fetches it', 0, capY, 10.5, INK);
+      g.restore();
+    }
+    g.restore();
+  }
+
+  function drawBrowserMini(g, r, o) {
+    win(g, r.x, r.y, r.w, r.h, 'browser', C.paper);
+    box(g, r.x + 6, r.y + 18, r.w - 12, 11, C.chip, 3, 0);
+    text(g, '127.0.0.1:5500', r.x + 10, r.y + 26.5, 6.4, C.muted, 'left');
+    box(g, r.x + 6, r.y + 36, r.w - 40, 16, C.paper, 3, 1.1, C.faint);
+    text(g, 'youtube.com/watch', r.x + 10, r.y + 47, 6.4, C.muted, 'left');
+    box(g, r.x + r.w - 32, r.y + 36 + o.press * 1.2, 26, 16, INK, 3, 0);
+    text(g, 'Fetch', r.x + r.w - 19, r.y + 47 + o.press * 1.2, 6.8, C.paper);
+  }
+
+  function drawPage(g, r, o) {
+    const failA = 1 - Math.min(1, o.fillK * 3);
+    win(g, r.x, r.y, r.w, r.h, 'youtube.com', C.paper);
+    box(g, r.x + 6, r.y + 18, r.w - 12, 11, C.chip, 3, 0);
+    text(g, 'youtube.com/watch', r.x + 10, r.y + 26.5, 6.4, C.muted, 'left');
+    const bx = r.x + 6, by = r.y + 34, bw = r.w - 12, bh = r.h - 40;
+
+    if (failA > 0.02) {
+      g.save();
+      g.globalAlpha *= failA;
+      dashed(g, bx, by, bw, bh, 4, o.blockK > 0.02 ? '#e3b0b0' : C.faint);
+      if (o.blockK < 0.02) {
+        text(g, 'no page yet', bx + bw / 2, by + bh / 2 + 2, 6.6, C.faint);
+      } else {
+        g.save();
+        g.globalAlpha *= Math.min(1, o.blockK);
+        g.translate(bx + bw / 2, by + 14);
+        g.scale(o.blockK, o.blockK);
+        ln(g, -4, -4, 4, 4, 2, RED);
+        ln(g, -4, 4, 4, -4, 2, RED);
+        g.restore();
+        text(g, 'CORS blocked', bx + bw / 2, by + 29, 7.2, RED);
+        text(g, 'the browser cannot read this page', bx + bw / 2, by + 39, 5.6, C.muted);
+      }
+      g.restore();
+    }
+
+    if (o.fillK > 0.02) {
+      g.save();
+      g.globalAlpha *= Math.min(1, o.fillK);
+      box(g, bx, by, bw, bh, '#f5faf6', 4, 1.2, '#a8cdb4');
+      box(g, bx + 5, by + 5, 34, 24, CONSOLE, 3, 0);
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.moveTo(bx + 17, by + 10);
+      g.lineTo(bx + 17, by + 24);
+      g.lineTo(bx + 27, by + 17);
+      g.closePath();
+      g.fill();
+      text(g, 'video title', bx + 46, by + 14, 7.6, INK, 'left');
+      g.fillStyle = C.soft;
+      g.fillRect(bx + 46, by + 21, bw - 56, 2.2);
+      g.fillRect(bx + 46, by + 27, bw - 70, 2.2);
+      g.fillRect(bx + 46, by + 33, bw - 62, 2.2);
+      if (o.appOk > 0.02) {
+        g.save();
+        g.globalAlpha *= Math.min(1, o.appOk);
+        pill(g, bx + bw - 16, by + 10, '200', C.green, C.greenInk, 7.5);
+        g.restore();
+      }
+      g.restore();
+    }
+  }
+
+  function drawWideTerminal(g, r, o) {
+    term(g, r.x, r.y, r.w, r.h, 'terminal');
+    if (o.nodeOk > 0.02) {
+      g.save();
+      g.globalAlpha *= Math.min(1, o.nodeOk);
+      circle(g, r.x + r.w - 12, r.y + 6.5, 2.6);
+      inkFill(g, '#7fce8f', 0.8);
+      g.restore();
+    }
+    const rows = [r.y + 30, r.y + 52, r.y + 74];
+    const lx = r.x + 12, rx = r.x + r.w - 12;
+    if (o.curlK > 0.01) {
+      text(g, typeOf('$ curl youtube.com', o.curlK), lx, rows[0], 9, '#e8e8e8', 'left');
+    }
+    if (o.curlOk > 0.02) {
+      g.save();
+      g.globalAlpha *= Math.min(1, o.curlOk);
+      text(g, '200', rx, rows[0], 9, '#7fce8f', 'right');
+      g.restore();
+    }
+    if (o.nodeK > 0.01) {
+      text(g, typeOf('$ node server.js', o.nodeK), lx, rows[1], 9, '#e8e8e8', 'left');
+    }
+    if (o.nodeOk > 0.02) {
+      g.save();
+      g.globalAlpha *= Math.min(1, o.nodeOk);
+      text(g, 'listening :3000', rx, rows[1], 9, '#7fce8f', 'right');
+      g.restore();
+    }
+    if (o.upK > 0.02) {
+      text(g, 'GET /fetch', lx, rows[2], 9, '#e8e8e8', 'left');
+    }
+    if (o.ytOk > 0.02) {
+      g.save();
+      g.globalAlpha *= Math.min(1, o.ytOk);
+      text(g, '200', rx, rows[2], 9, '#7fce8f', 'right');
+      g.restore();
+    }
+  }
+
+  // a padlock, open or shut
+  function lock(g, x, y, s, open, col) {
+    g.save();
+    g.translate(x, y);
+    g.scale(s || 1, s || 1);
+    g.strokeStyle = col || INK;
+    g.lineWidth = 1.6;
+    g.lineCap = 'round';
+    rr(g, -6, -1, 12, 9, 2);
+    inkFill(g, C.paper, 1.6, col || INK);
+    g.beginPath();
+    if (open) {
+      g.arc(3, -4, 3.6, Math.PI * 0.9, Math.PI * 2.05);
+    } else {
+      g.arc(0, -4, 3.6, Math.PI, Math.PI * 2);
+    }
+    g.stroke();
+    g.restore();
+  }
+
+  // a chest x-ray thumbnail
+  function scan(g, x, y, w, h) {
+    box(g, x, y, w, h, '#1d1d1d', 3, 0, '#1d1d1d');
+    g.save();
+    g.strokeStyle = 'rgba(255,255,255,0.72)';
+    g.lineWidth = 1.1;
+    g.beginPath();
+    g.ellipse(x + w / 2, y + h / 2, w * 0.16, h * 0.42, 0, 0, Math.PI * 2);
+    g.stroke();
+    for (let i = 0; i < 4; i++) {
+      const ry = y + h * 0.24 + i * h * 0.14;
+      g.beginPath();
+      g.moveTo(x + w * 0.22, ry);
+      g.quadraticCurveTo(x + w * 0.5, ry - h * 0.06, x + w * 0.78, ry);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(x + w * 0.22, ry + 2);
+      g.quadraticCurveTo(x + w * 0.5, ry + h * 0.06, x + w * 0.78, ry + 2);
+      g.stroke();
+    }
+    g.restore();
+    box(g, x + w / 2 - 1.2, y + 4, 2.4, h - 8, 'rgba(255,255,255,0.35)', 0, 0, 'rgba(255,255,255,0.35)');
+  }
+
+  // an arrow-shaped sign board; dir 1 points right, dir -1 points left
+  function sign(g, x, y, w, h, label, dir) {
+    g.save();
+    g.beginPath();
+    if (dir === -1) {
+      g.moveTo(x + w, y);
+      g.lineTo(x + 12, y);
+      g.lineTo(x, y + h / 2);
+      g.lineTo(x + 12, y + h);
+      g.lineTo(x + w, y + h);
+    } else {
+      g.moveTo(x, y);
+      g.lineTo(x + w - 12, y);
+      g.lineTo(x + w, y + h / 2);
+      g.lineTo(x + w - 12, y + h);
+      g.lineTo(x, y + h);
+    }
+    g.closePath();
+    inkFill(g, C.butterSoft, 1.6, INK);
+    text(g, label, x + (dir === -1 ? 18 : 10), y + h / 2 + 3, 8.2, INK, 'left');
+    g.restore();
+  }
+
+  // one grey person in the crowd
+  function crowdPerson(g, x, top, s, alpha) {
+    g.save();
+    g.globalAlpha *= alpha;
+    g.fillStyle = C.soft;
+    g.beginPath();
+    g.arc(x, top + 8 * s, 6.4 * s, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.moveTo(x - 11 * s, 0);
+    g.quadraticCurveTo(x - 10 * s, top + 13 * s, x, top + 14 * s);
+    g.quadraticCurveTo(x + 10 * s, top + 13 * s, x + 11 * s, 0);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  // tiny icons, drawn in local coordinates around 0,0
+  function icBook(g, s) {
+    const z = (s || 12) / 12;
+    g.save();
+    g.scale(z, z);
+    g.strokeStyle = INK;
+    g.lineWidth = 1.5;
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(-7, -5);
+    g.quadraticCurveTo(-3.5, -6.5, 0, -4);
+    g.quadraticCurveTo(3.5, -6.5, 7, -5);
+    g.lineTo(7, 5);
+    g.quadraticCurveTo(3.5, 3.5, 0, 6);
+    g.quadraticCurveTo(-3.5, 3.5, -7, 5);
+    g.closePath();
+    g.stroke();
+    ln(g, 0, -4, 0, 6, 1.4, INK);
+    g.restore();
+  }
+
+  function icChat(g, s) {
+    const z = (s || 12) / 12;
+    g.save();
+    g.scale(z, z);
+    g.strokeStyle = INK;
+    g.lineWidth = 1.5;
+    g.lineJoin = 'round';
+    rr(g, -7, -6, 14, 10, 3);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(-2.5, 4);
+    g.lineTo(-3.5, 7.2);
+    g.lineTo(1.2, 4);
+    g.stroke();
+    g.restore();
+  }
+
+  function icSpark(g, s) {
+    const z = (s || 14) / 14;
+    g.save();
+    g.scale(z, z);
+    g.strokeStyle = INK;
+    g.lineWidth = 1.4;
+    g.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.26;
+      ln(g, Math.cos(a) * 6.2, Math.sin(a) * 6.2, Math.cos(a) * 8.6, Math.sin(a) * 8.6, 1.3, INK);
+    }
+    g.restore();
+  }
+
+  function icGlobe(g, s) {
+    const z = (s || 12) / 12;
+    g.save();
+    g.scale(z, z);
+    g.strokeStyle = C.greenInk;
+    g.lineWidth = 1.3;
+    circle(g, 0, 0, 5.6);
+    g.stroke();
+    g.beginPath();
+    g.ellipse(0, 0, 2.4, 5.6, 0, 0, Math.PI * 2);
+    g.stroke();
+    ln(g, -5.6, 0, 5.6, 0, 1.2, C.greenInk);
+    g.restore();
+  }
+
+  function walker(g, k, t) {
+    const ph = (t * 1.37 + 0.18) % 1;
+    const sw = Math.sin(ph * Math.PI * 2);
+    const sc = k || 1;
+    g.save();
+    g.scale(sc, sc);
+    g.strokeStyle = INK;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    circle(g, 0, -38, 4);
+    g.lineWidth = 1.9;
+    g.stroke();
+    g.lineWidth = 2.4;
+    ln(g, 0, -33, 0, -16, 2.4, INK);
+    // arms, opposite to the legs
+    ln(g, 0, -29, -7 * sw, -20, 1.8, INK);
+    ln(g, 0, -29, 7 * sw, -20, 1.8, INK);
+    // legs
+    const f = sw * 8;
+    ln(g, 0, -16, f, -2 - Math.max(0, f) * 0.45, 2.2, INK);
+    ln(g, 0, -16, -f, -2 - Math.max(0, -f) * 0.45, 2.2, INK);
+    g.restore();
   }
 
   function bench(g, x0, x1, top) {
@@ -302,178 +646,287 @@
 
   // 3. SearchApi benchmark. Two funnels, a stopwatch, a scale that tips.
   SC['searchapi'] = {
-    dur: 6.6,
+    dur: 7,
     width: 380,
-    label: 'Result cards fall from two search funnels onto a scale, the stopwatch times the run, and the scale tips toward SearchApi.',
+    label: 'One query forks to two providers. Result slots drop into each lane: SerpApi fills all six, SearchApi fills three and leaves three empty. Time bars show the latency gap, price tags close it, and no side wins everything.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const drop = T < 0 ? 0 : seg(T, 0.8, 1.7);
-      const sweep = T < 0 ? 0 : seg(T, 1.0, 2.6) * fade;
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const at = (a, b) => (T < 0 ? 0 : seg(T, a, b));
+      const pop = (a, b) => (T < 0 ? 0 : E.back(seg(T, a, b)));
 
-      // funnels
-      function funnel(cx, name) {
-        poly(g, [[cx - 16, -175], [cx + 16, -175], [cx + 26, -96], [cx - 26, -96]], true);
-        inkFill(g, C.chip, 1.5);
-        text(g, name, cx, -181, 8.5, C.muted);
-        ln(g, cx - 24, -96, cx + 24, -96, 1.4);
-      }
-      funnel(-118, 'SearchApi');
-      funnel(118, 'SerpApi');
+      const queryK = pop(0.15, 0.45);
+      const forkK = at(0.35, 0.7);
+      const dropK = at(0.75, 1.9);
+      const emptyK = at(2.0, 2.5);
+      const timeK = at(2.5, 3.4);
+      const priceK = pop(3.3, 3.7);
 
-      // scale: balanced, this is a comparison and not a ranking
-      const ang = 0;
+      const LANE = { l: -150, r: 30, w: 120 };
+      const trayTop = -122, trayH = 100, cardH = 13, gap = 2.7;
+
       g.save();
-      g.translate(0, -46);
-      g.rotate(ang);
-      ln(g, -82, 0, 82, 0, 3);
-      g.restore();
-      line(g, 0, -46, 0, 0, 3);
-      line(g, -14, 0, 14, 0, 3);
-      const panL = [-82 * Math.cos(ang), -46 + -82 * Math.sin(ang)];
-      const panR = [82 * Math.cos(ang), -46 + 82 * Math.sin(ang)];
-      line(g, panL[0], panL[1], panL[0], panL[1] + 14, 1.4);
-      line(g, panR[0], panR[1], panR[0], panR[1] + 14, 1.4);
-      box(g, panL[0] - 24, panL[1] + 14, 48, 12, C.chip, 3);
-      box(g, panR[0] - 24, panR[1] + 14, 48, 12, C.chip, 3);
-      ln(g, -118, -96, panL[0], panL[1] - 2, 1.2, C.faint);
-      ln(g, 118, -96, panR[0], panR[1] - 2, 1.2, C.faint);
+      g.globalAlpha *= fade;
 
-      // result cards slide down the chutes into the pans
-      for (let i = 0; i < 3; i++) {
-        const k = E.out3(seg(drop, i * 0.12, 0.55 + i * 0.12));
-        const xL = -118 + 36 * k;
-        const xR = 118 - 36 * k;
-        const y = -90 + 52 * k;
-        box(g, xL - 9, y, 18, 12, C.paper, 2);
-        box(g, xR - 9, y, 18, 12, C.paper, 2);
+      // query chip and fork
+      g.save();
+      g.globalAlpha *= Math.min(1, queryK);
+      g.translate(0, -178);
+      g.scale(queryK, queryK);
+      box(g, -38, -10, 76, 20, C.chip, 5);
+      text(g, 'query', 0, 4, 8.5, INK);
+      g.restore();
+      if (forkK > 0.02) {
+        g.save();
+        g.globalAlpha *= forkK;
+        ln(g, 0, -158, 0, -150, 1.5, C.faint);
+        ln(g, -90, -150, 90, -150, 1.5, C.faint);
+        ln(g, -90, -150, -90, -144, 1.5, C.faint);
+        ln(g, 90, -150, 90, -144, 1.5, C.faint);
+        g.restore();
       }
 
-      // stopwatch on a stand
-      line(g, 26, -92, 26, -60, 2);
-      circle(g, 26, -104, 12);
-      inkFill(g, C.paper, 1.6);
-      const a = -Math.PI / 2 + sweep * Math.PI * 1.7;
-      line(g, 26, -104, 26 + Math.cos(a) * 8, -104 + Math.sin(a) * 8, 1.6, RED);
-      circle(g, 26, -104, 1.6);
-      inkFill(g, INK, 0.8);
+      // lane headers
+      for (const side of ['l', 'r']) {
+        const x = side === 'l' ? -90 : 90;
+        const k = pop(side === 'l' ? 0.5 : 0.6, side === 'l' ? 0.8 : 0.9);
+        if (k > 0.01) {
+          g.save();
+          g.globalAlpha *= Math.min(1, k);
+          text(g, side === 'l' ? 'A' : 'B', x, -134, 9, INK);
+          g.restore();
+        }
+      }
 
+      // trays and cards
+      for (const side of ['l', 'r']) {
+        const x = side === 'l' ? LANE.l : LANE.r;
+        dashed(g, x, trayTop, LANE.w, trayH, 6, C.line);
+        const filled = side === 'l' ? 3 : 6;
+        for (let i = 0; i < 6; i++) {
+          const k = E.out3(seg(dropK, i * 0.1, 0.55 + i * 0.1));
+          if (k <= 0.01) {
+            continue;
+          }
+          const cy = trayTop + 7 + i * (cardH + gap) + (1 - k) * -18;
+          const isFilled = i < filled;
+          const eK = isFilled ? 0 : emptyK;
+          g.save();
+          g.globalAlpha *= Math.min(1, k);
+          if (isFilled) {
+            box(g, x + 8, cy, LANE.w - 16, cardH, C.paper, 3, 1.1, C.faint);
+            ln(g, x + 14, cy + 4.5, x + LANE.w - 22, cy + 4.5, 1.1, C.soft);
+            ln(g, x + 14, cy + 8.5, x + LANE.w - 40, cy + 8.5, 1.1, C.faint);
+          } else {
+            if (eK < 0.02) {
+              box(g, x + 8, cy, LANE.w - 16, cardH, C.paper, 3, 1.1, C.faint);
+            } else {
+              g.save();
+              g.globalAlpha *= eK;
+              dashed(g, x + 8, cy, LANE.w - 16, cardH, 3, '#d9b0b0');
+              text(g, 'empty', x + LANE.w / 2, cy + 9.5, 6, '#c58a8a');
+              g.restore();
+            }
+          }
+          g.restore();
+        }
+      }
+
+      // time bars
+      if (timeK > 0.02) {
+        const bars = [
+          { x: -150, len: 100, v: '4.44s' },
+          { x: 30, len: 26, v: '0.63s' },
+        ];
+        bars.forEach((bar, i) => {
+          const k = E.out3(seg(timeK, i * 0.12, 0.6 + i * 0.12));
+          g.save();
+          g.globalAlpha *= Math.min(1, k * 2);
+          g.fillStyle = i === 0 ? '#e8c9c9' : '#c6ebc9';
+          g.fillRect(bar.x, -14, bar.len * k, 6);
+          text(g, bar.v, bar.x + bar.len * k + 6, -9, 6.8, C.muted, 'left');
+          g.restore();
+        });
+        text(g, 'time', -150, -20, 6.4, C.faint, 'left');
+      }
+
+      // price tags
+      if (priceK > 0.02) {
+        const tags = [
+          { x: -90, v: '$4', good: true },
+          { x: 90, v: '$15', good: false },
+        ];
+        tags.forEach((tag) => {
+          g.save();
+          g.globalAlpha *= Math.min(1, priceK);
+          g.translate(tag.x, 8);
+          g.scale(priceK, priceK);
+          g.rotate(-0.06);
+          box(g, -26, -10, 52, 20, tag.good ? '#fdf0cf' : C.paper, 3, 1.2, tag.good ? '#dfc58b' : C.line);
+          circle(g, -19, 0, 2);
+          inkFill(g, C.paper, 1, tag.good ? '#dfc58b' : C.line);
+          text(g, tag.v, 4, 3.5, 8.5, INK);
+          g.restore();
+        });
+      }
+
+      g.restore();
     },
   };
 
   // 4. Revealing module pattern. The outside label changes, the sealed value does not.
   SC['revealing-module'] = {
-    dur: 6.2,
+    dur: 7,
     width: 380,
-    label: 'A handle on a box turns, the outside label changes to one, but the value behind the glass stays at zero.',
+    label: 'A code editor shows the return statement with lastResult copied into the object, and the console prints 8 then 0. The return line changes to getLastResult, and the console prints 8 then 8.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const turn = T < 0 ? 0 : E.soft(seg(T, 0.8, 1.3)) * (1 - E.soft(seg(T, 1.5, 1.8)));
-      const flip = T < 0 ? 0 : seg(T, 1.5, 2.0) * fade;
-      const stale = T < 0 ? 0 : seg(T, 2.2, 2.6) * fade;
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const at = (a, b) => (T < 0 ? 0 : seg(T, a, b));
+      const pop = (a, b) => (T < 0 ? 0 : E.back(seg(T, a, b)));
+      const typeK = at(0.2, 0.9);
+      const runK = pop(1.2, 1.5);
+      const staleK = pop(2.2, 2.5);
+      const fixK = at(3.2, 3.9);
+      const run2K = pop(4.2, 4.5);
+      const goodK = pop(4.6, 4.9);
 
-      // box with a glass window
-      box(g, -35, -150, 100, 95, C.paper, 5);
-      box(g, -20, -125, 60, 45, stale > 0.5 ? '#fdecec' : C.sky, 3);
-      text(g, '0', 10, -96, 20, stale > 0.5 ? RED : INK);
+      const CW = { x: -180, y: -170, w: 360, h: 96 };
+      const CO = { x: -180, y: -64, w: 360, h: 56 };
 
-      // handle on the left face
       g.save();
-      g.translate(-35, -88);
-      g.rotate(turn * 0.9);
-      circle(g, 0, 0, 6);
-      inkFill(g, C.chip, 1.4);
-      ln(g, 0, 0, 0, -13, 3);
-      g.restore();
+      g.globalAlpha *= fade;
 
-      // outside label flips
-      const tagFill = flip > 0.5 ? '#dafbe1' : C.butterSoft;
-      const tagText = flip > 0.5 ? 'count = 1' : 'count';
-      pill(g, 15, -162, tagText, tagFill, flip > 0.5 ? C.greenInk : C.umber, 8);
-
-      if (stale > 0) {
-        pill(g, 58, -66, 'stale', '#fdecec', RED, 7.5);
+      win(g, CW.x, CW.y, CW.w, CW.h, 'calculator.js', C.paper);
+      const lx = CW.x + 12;
+      const lines = [
+        ['const calculator = (() => {', 30, C.muted],
+        ['  let lastResult = 0;', 43, C.muted],
+      ];
+      lines.forEach(([s, dy, col]) => {
+        if (typeK > dy / 100) {
+          text(g, s, lx, CW.y + dy, 8, col, 'left');
+        }
+      });
+      // line 3: the comment becomes the getter
+      if (typeK > 0.56) {
+        if (fixK < 0.5) {
+          text(g, '  // ...add, subtract, multiply, divide', lx, CW.y + 56, 8, C.soft, 'left');
+        } else {
+          g.save();
+          g.globalAlpha *= fixK;
+          text(g, '  const getLastResult = () => lastResult;', lx, CW.y + 56, 8, GREEN, 'left');
+          g.restore();
+        }
+      }
+      // line 4 and the returned property
+      if (typeK > 0.69) {
+        text(g, '  return { add, subtract, multiply, divide,', lx, CW.y + 69, 8, INK, 'left');
+      }
+      if (typeK > 0.82) {
+        if (fixK < 0.5) {
+          text(g, 'lastResult };', lx + 48, CW.y + 82, 8, staleK > 0.5 ? RED : INK, 'left');
+          if (staleK > 0.5) {
+            g.save();
+            g.strokeStyle = RED;
+            g.lineWidth = 1.2;
+            g.setLineDash([3, 2]);
+            g.beginPath();
+            g.moveTo(lx + 48, CW.y + 86);
+            g.lineTo(lx + 86, CW.y + 86);
+            g.stroke();
+            g.restore();
+          }
+        } else {
+          g.save();
+          g.globalAlpha *= fixK;
+          text(g, 'getLastResult };', lx + 48, CW.y + 82, 8, GREEN, 'left');
+          g.restore();
+        }
       }
 
-      tickBadge(g, 58, -146, flip, 7);
+      // console
+      box(g, CO.x, CO.y, CO.w, CO.h, CONSOLE, 4, 0);
+      text(g, 'console', CO.x + 10, CO.y + 13, 6.2, '#a3a3a3', 'left');
+      if (runK > 0.02) {
+        g.save();
+        g.globalAlpha *= Math.min(1, runK);
+        text(g, '> add(3, 5)  →  8', CO.x + 10, CO.y + 30, 8, '#e8e8e8', 'left');
+        g.restore();
+      }
+      if (staleK > 0.02 && goodK < 0.5) {
+        g.save();
+        g.globalAlpha *= Math.min(1, staleK);
+        text(g, '> lastResult  →  0', CO.x + 10, CO.y + 44, 8, '#f08a8a', 'left');
+        g.restore();
+      }
+      if (goodK > 0.02) {
+        g.save();
+        g.globalAlpha *= Math.min(1, goodK);
+        text(g, '> getLastResult()  →  8', CO.x + 10, CO.y + 44, 8, '#7fce8f', 'left');
+        g.restore();
+      }
+
+      g.restore();
     },
   };
 
   // 5. CORS. A courier with a parcel is stopped, the guard checks the origin, the gate lifts.
   SC['cors'] = {
-    dur: 6.4,
+    dur: 7,
     width: 380,
-    label: 'A courier carries a parcel from a browser to a gate, a guard checks the origin badge, and the gate opens to the server.',
+    label: 'Two equal screens above the terminal. The browser holds only an input and a button. The page screen is the output: the direct call is blocked with a CORS error, then the browser calls the terminal, the terminal fetches the page, and the page shows the video title.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const gate = T < 0 ? 0 : E.soft(seg(T, 1.8, 2.4)) * fade;
-      const greenArrow = T < 0 ? 0 : seg(T, 3.4, 4.0) * fade;
-      const done = T < 0 ? 0 : seg(T, 4.0, 4.3) * fade;
+      const b = beats(T);
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const BW = { x: -140, y: -186, w: 120, h: 84 };
+      const PG = { x: 20, y: -186, w: 120, h: 84 };
+      const TW = { x: -100, y: -76, w: 200, h: 88 };
 
-      let x = -50, gait = { ph: 0, amp: 0 };
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
-      } else {
-        const ws = T < 3.4 ? walkSeg(T, 0.4, 1.6, -50, 38) : walkSeg(T, 4.2, 5.4, 38, -50);
-        x = ws.x;
-        gait = T < 3.4 ? ws : { ...ws, ph: -ws.ph };
-        const guardArm = E.soft(seg(T, 1.2, 1.7)) * (1 - E.soft(seg(T, 1.9, 2.2)));
-        pose = mix(pose, P({ hF: [16, -90], hB: [-4, -52], head: [6, -114], chest: [1, -88] }), guardArm);
-      }
-      pose = legs(pose, gait.ph, gait.amp, { arms: false, stride: gait.stride });
-
-      // browser
-      box(g, -170, -155, 85, 90, C.paper, 5);
-      ln(g, -170, -142, -85, -142, 1.2);
-      text(g, 'browser', -128, -145, 8.5, C.muted);
-      words(g, -160, -125, 62, 2, '#cfcfcf', 2);
-      box(g, -160, -112, 52, 16, C.chip, 3);
-      text(g, 'fetch', -134, -101, 8, C.muted);
-
-      // server rack
-      box(g, 95, -155, 80, 105, C.chip, 5);
-      text(g, 'server', 135, -145, 8.5, C.muted);
-      for (let i = 0; i < 4; i++) {
-        box(g, 105, -130 + i * 20, 60, 13, C.paper, 2);
-        circle(g, 112, -123 + i * 20, 2);
-        inkFill(g, i < 2 ? C.greenInk : C.faint, 0.8);
-      }
-
-      // gate post and arm
-      line(g, 5, -95, 5, 0, 4);
       g.save();
-      g.translate(5, -92);
-      g.rotate(-gate * 1.15);
-      ln(g, 0, 0, 46, 0, 4, RED);
+      g.globalAlpha *= fade;
+      drawBrowserMini(g, BW, b);
+      drawPage(g, PG, b);
+      drawWideTerminal(g, TW, b);
+
+      // the direct call, from the browser to the page, blocked
+      if (b.directK > 0 && b.directOut < 0.98) {
+        g.save();
+        g.globalAlpha *= 1 - b.directOut;
+        arrow(g, [[-20, -170], [12, -170]], { lw: 1.9, col: C.muted, head: 6, k: b.directK });
+        if (b.blockK > 0.02) {
+          g.save();
+          g.globalAlpha *= Math.min(1, b.blockK);
+          g.translate(12, -170);
+          g.scale(b.blockK, b.blockK);
+          ln(g, -4, -4, 4, 4, 2.4, RED);
+          ln(g, -4, 4, 4, -4, 2.4, RED);
+          g.restore();
+        }
+        g.restore();
+      }
+
+      // the fix: browser to terminal, then terminal to the page
+      if (b.proxyK > 0.02) {
+        arrow(g, [[-90, -102], [-90, -76]], { lw: 2.1, col: C.greenInk, head: 6, k: b.proxyK });
+        g.save();
+        g.globalAlpha *= Math.min(1, b.proxyK * 2);
+        text(g, '/fetch', -76, -88, 6.6, C.greenInk, 'left');
+        g.restore();
+      }
+      if (b.upK > 0.02) {
+        arrow(g, [[60, -76], [60, -102]], { lw: 2.1, col: C.greenInk, head: 6, k: b.upK });
+        if (b.ytOk > 0.02) {
+          g.save();
+          g.globalAlpha *= Math.min(1, b.ytOk);
+          pill(g, 84, -88, '200', C.green, C.greenInk, 7.5);
+          g.restore();
+        }
+      }
+
       g.restore();
-      text(g, gate > 0.5 ? '200' : '403', 26, -72, 8.5, gate > 0.5 ? C.greenInk : RED);
-
-      // guard
-      const guardPose = P({ hF: [30, -96], hB: [-4, -52], head: [8, -116] });
-      fig(g, guardPose, 72, 0, { sx: -1, ink: INK });
-      text(g, 'guard', 72, 16, 8, C.muted);
-      if (T >= 1.2 && T < 2.2) {
-        pill(g, 52, -116, 'origin', C.butterSoft, C.umber, 7.5);
-      }
-
-      // courier carrying a parcel
-      fig(g, pose, x, 0, {
-        held: (gg, J) => {
-          const h = J.W(J.handF);
-          box(gg, h[0] - 8, h[1] - 6, 16, 13, C.butter, 2);
-          ln(gg, h[0] - 8, h[1] - 1, h[0] + 8, h[1] - 1, 1.2);
-        },
-      });
-      text(g, 'you', x, 16, 8, C.muted);
-
-      if (greenArrow > 0) {
-        arrow(g, [[-70, -128], [40, -128], [90, -128]], { lw: 2.4, col: C.greenInk, head: 8, k: greenArrow });
-      }
-      tickBadge(g, 96, -100, done, 7);
+      captions(g, b, 30);
     },
   };
 
@@ -571,245 +1024,499 @@
 
   // 7. Never run out of ideas. Turn the valve, the well refills.
   SC['ideas'] = {
-    dur: 6.4,
+    dur: 7.0,
     width: 380,
-    label: 'A valve fed by a stack of notes turns, water flows, a basin fills, and an idea bulb lights up.',
+    label: 'Three activities sit on the left: reading a book, walking, and talking. An idea travels from them into a phone note. The note opens, is published as New article, and returns to the notes list.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const turn = T < 0 ? 0 : E.soft(seg(T, 0.8, 1.4)) * (1 - E.soft(seg(T, 1.6, 1.9)));
-      const flow = T < 0 ? 0 : seg(T, 1.4, 2.2) * fade;
-      const fill = T < 0 ? 0 : seg(T, 1.4, 2.8) * fade;
-      const bulb = T < 0 ? 0 : E.back(seg(T, 2.8, 3.3)) * fade;
+      const t = S.t;
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const caret = pulse(t, 1.0, 0.1, 0.5);
 
-      // note stack feeding the pipe
-      for (let i = 0; i < 4; i++) {
-        box(g, -172 + i * 3, -84 + i * 4, 54, 12, C.paper, 2);
-        ln(g, -164 + i * 3, -76 + i * 4, -128 + i * 3, -76 + i * 4, 1.4, C.faint);
-      }
-      text(g, 'notes', -145, -50, 8.5, C.muted);
+      const actK = [0.55, 0.9, 1.25].map((s) => (T < 0 ? 0 : E.back(seg(T, s, s + 0.42))));
+      const pulseK = T < 0 ? 0 : Math.sin(Math.PI * seg(T, 1.9, 2.3));
+      const sparkK = T < 0 ? 0 : seg(T, 2.12, 2.42);
+      const arrowK = T < 0 ? 0 : E.io(seg(T, 2.2, 2.7));
+      const chipK = T < 0 ? 0 : E.io(seg(T, 2.62, 3.0));
+      const writeK = T < 0 ? 0 : seg(T, 2.94, 3.36);
+      const pinK = T < 0 ? 0 : E.back(seg(T, 3.3, 3.58));
+      const closeK = T < 0 ? 0 : E.io(seg(T, 5.5, 5.85));
+      const openK = T < 0 ? 0 : E.io(seg(T, 3.6, 4.0)) * (1 - closeK);
+      const linesK = T < 0 ? 0 : seg(T, 3.95, 4.9);
+      const pressK = T < 0 ? 0 : E.in(seg(T, 4.92, 5.1)) * (1 - E.out(seg(T, 5.15, 5.3)));
+      const pubK = T < 0 ? 0 : E.back(seg(T, 5.12, 5.4));
+      const backK = closeK;
+      const actDim = 1 - 0.42 * seg(T, 3.95, 4.35) * (1 - seg(T, 6.05, 6.4));
+      const capA = T < 0 ? 1 : 1 - seg(T, 0.9, 1.15);
+      const capB = T < 0 ? 0 : seg(T, 6.05, 6.4);
 
-      // pipe
+      const PH = { x: -22, y: -152, w: 150, h: 180 };
+      const SX = -15, SY = -143, SW = 136, SH = 162;
+      const TOP_ROW_Y = SY + 57;
+
       g.save();
-      g.strokeStyle = C.steel;
-      g.lineWidth = 7;
-      g.lineCap = 'round';
+      g.globalAlpha *= fade;
+
+      // ---- activities, left of the app ----
+      const ROWS = [-122, -84, -46];
+      const AXX = -150;
+      const pulseAt = (k) => 1 + 0.09 * pulseK * k;
+      const enter = (i) => ({
+        a: Math.min(1, actK[i] * 1.6),
+        dx: -26 * (1 - actK[i]),
+        sc: 0.82 + 0.18 * actK[i],
+      });
+
+      // reading
+      {
+        const e = enter(0);
+        if (e.a > 0.01) {
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          g.translate(AXX + e.dx, ROWS[0]);
+          g.scale(e.sc * pulseAt(1), e.sc * pulseAt(1));
+          icBook(g, 24);
+          g.restore();
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          text(g, 'read', -123 + e.dx * 0.5, ROWS[0] + 3, 8.5, C.muted, 'left');
+          g.restore();
+        }
+      }
+      // walking, a small figure that keeps a stride
+      {
+        const e = enter(1);
+        if (e.a > 0.01) {
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          g.translate(AXX + e.dx, ROWS[1] + 24);
+          g.rotate((-4 * Math.PI) / 180);
+          g.scale(e.sc, e.sc);
+          walker(g, pulseAt(0.4), t);
+          g.restore();
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          text(g, 'walk', -123 + e.dx * 0.5, ROWS[1] + 3, 8.5, C.muted, 'left');
+          g.restore();
+        }
+      }
+      // talking
+      {
+        const e = enter(2);
+        if (e.a > 0.01) {
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          g.translate(AXX + e.dx, ROWS[2]);
+          g.scale(e.sc * pulseAt(1), e.sc * pulseAt(1));
+          icChat(g, 24);
+          g.restore();
+          g.save();
+          g.globalAlpha *= e.a * actDim;
+          text(g, 'talk', -123 + e.dx * 0.5, ROWS[2] + 3, 8.5, C.muted, 'left');
+          g.restore();
+        }
+      }
+
+      // a spark where the three meet
+      if (sparkK > 0 && sparkK < 1) {
+        sparks(g, -84, ROWS[1], sparkK, 15, 5, C.muted);
+      }
+
+      // ---- the phone ----
+      box(g, PH.x, PH.y, PH.w, PH.h, '#f4f4f2', 17, 2.3);
+      box(g, PH.x + 4, PH.y + 4, PH.w - 8, PH.h - 8, '#ffffff', 13, 1.1, C.faint);
+      box(g, 53, PH.y + 3, 16, 4.5, '#e6e6e3', 3, 0);
+
+      g.save();
       g.beginPath();
-      g.moveTo(-115, -66);
-      g.lineTo(-62, -66);
-      g.lineTo(-62, -96);
-      g.lineTo(44, -96);
-      g.stroke();
-      g.strokeStyle = C.paper;
-      g.lineWidth = 3;
-      g.stroke();
-      g.restore();
-      if (flow > 0) {
+      rr(g, SX, SY, SW, SH, 6);
+      g.clip();
+
+      text(g, '9:41', SX + 7, SY + 12, 6.5, C.muted, 'left');
+      g.fillStyle = C.soft;
+      g.fillRect(SX + SW - 20, SY + 7, 10, 5.5);
+      g.strokeStyle = C.soft;
+      g.lineWidth = 1;
+      g.strokeRect(SX + SW - 20, SY + 7, 10, 5.5);
+
+      // Clean handoff: the list clears before the note fades in, so the two never
+      // draw at the same time and their text does not overlap.
+      const listA = 1 - seg(openK, 0, 0.5);
+      const noteA = seg(openK, 0.5, 1);
+      if (listA > 0.01) {
         g.save();
-        g.strokeStyle = BLUE;
-        g.lineWidth = 2.2;
-        g.setLineDash([5, 6]);
-        g.lineDashOffset = -flow * 40;
-        g.beginPath();
-        g.moveTo(-111, -66);
-        g.lineTo(-62, -66);
-        g.lineTo(-62, -96);
-        g.lineTo(40, -96);
-        g.stroke();
+        g.globalAlpha *= listA;
+
+        text(g, 'Notes', SX + 8, SY + 32, 11.5, INK, 'left');
+        circle(g, SX + SW - 12, SY + 28, 6.5);
+        inkFill(g, BUTTER, 1.2);
+        ln(g, SX + SW - 15, SY + 28, SX + SW - 9, SY + 28, 1.4, INK);
+        ln(g, SX + SW - 12, SY + 25, SX + SW - 12, SY + 31, 1.4, INK);
+        g.fillStyle = C.line;
+        g.fillRect(SX + 6, SY + 39, SW - 12, 1);
+
+        const TOP = SY + 46;
+        const RH = 22;
+
+        // the top row, empty at first
+        const typed = 'idea'.slice(0, Math.round(writeK * 4));
+        if (writeK <= 0.01) {
+          dashed(g, SX + 5, TOP, SW - 10, RH, 4, C.faint);
+          if (caret > 0.4) {
+            g.fillStyle = C.soft;
+            g.fillRect(SX + 12, TOP + 6, 1.6, 10);
+          }
+          text(g, 'new note', SX + 24, TOP + 15, 8.5, C.faint, 'left');
+        } else if (backK <= 0.02) {
+          box(g, SX + 5, TOP, SW - 10, RH, CREAM, 4, 1.3, '#dfc58b');
+          g.save();
+          g.translate(SX + 15, TOP + RH / 2);
+          icSpark(g, 9);
+          g.restore();
+          text(g, typed, SX + 26, TOP + 15, 10, INK, 'left');
+          if (caret > 0.4 && writeK < 1) {
+            g.fillStyle = C.soft;
+            g.fillRect(SX + 27 + typed.length * 4.8, TOP + 5, 1.6, 11);
+          }
+          if (pinK > 0.02) {
+            g.save();
+            g.translate(SX + SW - 15, TOP + 9);
+            g.scale(pinK, pinK);
+            ln(g, 0, 0, 3.4, 5, 1.5, INK);
+            circle(g, 0, 0, 3.2);
+            inkFill(g, '#e05d5d', 1.3, INK);
+            g.restore();
+          }
+        }
+
+        // after publishing the row is the finished article
+        if (backK > 0.02) {
+          g.save();
+          g.globalAlpha *= backK;
+          box(g, SX + 5, TOP, SW - 10, RH, '#f1f8f3', 4, 1.3, '#a8cdb4');
+          g.save();
+          g.translate(SX + 15, TOP + RH / 2);
+          icGlobe(g, 10);
+          g.restore();
+          text(g, 'New article', SX + 27, TOP + 15, 9, INK, 'left');
+          g.restore();
+        }
+
         g.restore();
       }
 
-      // tank, valve, spout, basin
-      box(g, 45, -155, 80, 100, C.paper, 5);
-      text(g, 'ideas', 85, -142, 9, C.muted);
-      circle(g, 30, -88, 10);
-      inkFill(g, C.chip, 1.5);
-      g.save();
-      g.translate(30, -88);
-      g.rotate(turn * 1.6);
-      ln(g, -8, 0, 8, 0, 2);
-      ln(g, 0, -8, 0, 8, 2);
-      g.restore();
-      ln(g, 30, -88, 45, -88, 3);
-      ln(g, 100, -92, 100, -36, 4);
-      box(g, 70, -35, 72, 26, C.chip, 4);
-      if (fill > 0) {
+      // note view
+      if (noteA > 0.01) {
         g.save();
-        g.globalAlpha *= 0.7;
-        g.fillStyle = BLUE;
-        g.fillRect(73, -12 - 20 * fill, 66, 20 * fill);
-        g.restore();
-      }
+        g.globalAlpha *= noteA;
+        g.fillStyle = '#ffffff';
+        g.fillRect(SX, SY, SW, SH);
+        text(g, '<', SX + 8, SY + 30, 9.5, '#3b6fa0', 'left');
+        text(g, 'idea', SX + SW / 2, SY + 30, 9, INK);
+        g.fillStyle = C.line;
+        g.fillRect(SX + 6, SY + 37, SW - 12, 1);
 
-      // bulb above the tank
-      if (bulb > 0) {
-        g.save();
-        g.translate(85, -172);
-        g.scale(bulb, bulb);
-        circle(g, 0, 0, 9);
-        inkFill(g, C.butter, 1.5, C.umber);
-        ln(g, -4, 8, 4, 8, 1.8, C.umber);
-        ln(g, -3, 11, 3, 11, 1.6, C.umber);
-        for (let i = 0; i < 5; i++) {
-          const a = -Math.PI / 2 + (i - 2) * 0.55;
-          ln(g, Math.cos(a) * 12, Math.sin(a) * 12, Math.cos(a) * 18, Math.sin(a) * 18, 1.4, C.amber);
+        text(g, 'New article', SX + 8, SY + 56, 11, INK, 'left');
+        const n = Math.round(linesK * 6);
+        for (let i = 0; i < n; i++) {
+          const ly = SY + 69 + i * 9;
+          const w = (SW - 18) * (i === n - 1 ? 0.5 : 0.95 - ((i * 7) % 3) * 0.09);
+          g.fillStyle = C.soft;
+          g.fillRect(SX + 8, ly, w, 2.4);
+        }
+        const bw = SW - 26, bh = 20, bx = SX + 13, by = SY + SH - 32;
+        if (pubK > 0.5) {
+          box(g, bx, by, bw, bh, C.ink, 5, 0);
+          text(g, 'Published', SX + SW / 2, by + 13, 8.5, C.paper);
+          tick(g, SX + SW - 20, by + 10, 1, 0.75, C.green);
+        } else {
+          box(g, bx, by + pressK * 1.5, bw, bh, INK, 5, 0);
+          text(g, 'Publish', SX + SW / 2, by + 13 + pressK * 1.5, 8.5, C.paper);
         }
         g.restore();
       }
 
-      sparks(g, 85, -172, T < 0 ? 0 : seg(T, 2.8, 3.3) * fade, 14, 6);
+      g.restore(); // clip
+
+      // ---- the idea arrow into the app ----
+      g.save();
+      g.globalAlpha *= actDim;
+      if (arrowK > 0) {
+        arrow(g, [[-88, ROWS[1]], [-38, TOP_ROW_Y]], {
+          lw: 1.8,
+          col: C.muted,
+          head: 6,
+          k: arrowK,
+        });
+      }
+      if (chipK > 0 && chipK < 1) {
+        const cx = lerp(-86, -44, chipK);
+        const cy = lerp(ROWS[1], TOP_ROW_Y, chipK);
+        g.save();
+        g.globalAlpha *= Math.min(1, chipK * 4) * (1 - E.in(seg(chipK, 0.82, 1)));
+        g.translate(cx, cy);
+        g.rotate(-0.06);
+        box(g, -16, -9, 32, 18, CREAM, 4, 1.4, '#dfc58b');
+        text(g, 'idea', 0, 4, 8.5, INK);
+        g.restore();
+      }
+      g.restore();
+
+      g.restore(); // fade
+
+      // captions
+      g.save();
+      g.globalAlpha *= fade;
+      if (capA > 0.02) {
+        g.save();
+        g.globalAlpha *= capA;
+        text(g, 'waiting for an idea', -18, -170, 10.5, C.muted);
+        g.restore();
+      }
+      if (capB > 0.02) {
+        g.save();
+        g.globalAlpha *= capB;
+        text(g, 'output becomes input', -18, -170, 10.5, INK);
+        g.restore();
+      }
+      g.restore();
     },
   };
 
   // 8. SEDA. A runner hands price data to a desk, the chart updates.
   SC['seda'] = {
-    dur: 6.4,
+    dur: 7,
     width: 380,
-    label: 'A runner carries a price baton from a data tower to a trading desk, plugs it in, and the perps chart updates.',
+    label: 'A perps trading window for BAT-PERP opens with no price feed and an estimated wait of months. The SEDA feed goes live from Jupiter in seconds, the chart and price fill in, and a Pyth badge adds confidence.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const t = S.t;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const runK = E.soft(seg(T, 0.5, 1.7));
-      const handoff = T < 0 ? 0 : seg(T, 1.7, 2.1);
-      const plug = T < 0 ? 0 : seg(T, 2.1, 2.5) * fade;
-      const chart = T < 0 ? 0 : seg(T, 2.5, 3.3) * fade;
-      const up = T < 0 ? 0 : seg(T, 3.3, 3.9) * fade;
-      const done = T < 0 ? 0 : seg(T, 3.9, 4.2) * fade;
-      const cheer = T < 0 ? 0 : E.soft(seg(T, 3.6, 3.9)) * (1 - E.soft(seg(T, 4.4, 4.8)));
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const at = (a, b) => (T < 0 ? 0 : seg(T, a, b));
+      const pop = (a, b) => (T < 0 ? 0 : E.back(seg(T, a, b)));
+      const openK = at(0.2, 0.5);
+      const liveK = pop(1.05, 1.35);
+      const chartK = at(1.2, 2.3);
+      const priceK = at(1.3, 1.8);
+      const pythK = pop(4.3, 4.6);
 
-      let x = -95, gait = { ph: 0, amp: 0 };
-      let pose = breathe(P(HOME), t);
-      if (T < 0) {
-        pose = mix(pose, P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] }), pulse(t, 5.5, 2, 2.2));
+      const W = { x: -180, y: -186, w: 360, h: 212 };
+      const CH = { x: -168, y: -150, w: 208, h: 158 };
+      const RP = { x: 52, y: -150, w: 116, h: 158 };
+
+      g.save();
+      g.globalAlpha *= fade;
+      g.save();
+      g.globalAlpha *= Math.min(1, openK);
+      win(g, W.x, W.y, W.w, W.h, 'perps.exchange', C.paper);
+
+      // header
+      text(g, 'BAT-PERP', W.x + 14, W.y + 30, 10, INK, 'left');
+      text(g, 'perpetual', W.x + 78, W.y + 30, 6.6, C.muted, 'left');
+      const live = liveK > 0.5;
+      pill(g, 100, W.y + 26, 'SEDA', live ? '#fdf0cf' : C.chip, live ? C.umber : C.muted, 7);
+      pill(g, W.x + W.w - 46, W.y + 26, live ? 'live' : 'no feed', live ? '#dafbe1' : RED_SOFT, live ? GREEN : RED, 7.5);
+
+      // chart panel
+      box(g, CH.x, CH.y, CH.w, CH.h, '#fdfdfc', 4, 1.2, C.line);
+      g.save();
+      g.strokeStyle = C.line;
+      g.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        const gy = CH.y + 18 + i * 24;
+        ln(g, CH.x + 6, gy, CH.x + CH.w - 6, gy, 1, C.line);
+      }
+      g.restore();
+      if (chartK < 0.05) {
+        dashed(g, CH.x + 18, CH.y + 22, CH.w - 36, CH.h - 44, 4, C.faint);
+        text(g, 'waiting for price feed', CH.x + CH.w / 2, CH.y + CH.h / 2 + 2, 7.4, C.faint);
       } else {
-        const ws = T < 4.4 ? walkSeg(T, 0.5, 1.7, -95, 20) : walkSeg(T, 4.4, 5.6, 20, -95);
-        x = ws.x;
-        gait = T < 4.4 ? ws : { ...ws, ph: -ws.ph };
-        pose = mix(pose, P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }), cheer);
-      }
-      pose = legs(pose, gait.ph, gait.amp, { arms: false, stride: gait.stride });
-
-      // data tower
-      box(g, -172, -165, 46, 125, C.chip, 5);
-      text(g, 'SEDA', -149, -152, 8.5, C.muted);
-      for (let i = 0; i < 4; i++) {
-        ln(g, -164, -130 + i * 22, -134, -130 + i * 22, 2, C.faint);
-      }
-      for (let i = 0; i < 3; i++) {
-        arcArrow(g, -149, -156, 10 + i * 5, -2.4, -0.7, { lw: 1.6, col: C.amber });
-      }
-
-      // desk and monitor
-      box(g, 58, -78, 120, 7, C.wood, 2);
-      ln(g, 68, -71, 64, 0, 2.2);
-      ln(g, 168, -71, 172, 0, 2.2);
-      box(g, 78, -155, 90, 70, C.paper, 4);
-      text(g, 'SOL perps', 123, -143, 8.5, C.muted);
-      const candles = [-128, -118, -108, -98];
-      candles.forEach((cy, i) => {
-        const h = 6 + chart * (6 + i * 3);
-        ln(g, 92 + i * 16, cy - 12, 92 + i * 16, cy + 10, 1.2, C.faint);
-        g.fillStyle = i % 2 ? C.redInk : C.greenInk;
-        g.fillRect(89 + i * 16, cy - h / 2, 6, h);
-      });
-      if (up > 0) {
-        arrow(g, [[110, -92], [130, -100], [150, -128]], { lw: 2, col: C.greenInk, head: 7, k: up });
-      }
-
-      // operator at the desk
-      const opPose = P({ hF: [26, -92], hB: [-4, -52], head: [-6, -116] });
-      fig(g, opPose, 150, 0, { sx: -1, ink: TEAL, far: TEAL_FAR });
-      text(g, 'desk', 150, 16, 8, C.muted);
-
-      // runner with the baton
-      fig(g, pose, x, 0, {
-        held: (gg, J) => {
-          if (handoff < 1) {
-            const h = J.W(J.handF);
-            box(gg, h[0] - 7, h[1] - 3, 14, 6, C.butter, 2);
-            ln(gg, h[0] - 4, h[1], h[0] + 4, h[1], 1, C.umber);
+        const bars = 9;
+        for (let i = 0; i < bars; i++) {
+          const k = E.out3(seg(chartK, i / bars * 0.7, i / bars * 0.7 + 0.3));
+          if (k <= 0.01) {
+            continue;
           }
-        },
-      });
-      text(g, 'you', x, 16, 8, C.muted);
-
-      // baton lands on the desk
-      if (handoff >= 1) {
-        box(g, 54, -84, 14, 6, C.butter, 2);
+          const bx = CH.x + 16 + i * ((CH.w - 32) / bars);
+          const base = CH.y + CH.h - 30;
+          const hh = (14 + ((i * 13) % 26) + i * 3) * k;
+          const up = i % 3 !== 1;
+          g.fillStyle = up ? C.greenInk : C.redInk;
+          g.fillRect(bx, base - hh, 7, hh);
+          ln(g, bx + 3.5, base - hh - 5, bx + 3.5, base + 4, 1, up ? C.greenInk : C.redInk);
+          g.fillStyle = C.paper;
+          g.fillRect(bx + 1.5, base - hh + 2, 4, 2.4);
+        }
       }
-      tickBadge(g, 168, -150, done, 7);
-      bubble(g, x + 16, -124, 'live', done, { tail: -6, size: 8.5 });
-      sparks(g, 60, -84, T < 0 ? 0 : seg(T, 2.1, 2.5) * fade, 12, 5);
+
+      // right panel
+      const rows = [
+        ['price', priceK > 0.5 ? '$0.0421' : '--'],
+        ['24h', priceK > 0.5 ? '+12.4%' : '--'],
+        ['funding', priceK > 0.5 ? '0.011%' : '--'],
+        ['feed ETA', live ? 'live' : '3-4 months'],
+        ['source', live ? 'jupiter' : '--'],
+      ];
+      rows.forEach(([k, v], i) => {
+        const ry = RP.y + 18 + i * 26;
+        text(g, k, RP.x, ry, 6.2, C.muted, 'left');
+        text(g, v, RP.x + RP.w, ry, 8.2, i === 3 ? (live ? GREEN : '#c58a8a') : i === 4 ? (live ? GREEN : C.muted) : INK, 'right');
+        ln(g, RP.x, ry + 7, RP.x + RP.w, ry + 7, 1, C.line);
+      });
+      if (pythK > 0.02) {
+        g.save();
+        g.globalAlpha *= Math.min(1, pythK);
+        g.translate(CH.x + CH.w - 30, CH.y + 12);
+        g.scale(pythK, pythK);
+        box(g, -22, -8, 44, 16, '#eef2f6', 4, 1.1, '#b9c6d2');
+        text(g, 'Pyth', -4, 3.5, 6.6, INK);
+        g.restore();
+      }
+
+      g.restore();
+      g.restore();
     },
   };
 
   // 9. Arcium. Drop a question in, get an encrypted answer, the inputs stay sealed.
   SC['arcium'] = {
-    dur: 6.4,
+    dur: 6,
     width: 380,
-    label: 'A question slides into a vault slot, the vault returns an encrypted answer card to a doctor, and the input stays locked.',
+    label: 'A centered chest x-ray fades into a purple padlock that snaps shut, showing that the scan is sealed before the model sees it.',
     draw(g, S) {
       const T = S.on ? S.u * this.dur : -1;
-      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.5, this.dur);
-      const insert = T < 0 ? 0 : seg(T, 1.0, 1.6);
-      const glow = T < 0 ? 0 : seg(T, 1.6, 2.4) * fade;
-      const out = T < 0 ? 0 : seg(T, 2.4, 3.0) * fade;
-      const done = T < 0 ? 0 : seg(T, 3.4, 3.7) * fade;
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const swapK = T < 0 ? 0 : E.io(seg(T, 1.0, 1.8));
+      const snapK = T < 0 ? 0 : E.back(seg(T, 1.5, 1.9));
 
-      // vault with a round door
-      box(g, -20, -168, 105, 118, C.chip, 6);
-      circle(g, 32, -110, 30);
-      inkFill(g, C.steel, 2);
-      circle(g, 32, -110, 21);
-      inkFill(g, glow > 0.5 ? '#e8f6ee' : C.paper, 1.4, glow > 0.5 ? C.greenInk : C.ink);
-      box(g, 22, -118, 20, 16, C.paper, 2);
-      g.strokeStyle = C.ink;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.arc(32, -120, 6, Math.PI, 0);
-      g.stroke();
-      circle(g, 32, -110, 2);
-      inkFill(g, INK, 0.8);
-      text(g, 'encrypted', 32, -66, 7.5, C.muted);
+      g.save();
+      g.globalAlpha *= fade;
+      // the frame is 380x230 with the origin at the ground line, so the true
+      // centre of the canvas is world y = -77
+      g.translate(0, -77);
 
-      // input slot on the left face and output slot on the right face
-      box(g, -22, -102, 12, 8, C.paper, 2);
-      text(g, 'in', -16, -86, 7.5, C.muted);
-      box(g, 85, -82, 12, 8, C.paper, 2);
-      text(g, 'out', 91, -66, 7.5, C.muted);
-
-      // doctor
-      const docPose = P({ hF: [30, -92], hB: [-4, -52], head: [8, -116] });
-      fig(g, docPose, 148, 0, { sx: -1, ink: TEAL, far: TEAL_FAR });
-      text(g, 'doctor', 148, 16, 8, C.muted);
-
-      // answer card slides out to the doctor
-      if (out > 0) {
-        const cx = 96 + 30 * E.out3(out);
-        box(g, cx - 12, -80, 24, 16, C.paper, 2);
-        text(g, 'answer', cx, -69, 7, C.greenInk);
-      }
-
-      // the question card slides into the vault slot
-      if (insert < 1) {
-        const k = E.soft(insert);
-        const cx = -120 + 100 * k;
+      if (swapK < 0.99) {
         g.save();
-        g.globalAlpha *= 1 - seg(insert, 0.8, 1);
-        box(g, cx - 9, -104, 18, 12, C.butterSoft, 2);
-        text(g, '?', cx, -95, 9, C.umber);
+        g.globalAlpha *= 1 - swapK;
+        scan(g, -110, -75, 220, 150);
+        g.restore();
+      }
+      if (swapK > 0.01) {
+        g.save();
+        g.globalAlpha *= swapK;
+        lock(g, 0, 0, 4.2, snapK < 0.6, PURPLE);
         g.restore();
       }
 
-      // the question sits in the slot after it enters
-      if (insert >= 0.92) {
-        box(g, -19, -101, 7, 6, C.butterSoft, 1.5);
+      g.restore();
+    },
+  };
+
+  SC['mercenaries'] = {
+    dur: 6.5,
+    width: 380,
+    label: 'A person paces forward, turns, paces to the other side, then stops and thinks between a Mercenaries sign and a Missionaries sign, with a crowd on both sides.',
+    draw(g, S) {
+      const T = S.on ? S.u * this.dur : -1;
+      const t = S.t;
+      const fade = T < 0 ? 1 : 1 - seg(T, this.dur - 0.3, this.dur);
+      const at = (a, b) => (T < 0 ? 0 : seg(T, a, b));
+
+      const raiseK = at(3.0, 3.5);
+      const chinK = at(3.5, 4.0);
+      const tiltK = at(4.0, 4.5);
+      const blinkK = T < 0 ? 0 : Math.sin(Math.PI * seg(T, 4.5, 4.75));
+      const relaxK = at(5.4, 6.2);
+
+      // pace forward, turn, pace to the other side, then stop
+      let ws = { x: -40, ph: 0, amp: 0 };
+      let facing = 1;
+      if (T > 0.3 && T < 1.3) {
+        ws = walkSeg(T, 0.3, 1.3, -40, 40);
+      } else if (T >= 1.3 && T < 1.6) {
+        ws = { x: 40, ph: 0, amp: 0 };
+        facing = T < 1.45 ? 1 : -1;
+      } else if (T >= 1.6 && T < 2.6) {
+        ws = walkSeg(T, 1.6, 2.6, 40, -80);
+        facing = -1;
+      } else if (T >= 2.6) {
+        ws = { x: -80, ph: 0, amp: 0 };
+        facing = -1;
+      }
+      const px = ws.x;
+
+      let pose = breathe(P({ hF: [10, -56], hB: [-5, -54] }), t, 1);
+      pose = mix(pose, P({ hF: [8, -80], ef: 0.9 }), raiseK);
+      pose = mix(pose, P({ hF: [5, -104], ef: 0.85 }), chinK);
+      pose = mix(pose, P({ head: [3, -113], chest: [1, -89], hF: [4, -105] }), tiltK);
+      pose = mix(pose, P({ hF: [10, -56], head: [0, -116], chest: [0, -90], ef: 1 }), relaxK);
+
+      g.save();
+      g.globalAlpha *= fade;
+
+      // crowd, on both sides, behind everything
+      const crowdA = Math.min(1, at(0.1, 0.5));
+      crowdPerson(g, -168, -30, 0.95, 0.4 * crowdA);
+      crowdPerson(g, -140, -38, 1.05, 0.45 * crowdA);
+      crowdPerson(g, -112, -26, 0.9, 0.35 * crowdA);
+      crowdPerson(g, 92, -34, 1.0, 0.45 * crowdA);
+      crowdPerson(g, 120, -26, 0.9, 0.35 * crowdA);
+      crowdPerson(g, 150, -38, 1.05, 0.45 * crowdA);
+      crowdPerson(g, 176, -30, 0.95, 0.4 * crowdA);
+
+      // signpost with one arm each way
+      ln(g, 0, 0, 0, -180, 5.4, INK);
+      circle(g, 0, -180, 3);
+      inkFill(g, INK, 0.9);
+      sign(g, 8, -178, 124, 26, 'Mercenaries', 1);
+      sign(g, -132, -148, 124, 26, 'Missionaries', -1);
+
+      // the person
+      pose = legs(pose, ws.ph, ws.amp, { arms: true });
+      const J = fig(g, pose, px, 0, { s: 0.8, sx: facing, ink: INK, far: C.far });
+
+      // the face, drawn on the head
+      const hx = J.w.head[0], hy = J.w.head[1];
+      g.save();
+      g.strokeStyle = INK;
+      g.fillStyle = INK;
+      g.lineCap = 'round';
+      const eyeShift = Math.sin(seg(T, 4.2, 5.5) * Math.PI * 2) * 1.4;
+      const f = facing;
+      if (blinkK > 0.5) {
+        ln(g, hx + f * -1.5, hy - 0.5, hx + f * 0.5, hy - 0.5, 1.2, INK);
+        ln(g, hx + f * 2.5, hy - 0.5, hx + f * 4.5, hy - 0.5, 1.2, INK);
+      } else {
+        circle(g, hx + f * (-0.5 + eyeShift * 0.4), hy - 0.8, 1.1);
+        g.fill();
+        circle(g, hx + f * (3.5 + eyeShift * 0.4), hy - 0.8, 1.1);
+        g.fill();
+      }
+      const browT = tiltK * (1 - relaxK);
+      ln(g, hx + f * -2.2, hy - 3.6 - browT * 0.6, hx + f * 0.2, hy - 4.2 + browT * 0.4, 1.1, INK);
+      ln(g, hx + f * 2.8, hy - 4.2 + browT * 0.4, hx + f * 5.2, hy - 3.6 - browT * 0.6, 1.1, INK);
+      ln(g, hx + f * 1.2, hy + 4.2, hx + f * 4.0, hy + 4.2 - browT * 0.4, 1.1, INK);
+      g.restore();
+
+      // question mark
+      g.save();
+      g.globalAlpha *= Math.min(1, at(3.8, 4.2));
+      const wob = Math.sin(t * 2.2) * 0.8;
+      text(g, '?', px + wob, -112, 16, INK);
+      ln(g, px + 12, -116, px + 17, -119, 1.6, INK);
+      ln(g, px + 12, -110, px + 18, -110, 1.6, INK);
+      g.restore();
+
+      // small motion strokes by the rising hand
+      const moveK = Math.sin(Math.PI * Math.min(1, raiseK));
+      if (moveK > 0.05) {
+        g.save();
+        g.globalAlpha *= moveK;
+        ln(g, px + 22, -70, px + 27, -66, 1.3, C.faint);
+        ln(g, px + 19, -64, px + 24, -60, 1.3, C.faint);
+        g.restore();
       }
 
-      tickBadge(g, 148, -140, done, 7);
-      bubble(g, 126, -108, 'sealed', glow, { tail: 0, size: 8.5 });
-      sparks(g, 32, -110, T < 0 ? 0 : seg(T, 1.6, 2.2) * fade, 16, 6);
+      g.restore();
     },
   };
 })();

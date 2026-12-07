@@ -17,6 +17,7 @@ export type BlogPost = {
   description: string;
   tags: string[];
   type: BlogType;
+  canonical?: string;
   preview: string;
   previewAnim?: string;
 };
@@ -53,13 +54,13 @@ export function buildBlogMetadata(post: BlogPost): Metadata {
     title: post.title,
     description: post.description,
     alternates: {
-      canonical: post.href,
+      canonical: post.canonical ?? post.href,
     },
     openGraph: {
       title: post.title,
       description: post.description,
       type: "article",
-      url: `https://0xdezman.cv${post.href}`,
+      url: post.canonical ?? `https://0xdezman.cv${post.href}`,
       siteName: "Abdulganiy Adeleke",
       images: [image],
     },

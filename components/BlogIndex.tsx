@@ -36,7 +36,7 @@ function PostLink({
 
 export function BlogRow({ post }: { post: BlogPost }) {
   const date = new Date(post.date);
-  const title = `${post.type}: ${post.shortTitle}`;
+  const title = post.shortTitle;
 
   return (
     <li className="py-3">
