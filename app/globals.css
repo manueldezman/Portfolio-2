@@ -682,3 +682,95 @@ body::after {
 #pf-community:checked ~ .portfolio-panel[data-section="community"] {
   display: block;
 }
+
+/* Shared article rhythm. Page-level utility margins must not create a second spacing system. */
+.article-flow {
+  --article-space-1: 0.25rem;
+  --article-space-2: 0.5rem;
+  --article-space-3: 0.75rem;
+  --article-space-4: 1rem;
+  --article-space-6: 1.5rem;
+  --article-space-8: 2rem;
+  --article-space-12: 3rem;
+}
+
+.article-flow > * + * {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow > * + h2 {
+  margin-top: var(--article-space-12);
+}
+
+.article-flow > * + h3 {
+  margin-top: var(--article-space-8);
+}
+
+.article-flow > * + :where(img, figure, pre, table, blockquote, .rounded-xl) {
+  margin-top: var(--article-space-6);
+}
+
+.article-flow h1 {
+  margin-top: 0;
+  margin-bottom: var(--article-space-4);
+}
+
+.article-flow h2 {
+  margin-bottom: var(--article-space-3);
+}
+
+.article-flow h3 {
+  margin-bottom: var(--article-space-2);
+}
+
+.article-flow h2 + *,
+.article-flow h3 + * {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow h2 + h3,
+.article-flow h3 + h2 {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow p {
+  margin-block: 0;
+}
+
+.article-flow p + p {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow li + li {
+  margin-top: var(--article-space-2);
+}
+
+.article-flow li > p {
+  margin-top: 0;
+}
+
+.article-flow li > p + p {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow img {
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.article-flow p:has(img:only-child) img {
+  margin-block: 0;
+}
+
+.article-flow p:has(img:only-child) {
+  margin-block: var(--article-space-6);
+}
+
+.article-flow :where(ul, ol) {
+  margin-block: 0;
+}
+
+.article-flow > * + :where(ul, ol) {
+  margin-top: var(--article-space-4);
+}

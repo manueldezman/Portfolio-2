@@ -110,7 +110,7 @@ export default function MezoDocumentationAgentReadyPost() {
           <MobileTableOfContents className="mt-6 lg:hidden" items={toc} />
         </header>
 
-        <div className="mx-auto w-full min-w-0 max-w-3xl text-left [text-justify:inter-word] lg:col-start-2 lg:row-start-2 lg:text-justify">
+        <div className="article-flow mx-auto w-full min-w-0 max-w-3xl text-left [text-justify:inter-word] lg:col-start-2 lg:row-start-2 lg:text-justify">
           <BeforeAfterSlider
             afterAlt="AFDocs scorecard for Mezo documentation dated November 12, 2026, showing an overall score of 100 out of 100, an A+."
             afterSrc="/blog/how-i-made-mezo-documentation-agent-ready/after.png"
