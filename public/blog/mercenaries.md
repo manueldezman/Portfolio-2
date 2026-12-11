@@ -29,7 +29,7 @@ These are the type of people who will still use the product when there are no in
 CT accounts who fall into this category (those I'm aware of from observation):
 
 - [SerrDavee](https://x.com/SerrDavee) and [basit_](https://x.com/basit_) with megaETH
-- also [SerrDavee](https://x.com/SerrDavee) with Plasma.
+- [SerrDavee](https://x.com/SerrDavee) with Plasma.
 - [GeminiWiston](https://x.com/GeminiWiston) with jumper.
 
 We all are genuine users of at least one product or another. I have seen these people talk about these projects just cos they enjoy it.
