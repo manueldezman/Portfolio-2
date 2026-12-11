@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { BlogRow } from "@/components/BlogIndex";
 import { Heading } from "@/components/Heading";
 import { SubscribeForm } from "@/components/SubscribeForm";
@@ -19,9 +19,7 @@ export default function BlogPage() {
 
   return (
     <main className="editorial-shell max-w-3xl pb-16">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/">
-        ← back
-      </Link>
+      <BackLink href="/" />
 
       <header className="mt-10">
         <Heading level={1}>Blog</Heading>

@@ -55,7 +55,7 @@ But airdrop farmers aren't necessarily bad people. Farming activities exist beca
 
 This is caused by 2 reasons imo:
 
-- The first is that a lot of projects in the past rewarded these farming behaviors, like discord messages to grind roles, which adds zero value to the project in the real sense.
+1. The first is that a lot of projects in the past rewarded these farming behaviors, like discord messages to grind roles, which adds zero value to the project in the real sense.
 
 When projects created incentives that rewarded farming, those behaviors spread culturally ("I made $10k grinding discords!"). Then projects copied each other, optimizing for vanity metrics.
 
@@ -71,9 +71,11 @@ I personally believe any project having 5 to 10 grindable roles is optimizing to
 
 As [leonabboud](https://x.com/leonabboud) once said:
 
-"Your ideal community members have high standards, they do not have time to grind."
+> Your ideal community members have high standards, they do not have time to grind.
 
-- The second reason, as [blendino](https://x.com/blendino) put it, "mismanaging expectations is bad".
+2. The second reason, as [blendino](https://x.com/blendino) put it.
+
+> mismanaging expectations is bad
 
 ![blendino quote](/blog/mercenaries/blendino.jpeg)
 

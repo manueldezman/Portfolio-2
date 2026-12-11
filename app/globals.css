@@ -774,3 +774,64 @@ body::after {
 .article-flow > * + :where(ul, ol) {
   margin-top: var(--article-space-4);
 }
+
+.article-flow .article-list {
+  padding-left: 0;
+  list-style-position: inside;
+  list-style-type: decimal;
+}
+
+.article-flow .article-list > li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.article-flow .article-list > li > p {
+  display: inline;
+}
+
+.article-flow blockquote {
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding: var(--article-space-4) var(--article-space-6);
+  color: var(--text);
+  font-style: normal;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.article-flow blockquote p {
+  margin-block: 0;
+  color: var(--text);
+}
+
+.article-flow blockquote p + p {
+  margin-top: var(--article-space-4);
+}
+
+.article-flow blockquote cite {
+  display: block;
+  margin-top: var(--article-space-3);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+.article-flow .article-quote {
+  border-left-color: var(--teal);
+  border-left-width: 4px;
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+  font-size: 1.125rem;
+}
+
+.article-flow .article-quote p {
+  color: var(--text);
+}
+
+.article-flow .article-quote p::before {
+  content: "“";
+}
+
+.article-flow .article-quote p::after {
+  content: "”";
+}

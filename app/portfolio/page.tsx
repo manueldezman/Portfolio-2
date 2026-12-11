@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { ApiDocumentationItem } from "@/components/ApiDocumentationItem";
 import { ArticleNoteItem } from "@/components/ArticleNote";
 import { DeveloperCommunity } from "@/components/DeveloperCommunity";
@@ -139,9 +140,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PortfolioPage() {
   return (
     <main className="editorial-shell max-w-3xl pb-16">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/">
-        ← back
-      </Link>
+      <BackLink href="/" />
 
       <header className="mt-10">
         <Heading level={1}>Portfolio</Heading>

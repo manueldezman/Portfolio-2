@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BackLink } from "@/components/BackLink";
 import { blogPosts, isInternalPost, type BlogPost } from "@/content/blog";
 
 const internalPosts: BlogPost[] = blogPosts.filter(isInternalPost);
@@ -11,14 +12,7 @@ function normalizePath(path: string): string {
 }
 
 export function ArticleBackLink() {
-  return (
-    <Link
-      className="link-ring inline-flex items-center font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--text)]"
-      href="/blog/"
-    >
-      Back to blog
-    </Link>
-  );
+  return <BackLink href="/blog/" />;
 }
 
 export function ArticlePagination() {

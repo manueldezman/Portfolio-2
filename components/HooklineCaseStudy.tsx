@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { BackLink } from "@/components/BackLink";
 import { Heading } from "@/components/Heading";
 import { ImageViewer, type ImageViewerItem } from "@/components/ImageViewer";
 import { MediaSlideshow } from "@/components/MediaSlideshow";
@@ -143,9 +143,7 @@ export function HooklineCaseStudy() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-5 pb-20 pt-10">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/portfolio">
-        ← back
-      </Link>
+      <BackLink href="/portfolio" />
 
       <div className="mt-6 border-b-2 border-[var(--rule)] pb-6">
         <p className="font-mono text-sm font-black uppercase tracking-[0.16em] text-[var(--accent)]">

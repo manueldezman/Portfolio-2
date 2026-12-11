@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { BackLink } from "@/components/BackLink";
 import { DemoVideo } from "@/components/DemoVideo";
 import { Heading } from "@/components/Heading";
 import { RichText } from "@/components/RichText";
@@ -8,9 +8,7 @@ import type { PortfolioCaseStudy } from "@/content/portfolio";
 export function PortfolioCaseStudyLayout({ caseStudy }: { caseStudy: PortfolioCaseStudy }) {
   return (
     <main className="editorial-shell py-16">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/">
-        ← back
-      </Link>
+      <BackLink href="/" />
 
       <header className="border-b-[3px] border-[var(--rule)] pb-12">
         <Heading className="mt-5 max-w-4xl" level={1}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { Heading } from "@/components/Heading";
 import { ResumePdfActions } from "@/components/ResumePdfActions";
 import { socials } from "@/content/socials";
@@ -18,9 +18,7 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <main className="editorial-shell max-w-5xl pb-16">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/">
-        ← back
-      </Link>
+      <BackLink href="/" />
 
       <header className="mt-10">
         <Heading level={1}>Resume</Heading>

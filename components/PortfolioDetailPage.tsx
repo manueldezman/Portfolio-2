@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { BackLink } from "@/components/BackLink";
 import { CopyCommand } from "@/components/CopyCommand";
 import { Heading } from "@/components/Heading";
 import { RichText } from "@/components/RichText";
@@ -85,9 +85,7 @@ function Figure({ image }: { image: DetailImage }) {
 export function PortfolioDetailPage({ detail }: { detail: PortfolioDetail }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-5 pb-20 pt-10">
-      <Link className="link-ring font-mono text-xs text-[var(--muted)]" href="/portfolio">
-        ← back
-      </Link>
+      <BackLink href="/portfolio" />
 
       <div className="mt-6 border-b-2 border-[var(--rule)] pb-6">
         <p className="font-mono text-sm font-black uppercase tracking-[0.16em] text-[var(--accent)]">
