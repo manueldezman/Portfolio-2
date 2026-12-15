@@ -85,7 +85,7 @@ export default function EfficientOutcomesPost() {
           <iframe
             className="mx-auto my-6 w-full border-0"
             loading="lazy"
-            src="/blog/efficient-outcomes/harbor.html"
+            src="/blog/efficient-outcomes/harbor.html?embed=1"
             style={{ aspectRatio: "865.81 / 455.06" }}
             title="Harbor chart: tokens and cost per trial by model"
           />

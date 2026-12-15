@@ -47,7 +47,7 @@ Difficulty came from how well all the models did on each task, averaged across r
 
 This study found that the most capable models are 2 to 3 times more expensive across all task levels. The less capable models performed nearly as well on easy tasks. The quality difference only starts to show in medium to hard tasks.
 
-<iframe src="/blog/efficient-outcomes/harbor.html" title="Harbor chart: tokens and cost per trial by model" loading="lazy" style="width:100%;aspect-ratio:865.81/455.06;border:0"></iframe>
+<iframe src="/blog/efficient-outcomes/harbor.html?embed=1" title="Harbor chart: tokens and cost per trial by model" loading="lazy" style="width:100%;aspect-ratio:865.81/455.06;border:0"></iframe>
 
 **Harbor chart**
 > Success rate of frontier vs. weaker models by task difficulty. Adapted from [Harbor](https://arxiv.org/abs/2609.04298).
