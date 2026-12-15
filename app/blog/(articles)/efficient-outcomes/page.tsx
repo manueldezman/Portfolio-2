@@ -65,6 +65,16 @@ export default function EfficientOutcomesPost() {
           <Heading className="mt-10 scroll-mt-32 text-left" id="the-next-constraint" level={2}>The next constraint</Heading>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"For the moving assembly line, the initial design still required too much manual effort to move the car frame and complete the assembly work. Ford's engineers then introduced mechanical movement to replace manual movements. They also raised the assembly line height to improve working conditions."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"These changes further reduced the assembly time to 1 hour 33 minutes."}</p>
+          <img
+            alt="Workers assembling cars on Ford's moving assembly line"
+            className="mx-auto my-6 w-full"
+            loading="lazy"
+            src="/blog/efficient-outcomes/ford-assembly-line.webp"
+          />
+          <p className="mt-3 font-semibold text-[var(--text)]">{"Ford's moving assembly line"}</p>
+          <blockquote className="article-quote">
+            <p className="mt-3 text-base leading-8 text-[var(--muted)]">Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images.</p>
+          </blockquote>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"In the coding agents' case, the new constraint is cost. In a "}<a className={articleLinkClass} href="https://gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges" rel="noreferrer" target="_blank">{"June 2026 press release"}</a>{", Gartner predicted AI coding costs will surpass the average developer's salary by 2028."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Rising token use and a shift to usage-based pricing drive that prediction. The predicted outcome is unfavorable. That prospect has driven research into token use and token price."}</p>
 
@@ -89,7 +99,10 @@ export default function EfficientOutcomesPost() {
             style={{ aspectRatio: "865.81 / 455.06" }}
             title="Harbor chart: tokens and cost per trial by model"
           />
-          <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Data source: "}<a className={articleLinkClass} href="https://arxiv.org/abs/2609.04298" rel="noreferrer" target="_blank">{"Harbor chart"}</a></p>
+          <p className="mt-3 font-semibold text-[var(--text)]">Harbor chart</p>
+          <blockquote className="article-quote">
+            <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Success rate of frontier vs. weaker models by task difficulty. Adapted from "}<a className={articleLinkClass} href="https://arxiv.org/abs/2609.04298" rel="noreferrer" target="_blank">{"Harbor"}</a>.</p>
+          </blockquote>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"This means we can reserve the most capable models for medium to difficult tasks, while the less capable ones handle the easy ones."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"But a router must know the difficulty before it chooses a model. The prompt doesn't reveal the difficulty, and switching models mid-task breaks the cache."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"These limitations are what "}<a className={articleLinkClass} href="https://devin.ai/fusion" rel="noreferrer" target="_blank">{"Cognition's Fusion"}</a>{" is designed to solve."}</p>
@@ -104,6 +117,10 @@ export default function EfficientOutcomesPost() {
             loading="lazy"
             src="/blog/efficient-outcomes/delegation-flow.svg"
           />
+          <p className="mt-3 font-semibold text-[var(--text)]">Fusion flow animation</p>
+          <blockquote className="article-quote">
+            <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Information flow between the user, lead and sidekick in Devin Fusion. Adapted from "}<a className={articleLinkClass} href="https://devin.ai/fusion" rel="noreferrer" target="_blank">{"Cognition's Fusion"}</a>.</p>
+          </blockquote>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"This design solves the major model routing limitation."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"The lead handles planning and review. So it chooses which tasks to delegate, and no difficulty guess is needed."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"The two models don't pass the entire conversation between them. They only exchange briefs, results and feedback, and have separate contexts. That means they maintain different caches."}</p>

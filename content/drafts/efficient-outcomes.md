@@ -14,7 +14,7 @@ For the moving assembly line, the initial design still required too much manual 
 
 These changes further reduced the assembly time to 1 hour 33 minutes.
 
-![Workers assembling cars on Ford's moving assembly line](/blog/efficient-outcomes/ford-assembly-line.jpg)
+![Workers assembling cars on Ford's moving assembly line](/blog/efficient-outcomes/ford-assembly-line.webp)
 
 **Ford's moving assembly line**
 > Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images.
@@ -25,7 +25,7 @@ Rising token use and a shift to usage-based pricing drive that prediction. The p
 
 ## Points of intervention
 
-Two approaches have been tried to cut the cost: less token use or cheaper tokens.
+Two approaches have been tried to cut the cost: less token use through context engineering, or cheaper tokens through caching and model routing.
 
 ### Context engineering
 

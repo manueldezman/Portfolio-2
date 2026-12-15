@@ -2,6 +2,8 @@
   <title id="title">Lead and sidekick message flow, with the user at the left</title>
   <desc id="desc">You give the task to the lead. The lead sends the task to the sidekick, and the sidekick explores the code and returns file snippets. The lead writes a plan and sends the implementation work to the sidekick. The sidekick returns code and tests for review. The lead requests edits, the sidekick fixes the bugs, and the final code returns to the lead. The lead checks the final code and gives it back to you.</desc>
 
+  <rect width="1140" height="820" fill="#FFFFFF"/>
+
   <defs>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line x1="0" y1="0" x2="0" y2="7" stroke="#C4C4C4" stroke-width="1.15"/>
