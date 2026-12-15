@@ -51,7 +51,7 @@ export default function EfficientOutcomesPost() {
             alt="A man pushes a cube. He shaves it into a sphere, then pushes the sphere out of frame."
             className="mx-auto mt-6 w-full max-w-[380px]"
             height={230}
-            src="/blog/previews/efficient-outcomes.webp"
+            src="/blog/previews/efficient-outcomes.webp?v=2"
             width={380}
           />
           <MobileTableOfContents className="mt-6 lg:hidden" items={toc} />
@@ -65,14 +65,12 @@ export default function EfficientOutcomesPost() {
           <Heading className="mt-10 scroll-mt-32 text-left" id="the-next-constraint" level={2}>The next constraint</Heading>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"For the moving assembly line, the initial design still required too much manual effort to move the car frame and complete the assembly work. Ford's engineers then introduced mechanical movement to replace manual movements. They also raised the assembly line height to improve working conditions."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"These changes further reduced the assembly time to 1 hour 33 minutes."}</p>
-          <div className="mx-auto max-w-md">
-            <img
-              alt="Workers assembling cars on Ford's moving assembly line"
-              className="w-full"
-              loading="lazy"
-              src="/blog/efficient-outcomes/ford-assembly-line.webp"
-            />
-          </div>
+          <img
+            alt="Workers assembling cars on Ford's moving assembly line"
+            className="mx-auto my-6 w-full"
+            loading="lazy"
+            src="/blog/efficient-outcomes/ford-assembly-line-wide.webp"
+          />
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm italic leading-6 text-[var(--muted)]">{"Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"In the coding agents' case, the new constraint is cost. In a "}<a className={articleLinkClass} href="https://gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges" rel="noreferrer" target="_blank">{"June 2026 press release"}</a>{", Gartner predicted AI coding costs will surpass the average developer's salary by 2028."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Rising token use and a shift to usage-based pricing drive that prediction. The predicted outcome is unfavorable. That prospect has driven research into token use and token price."}</p>
