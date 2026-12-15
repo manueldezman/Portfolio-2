@@ -73,7 +73,7 @@ export default function EfficientOutcomesPost() {
             loading="lazy"
             src="/blog/efficient-outcomes/ford-assembly-line-wide.webp"
           />
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm italic leading-6 text-[var(--muted)]">{"Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images."}</p>
+          <p className="article-caption">{"Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"In the coding agents' case, the new constraint is cost. In a "}<a className={articleLinkClass} href="https://gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges" rel="noreferrer" target="_blank">{"June 2026 press release"}</a>{", Gartner predicted AI coding costs will surpass the average developer's salary by 2028."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"Rising token use and a shift to usage-based pricing drive that prediction. The predicted outcome is unfavorable. That prospect has driven research into token use and token price."}</p>
 
@@ -98,7 +98,7 @@ export default function EfficientOutcomesPost() {
             style={{ aspectRatio: "865.81 / 455.06" }}
             title="Harbor chart: tokens and cost per trial by model"
           />
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm italic leading-6 text-[var(--muted)]">{"Harbor chart. Success rate of frontier vs. weaker models by task difficulty. Adapted from "}<a className={articleLinkClass} href="https://arxiv.org/abs/2609.04298" rel="noreferrer" target="_blank">{"Harbor"}</a>.</p>
+          <p className="article-caption">{"Harbor chart. Success rate of frontier vs. weaker models by task difficulty. Adapted from "}<a className={articleLinkClass} href="https://arxiv.org/abs/2609.04298" rel="noreferrer" target="_blank">{"Harbor"}</a>.</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"This means we can reserve the most capable models for medium to difficult tasks, while the less capable ones handle the easy ones."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"But a router must know the difficulty before it chooses a model. The prompt doesn't reveal the difficulty, and switching models mid-task breaks the cache."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"These limitations are what "}<a className={articleLinkClass} href="https://devin.ai/fusion" rel="noreferrer" target="_blank">{"Cognition's Fusion"}</a>{" is designed to solve."}</p>
@@ -113,7 +113,7 @@ export default function EfficientOutcomesPost() {
             loading="lazy"
             src="/blog/efficient-outcomes/delegation-flow.svg"
           />
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm italic leading-6 text-[var(--muted)]">{"Fusion flow animation. Information flow between the user, lead and sidekick in Devin Fusion. Adapted from "}<a className={articleLinkClass} href="https://devin.ai/fusion" rel="noreferrer" target="_blank">{"Cognition's Fusion"}</a>.</p>
+          <p className="article-caption">{"Fusion flow animation. Information flow between the user, lead and sidekick in Devin Fusion. Adapted from "}<a className={articleLinkClass} href="https://devin.ai/fusion" rel="noreferrer" target="_blank">{"Cognition's Fusion"}</a>.</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"This design solves the major model routing limitation."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"The lead handles planning and review. So it chooses which tasks to delegate, and no difficulty guess is needed."}</p>
           <p className="mt-3 text-base leading-8 text-[var(--muted)]">{"The two models don't pass the entire conversation between them. They only exchange briefs, results and feedback, and have separate contexts. That means they maintain different caches."}</p>
