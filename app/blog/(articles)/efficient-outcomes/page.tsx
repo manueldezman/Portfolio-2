@@ -47,13 +47,15 @@ export default function EfficientOutcomesPost() {
             <p className="font-mono text-xs text-[var(--muted)]">by <Link className="link-ring underline underline-offset-4" href="/">Abdulganiy Adeleke</Link>, published on {publishedOn}</p>
             <PageActions className="ml-auto" />
           </div>
-          <img
-            alt="A man pushes a cube. He shaves it into a sphere, then pushes the sphere out of frame."
-            className="mx-auto mt-6 w-full"
-            height={460}
-            src="/blog/previews/efficient-outcomes.webp?v=3"
-            width={760}
-          />
+          <div className="mt-6 flex h-[230px] w-full items-center justify-center bg-white">
+            <img
+              alt="A man pushes a cube. He shaves it into a sphere, then pushes the sphere out of frame."
+              className="h-full w-auto"
+              height={460}
+              src="/blog/previews/efficient-outcomes.webp?v=3"
+              width={760}
+            />
+          </div>
           <MobileTableOfContents className="mt-6 lg:hidden" items={toc} />
         </header>
 
