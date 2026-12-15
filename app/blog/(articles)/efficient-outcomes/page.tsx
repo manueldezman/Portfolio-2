@@ -49,10 +49,10 @@ export default function EfficientOutcomesPost() {
           </div>
           <img
             alt="A man pushes a cube. He shaves it into a sphere, then pushes the sphere out of frame."
-            className="mx-auto mt-6 w-full max-w-[380px]"
-            height={230}
-            src="/blog/previews/efficient-outcomes.webp?v=2"
-            width={380}
+            className="mx-auto mt-6 w-full"
+            height={460}
+            src="/blog/previews/efficient-outcomes.webp?v=3"
+            width={760}
           />
           <MobileTableOfContents className="mt-6 lg:hidden" items={toc} />
         </header>
