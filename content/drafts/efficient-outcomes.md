@@ -16,8 +16,7 @@ These changes further reduced the assembly time to 1 hour 33 minutes.
 
 ![Workers assembling cars on Ford's moving assembly line](/blog/efficient-outcomes/ford-assembly-line.webp)
 
-**Ford's moving assembly line**
-> Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images.
+*Workers assembling cars on the moving assembly line. Credit: Fotosearch/Getty Images.*
 
 In the coding agents' case, the new constraint is cost. In a [June 2026 press release](https://gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges), Gartner predicted AI coding costs will surpass the average developer's salary by 2028.
 
@@ -25,7 +24,7 @@ Rising token use and a shift to usage-based pricing drive that prediction. The p
 
 ## Points of intervention
 
-Two approaches have been tried to cut the cost: less token use through context engineering, or cheaper tokens through caching and model routing.
+Two approaches have been tried to cut the cost: fewer tokens through context engineering, or cheaper tokens through caching and model routing.
 
 ### Context engineering
 
@@ -49,8 +48,7 @@ This study found that the most capable models are 2 to 3 times more expensive ac
 
 <iframe src="/blog/efficient-outcomes/harbor.html?embed=1" title="Harbor chart: tokens and cost per trial by model" loading="lazy" style="width:100%;aspect-ratio:865.81/455.06;border:0"></iframe>
 
-**Harbor chart**
-> Success rate of frontier vs. weaker models by task difficulty. Adapted from [Harbor](https://arxiv.org/abs/2609.04298).
+*Harbor chart. Success rate of frontier vs. weaker models by task difficulty. Adapted from [Harbor](https://arxiv.org/abs/2609.04298).*
 
 This means we can reserve the most capable models for medium to difficult tasks, while the less capable ones handle the easy ones.
 
@@ -68,8 +66,7 @@ The three interact like this.
 
 ![The flow between you, the lead, and the sidekick. Each labeled packet travels one arrow, then the receiving box lights: task, explore, snippets, plan, build, review, edits, bugs, final, code.](/blog/efficient-outcomes/delegation-flow.svg)
 
-**Fusion flow animation**
-> Information flow between the user, lead and sidekick in Devin Fusion. Adapted from [Cognition's Fusion](https://devin.ai/fusion).
+*Fusion flow animation. Information flow between the user, lead and sidekick in Devin Fusion. Adapted from [Cognition's Fusion](https://devin.ai/fusion).*
 
 This design solves the major model routing limitation.
 
