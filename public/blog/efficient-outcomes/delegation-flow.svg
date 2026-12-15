@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 820" width="1140" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Lead and sidekick message flow, with the user at the left</title>
+  <desc id="desc">You give the task to the lead. The lead sends the task to the sidekick, and the sidekick explores the code and returns file snippets. The lead writes a plan and sends the implementation work to the sidekick. The sidekick returns code and tests for review. The lead requests edits, the sidekick fixes the bugs, and the final code returns to the lead. The lead checks the final code and gives it back to you.</desc>
+
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C4C4C4" stroke-width="1.15"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .box { stroke: #1A1A1A; stroke-width: 2; }
+    .label { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 21px; fill: #1A1A1A; text-anchor: middle; dominant-baseline: middle; }
+    .actor { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 3px; fill: #1A1A1A; text-anchor: middle; }
+    .flow { fill: none; stroke: #1A1A1A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .head { fill: #1A1A1A; }
+    .panel { fill: #F5F5F5; stroke: #CFCFCF; stroke-width: 1; }
+    .hatch { fill: url(#hatch); }
+    .packet { fill: #FFFFFF; stroke: #1A1A1A; stroke-width: 1.5; }
+    .packet-text { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; font-size: 14px; fill: #1A1A1A; text-anchor: middle; dominant-baseline: middle; }
+    .ink { fill: none; stroke: #1A1A1A; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #1A1A1A; stroke-width: 0.9; opacity: 0.55; stroke-linecap: round; }
+
+    .pkt { opacity: 0; }
+    @keyframes fadeP {
+      0% { opacity: 0; }
+      0.5% { opacity: 1; }
+      6.3% { opacity: 1; }
+      6.9% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+@keyframes move1 {
+  0% { transform: translate(200px, 136px); }
+  6.600% { transform: translate(282px, 136px); }
+  7% { transform: translate(282px, 136px); }
+  100% { transform: translate(282px, 136px); }
+}
+@keyframes move2 {
+  0% { transform: translate(435px, 164px); }
+  0.306% { transform: translate(435px, 180px); }
+  0.738% { transform: translate(451px, 196px); }
+  6.600% { transform: translate(758px, 196px); }
+  7% { transform: translate(758px, 196px); }
+  100% { transform: translate(758px, 196px); }
+}
+@keyframes move3 {
+  0% { transform: translate(920px, 224px); }
+  0.227% { transform: translate(920px, 236px); }
+  0.656% { transform: translate(904px, 252px); }
+  6.600% { transform: translate(590px, 252px); }
+  7% { transform: translate(590px, 252px); }
+  100% { transform: translate(590px, 252px); }
+}
+@keyframes move4 {
+  0% { transform: translate(435px, 280px); }
+  6.600% { transform: translate(435px, 326px); }
+  7% { transform: translate(435px, 326px); }
+  100% { transform: translate(435px, 326px); }
+}
+@keyframes move5 {
+  0% { transform: translate(576px, 368px); }
+  6.600% { transform: translate(758px, 368px); }
+  7% { transform: translate(758px, 368px); }
+  100% { transform: translate(758px, 368px); }
+}
+@keyframes move6 {
+  0% { transform: translate(770px, 484px); }
+  6.600% { transform: translate(590px, 484px); }
+  7% { transform: translate(590px, 484px); }
+  100% { transform: translate(590px, 484px); }
+}
+@keyframes move7 {
+  0% { transform: translate(435px, 512px); }
+  6.600% { transform: translate(435px, 558px); }
+  7% { transform: translate(435px, 558px); }
+  100% { transform: translate(435px, 558px); }
+}
+@keyframes move8 {
+  0% { transform: translate(576px, 600px); }
+  6.600% { transform: translate(758px, 600px); }
+  7% { transform: translate(758px, 600px); }
+  100% { transform: translate(758px, 600px); }
+}
+@keyframes move9 {
+  0% { transform: translate(920px, 628px); }
+  1.163% { transform: translate(920px, 700px); }
+  1.528% { transform: translate(904px, 716px); }
+  6.600% { transform: translate(590px, 716px); }
+  7% { transform: translate(590px, 716px); }
+  100% { transform: translate(590px, 716px); }
+}
+@keyframes move10 {
+  0% { transform: translate(294px, 716px); }
+  1.621% { transform: translate(150px, 716px); }
+  2.019% { transform: translate(125px, 691px); }
+  6.600% { transform: translate(125px, 284px); }
+  7% { transform: translate(125px, 284px); }
+  100% { transform: translate(125px, 284px); }
+}
+    .arr { opacity: 0; animation: arrive 15s linear infinite; }
+    @keyframes arrive {
+      0% { opacity: 0; }
+      2% { opacity: 0.18; }
+      5% { opacity: 0.18; }
+      7% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .hw { opacity: 0; animation: doneWash 15s linear infinite; }
+    @keyframes doneWash {
+      0%, 96.5% { opacity: 0; }
+      97.2% { opacity: 0.55; }
+      99% { opacity: 0.55; }
+      100% { opacity: 0; }
+    }
+    .hm { opacity: 0; animation: doneMark 15s linear infinite; }
+    @keyframes doneMark {
+      0%, 96.5% { opacity: 0; }
+      97.2% { opacity: 1; }
+      99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Lead panel -->
+  <rect class="panel" x="270" y="68" width="330" height="702" rx="4"/>
+  <rect class="hatch" x="270" y="68" width="330" height="702" rx="4"/>
+  <text class="actor" x="435" y="44">Lead</text>
+
+  <!-- Sidekick panel -->
+  <rect class="panel" x="745" y="68" width="350" height="702" rx="4"/>
+  <rect class="hatch" x="745" y="68" width="350" height="702" rx="4"/>
+  <text class="actor" x="920" y="44">Sidekick</text>
+
+  <!-- You -->
+  <text class="actor" x="140" y="36">You</text>
+
+  <!-- Delivery mark behind and around the user -->
+  <rect class="hw" x="16" y="20" width="248" height="248" rx="12" fill="#DEF5E7"/>
+
+  <!-- User portrait, etched line art, head and shoulders, facing the reader -->
+  <g id="user-portrait" transform="translate(40 52)" fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shoulders -->
+    <path d="M 86 142 C 58 150 38 172 28 212" stroke-width="2.2"/>
+    <path d="M 114 142 C 142 150 162 172 172 212" stroke-width="2.2"/>
+    <!-- neck -->
+    <path d="M 88 120 C 88 130 87 137 86 143" stroke-width="2"/>
+    <path d="M 112 120 C 112 130 113 137 114 143" stroke-width="2"/>
+    <!-- face, a slight turn to the right -->
+    <path d="M 100 26 C 82 26 67 39 65 56 C 64 67 65 79 68 89 C 72 105 81 116 92 122 C 96 124 98 125 100 125 C 109 125 117 119 121 110 C 127 98 129 84 128 66 C 127 42 117 26 100 26 Z" stroke-width="2.2"/>
+    <!-- ears -->
+    <path d="M 65 68 C 60 68 59 76 62 81 C 64 84 67 83 67 80" stroke-width="1.8"/>
+    <path d="M 128 68 C 133 68 134 76 131 81 C 129 84 126 83 126 80" stroke-width="1.8"/>
+    <!-- hair -->
+    <path d="M 65 58 C 61 34 78 14 101 15 C 122 16 137 32 130 58 C 126 49 121 43 114 40 C 106 36 96 36 88 40 C 79 44 70 50 65 58 Z" stroke-width="2.1"/>
+    <path d="M 102 16 C 94 20 88 26 84 34" stroke-width="1.5"/>
+    <path d="M 71 52 C 77 39 87 32 98 28" stroke-width="0.9" opacity="0.6"/>
+    <path d="M 79 48 C 85 37 93 31 102 30" stroke-width="0.9" opacity="0.6"/>
+    <path d="M 89 44 C 94 36 99 32 106 31" stroke-width="0.9" opacity="0.6"/>
+    <path d="M 113 36 C 109 28 103 23 97 21" stroke-width="0.9" opacity="0.6"/>
+    <path d="M 121 44 C 117 34 110 27 101 24" stroke-width="0.9" opacity="0.5"/>
+    <!-- brows, far then near -->
+    <path d="M 76 63 C 80 60 85 60 88 62" stroke-width="1.8"/>
+    <path d="M 108 62 C 111 60 117 60 121 63" stroke-width="1.8"/>
+    <!-- far eye, smaller -->
+    <path d="M 78 74 C 81 72 85 72 87 74" stroke-width="1.4"/>
+    <path d="M 78 74 C 81 76 85 76 87 74" stroke-width="0.8"/>
+    <circle cx="82.5" cy="73.7" r="1.5" fill="#1A1A1A" stroke="none"/>
+    <!-- near eye -->
+    <path d="M 109 74 C 112 71 117 71 120 74" stroke-width="1.7"/>
+    <path d="M 109 74 C 112 76 117 76 120 74" stroke-width="0.9"/>
+    <circle cx="114.5" cy="73.6" r="1.8" fill="#1A1A1A" stroke="none"/>
+    <circle cx="115.1" cy="73" r="0.55" fill="#FAF7F0" stroke="none"/>
+    <path d="M 107 68 C 112 65 118 65 122 68" stroke-width="0.8" opacity="0.4"/>
+    <!-- nose, shifted toward the near side -->
+    <path d="M 100 76 C 100 84 99 90 97 93" stroke-width="1.4"/>
+    <path d="M 97 93 C 100 96 105 96 108 93" stroke-width="1.5"/>
+    <path d="M 95 94 C 97 96 99 96 100 94" stroke-width="0.9"/>
+    <path d="M 104 94 C 106 96 108 96 109 94" stroke-width="0.9"/>
+    <path d="M 102 95 C 103 96 104 96 105 95" stroke-width="0.8" opacity="0.45"/>
+    <!-- mouth, slight smile, shifted -->
+    <path d="M 92 108 C 96 105 99 105 102 106 C 105 105 109 105 113 107" stroke-width="1.5"/>
+    <path d="M 93 109 C 98 114 108 114 112 108" stroke-width="1.4"/>
+    <path d="M 96 111 C 100 113 105 113 109 111" stroke-width="0.8" opacity="0.45"/>
+    <!-- chin -->
+    <path d="M 96 119 C 100 121 105 121 109 119" stroke-width="1"/>
+    <!-- far cheek line, sells the turn -->
+    <path d="M 70 84 C 73 96 78 106 85 114" stroke-width="0.9" opacity="0.4"/>
+    <!-- hatching -->
+    <path d="M 68 90 L 74 96" stroke-width="0.8" opacity="0.3"/>
+    <path d="M 69 95 L 76 101" stroke-width="0.8" opacity="0.3"/>
+    <path d="M 71 100 L 78 106" stroke-width="0.8" opacity="0.25"/>
+    <path d="M 124 84 L 118 90" stroke-width="0.8" opacity="0.3"/>
+    <path d="M 123 89 L 117 95" stroke-width="0.8" opacity="0.25"/>
+    <!-- collar -->
+    <path d="M 86 143 C 94 152 108 152 114 143" stroke-width="1.9"/>
+    <path d="M 94 148 L 87 206" stroke-width="1.5"/>
+    <path d="M 107 148 L 114 206" stroke-width="1.5"/>
+  </g>
+
+  <!-- Lead boxes -->
+  <rect class="box" x="294" y="108" width="282" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="435" y="136">User task</text>
+
+  <rect class="box" x="294" y="224" width="282" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="435" y="252">File snippets</text>
+
+  <rect class="box" x="294" y="340" width="282" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="435" y="368">Plan</text>
+
+  <rect class="box" x="294" y="456" width="282" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="435" y="484">Review code</text>
+
+  <rect class="box" x="294" y="572" width="282" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="435" y="600">Request edits</text>
+
+  <rect class="box" x="294" y="688" width="282" height="56" rx="2" fill="#DEF5E7" stroke="#1E7A46"/>
+  <text class="label" x="435" y="716">Final code</text>
+
+  <!-- Sidekick boxes -->
+  <rect class="box" x="770" y="168" width="300" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="920" y="196">Code exploration</text>
+
+  <rect class="box" x="770" y="352" width="300" height="156" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="920" y="400">Write code</text>
+  <text class="label" x="920" y="430">Write tests</text>
+  <text class="label" x="920" y="460">Fix lint</text>
+
+  <rect class="box" x="770" y="572" width="300" height="56" rx="2" fill="#FFFFFF"/>
+  <text class="label" x="920" y="600">Fix bugs</text>
+
+  <!-- Arrival light, one overlay per box, no border change -->
+  <rect x="294" y="108" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 1s"/>
+  <rect x="770" y="168" width="300" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 2.5s"/>
+  <rect x="294" y="224" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 4s"/>
+  <rect x="294" y="340" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 5.5s"/>
+  <rect x="770" y="352" width="300" height="156" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 7s"/>
+  <rect x="294" y="456" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 8.5s"/>
+  <rect x="294" y="572" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 10s"/>
+  <rect x="770" y="572" width="300" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 11.5s"/>
+  <rect x="294" y="688" width="282" height="56" rx="2" fill="#4B4BF5" class="arr" style="animation-delay: 13s"/>
+
+  <!-- Delivery square and check at the user -->
+  <g class="hm">
+    <rect x="16" y="20" width="248" height="248" rx="12" fill="none" stroke="#1E7A46" stroke-width="3"/>
+    <path d="M 44 62 L 56 74 L 82 46" fill="none" stroke="#1E7A46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Arrows -->
+  <path class="flow" id="a1" d="M 200 136 H 282"/>
+  <path class="head" d="M 294 136 L 280 129 L 280 143 Z"/>
+
+  <path class="flow" id="a2" d="M 435 164 V 180 Q 435 196 451 196 H 758"/>
+  <path class="head" d="M 770 196 L 756 189 L 756 203 Z"/>
+
+  <path class="flow" id="a3" d="M 920 224 V 236 Q 920 252 904 252 H 590"/>
+  <path class="head" d="M 576 252 L 590 245 L 590 259 Z"/>
+
+  <path class="flow" id="a4" d="M 435 280 V 326"/>
+  <path class="head" d="M 435 340 L 428 326 L 442 326 Z"/>
+
+  <path class="flow" id="a5" d="M 576 368 H 758"/>
+  <path class="head" d="M 770 368 L 756 361 L 756 375 Z"/>
+
+  <path class="flow" id="a6" d="M 770 484 H 590"/>
+  <path class="head" d="M 576 484 L 590 477 L 590 491 Z"/>
+
+  <path class="flow" id="a7" d="M 435 512 V 558"/>
+  <path class="head" d="M 435 572 L 428 558 L 442 558 Z"/>
+
+  <path class="flow" id="a8" d="M 576 600 H 758"/>
+  <path class="head" d="M 770 600 L 756 593 L 756 607 Z"/>
+
+  <path class="flow" id="a9" d="M 920 628 V 700 Q 920 716 904 716 H 590"/>
+  <path class="head" d="M 576 716 L 590 709 L 590 723 Z"/>
+
+  <path class="flow" id="a10" d="M 294 716 H 150 Q 125 716 125 691 V 284"/>
+  <path class="head" d="M 125 270 L 118 284 L 132 284 Z"/>
+
+  <!-- Packets -->
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move1 15s linear infinite; animation-delay: 0s, 0s">
+    <rect class="packet" x="-25" y="-11" width="50" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">task</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move2 15s linear infinite; animation-delay: 1.5s, 1.5s">
+    <rect class="packet" x="-36" y="-11" width="72" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">explore</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move3 15s linear infinite; animation-delay: 3s, 3s">
+    <rect class="packet" x="-42" y="-11" width="84" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">snippets</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move4 15s linear infinite; animation-delay: 4.5s, 4.5s">
+    <rect class="packet" x="-25" y="-11" width="50" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">plan</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move5 15s linear infinite; animation-delay: 6s, 6s">
+    <rect class="packet" x="-30" y="-11" width="60" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">build</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move6 15s linear infinite; animation-delay: 7.5s, 7.5s">
+    <rect class="packet" x="-35" y="-11" width="70" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">review</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move7 15s linear infinite; animation-delay: 9s, 9s">
+    <rect class="packet" x="-30" y="-11" width="60" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">edits</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move8 15s linear infinite; animation-delay: 10.5s, 10.5s">
+    <rect class="packet" x="-25" y="-11" width="50" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">bugs</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move9 15s linear infinite; animation-delay: 12s, 12s">
+    <rect class="packet" x="-30" y="-11" width="60" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">final</text>
+    
+    
+  </g>
+
+  <g class="pkt" style="animation: fadeP 15s linear infinite, move10 15s linear infinite; animation-delay: 13.5s, 13.5s">
+    <rect class="packet" x="-25" y="-11" width="50" height="22" rx="11"/>
+    <text class="packet-text" y="0.5">code</text>
+    
+    
+  </g>
+</svg>

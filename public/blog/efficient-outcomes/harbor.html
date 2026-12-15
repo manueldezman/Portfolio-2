@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor chart, animated</title>
+<style>
+  :root {
+    --paper: #ffffff;
+    --plot: #f7f7f7;
+    --ink: #2a2a2a;
+    --grid: #dcdcdc;
+    --frontier: #9ed0b5;
+    --frontier-stroke: #74b393;
+    --frontier-line: #1a8b60;
+    --other: #f6c8b1;
+    --other-stroke: #dfa082;
+    --other-line: #e25822;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f0e8;
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main {
+    width: min(940px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 40px 0 64px;
+  }
+  h1 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; }
+  p.lede { margin: 8px 0 20px; color: #6f675c; max-width: 660px; }
+  .chart-card {
+    background: var(--paper);
+    border: 1px solid #e7dfd1;
+    padding: 10px;
+    box-shadow: 0 16px 40px rgba(43, 38, 32, 0.08);
+  }
+  svg { display: block; width: 100%; height: auto; cursor: pointer; }
+  button {
+    margin-top: 16px;
+    padding: 8px 14px;
+    border: 1px solid #cfc4b2;
+    border-radius: 6px;
+    background: #fffdf8;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover { background: #fff7e8; }
+  html.embed body { background: transparent; }
+  html.embed body main { width: 100%; padding: 0; }
+  html.embed body h1, html.embed body .lede, html.embed body button { display: none; }
+  html.embed body .card { border: 0; box-shadow: none; padding: 0; background: transparent; }
+</style>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<main>
+  <h1>Harbor chart</h1>
+  <p class="lede">Tokens per trial as bars and cost per trial as lines, across ten task difficulty buckets. The axes and legend match the source chart. Click the chart or the button to replay.</p>
+  <div class="chart-card">
+    <svg id="chart" viewBox="0 0 865.81 455.06" role="img" aria-label="Average tokens per trial as bars and dollar cost per trial as lines across ten empirical task difficulty buckets from 0.0 to 1.0. Frontier models are green and other models are peach. The bars grow from the baseline and the lines reveal from left to right."></svg>
+  </div>
+  <button id="replay" type="button">Replay</button>
+</main>
+<script>
+(function () {
+  const svg = document.getElementById("chart");
+  const NS = "http://www.w3.org/2000/svg";
+
+  const X0 = 96.8, X1 = 766.4, Y_TOP = 10.8, Y_BASE = 387.79202;
+  const TOP_D = 67.26875, FLIP = 455.06077;
+  const GRID_STEP = 63.29168;
+  const X_TICKS = [96.8, 163.76, 230.72, 297.68, 364.64, 431.6, 498.56, 565.52, 632.48, 699.44, 766.4];
+  const COST_TICKS = [387.79202, 332.60213, 277.41224, 222.22234, 167.03244, 111.84257, 56.65268];
+
+  const BAR_X = [
+    [109.8572, 129.9452], [177.152, 197.24], [244.112, 264.2], [311.072, 331.16],
+    [378.032, 398.12], [444.992, 465.08], [511.952, 532.04], [578.912, 599],
+    [645.872, 665.96], [712.832, 732.92]
+  ];
+  const BAR_W = 20.088;
+  const FRONTIER_TOP = [79.518138, 102.52363, 141.29549, 156.07752, 167.79285, 187.40288, 245.35128, 366.6362, 317.14418, 314.59803];
+  const OTHER_TOP = [96.062458, 134.7367, 191.68572, 224.05515, 243.04395, 261.0472, 311.82008, 426.30876, 368.99296, 357.74217];
+
+  const LINE_X = [129.9452, 197.24, 264.2, 331.16, 398.12, 465.08, 532.04, 599, 665.96, 732.92];
+  const FRONTIER_Y = [100.8412, 143.9026, 199.41089, 222.3696, 246.97954, 265.22978, 332.10438, 427.0426, 403.98536, 394.32859];
+  const OTHER_Y = [82.67972, 98.30347, 120.71796, 131.61199, 143.30532, 145.97238, 173.36617, 217.65033, 196.84526, 187.6634];
+
+  const BAR_STAGGER = 0.17;
+  const BAR_DUR = 0.56;
+  const LINE_START = 2.35;
+  const LINE_DUR = 3.2;
+  const TOTAL = 7.8;
+  let started = 0;
+  let raf = 0;
+
+  function el(name, attrs, parent) {
+    const node = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      node.setAttribute(key, String(value));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  // Static frame and axes.
+  el("rect", { x: 0, y: 0, width: 865.81, height: 455.06, fill: "var(--paper)" }, svg);
+  el("rect", { x: X0, y: Y_TOP, width: X1 - X0, height: Y_BASE - Y_TOP, fill: "var(--plot)" }, svg);
+
+  const grid = el("g", { stroke: "var(--grid)", "stroke-width": 0.8, "stroke-dasharray": "0.8 1.32", "stroke-opacity": 0.85 }, svg);
+  for (let i = 0; i < 6; i++) {
+    const y = Y_BASE - i * GRID_STEP;
+    el("line", { x1: X0, y1: y, x2: X1, y2: y }, grid);
+  }
+
+  function label(text, x, y, size, anchor, extra) {
+    const attrs = Object.assign({
+      x, y, "font-size": size, "font-family": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif",
+      "text-anchor": anchor || "middle", fill: "var(--ink)"
+    }, extra || {});
+    const node = el("text", attrs, svg);
+    node.textContent = text;
+    return node;
+  }
+
+  // X axis ticks and labels.
+  for (let i = 0; i <= 10; i++) {
+    const x = X_TICKS[i];
+    el("line", { x1: x, y1: Y_BASE, x2: x, y2: Y_BASE + 3.5, stroke: "var(--ink)", "stroke-width": 0.8 }, svg);
+    label((i / 10).toFixed(1), x, Y_BASE + 24.2, 24, "middle");
+  }
+  label("Empirical task difficulty = (1 \u2212 mean pass rate)", (X0 + X1) / 2, 438.65, 26, "middle");
+
+  // Left axis ticks and labels.
+  for (let i = 0; i <= 5; i++) {
+    const y = Y_BASE - i * GRID_STEP;
+    el("line", { x1: X0, y1: y, x2: X0 - 3.5, y2: y, stroke: "var(--ink)", "stroke-width": 0.8 }, svg);
+    if (i > 0) {
+      label((i * 0.2).toFixed(1) + "M", X0 - 14.8, y + 8.2, 24, "end");
+    }
+  }
+
+  // Right axis ticks and labels.
+  for (let i = 0; i < COST_TICKS.length; i++) {
+    const y = COST_TICKS[i];
+    el("line", { x1: X1, y1: y, x2: X1 + 3.5, y2: y, stroke: "var(--ink)", "stroke-width": 0.8 }, svg);
+    label("$" + (i * 0.10).toFixed(2), X1 + 13.8, y + 8.2, 24, "start");
+  }
+
+  // Axis titles.
+  label("Avg tokens per trial", 23, (Y_TOP + Y_BASE) / 2, 27, "middle", { transform: "rotate(-90 23 " + ((Y_TOP + Y_BASE) / 2) + ")" });
+  label("Cost per trial", 842, (Y_TOP + Y_BASE) / 2, 27, "middle", { transform: "rotate(90 842 " + ((Y_TOP + Y_BASE) / 2) + ")" });
+
+  // Plot border and baseline.
+  el("line", { x1: X0, y1: Y_BASE, x2: X1, y2: Y_BASE, stroke: "var(--ink)", "stroke-width": 0.8 }, svg);
+
+  // Legend.
+  el("rect", { x: 112, y: 20, width: 377, height: 68, rx: 4, fill: "var(--paper)", stroke: "#d8d8d8", "stroke-width": 0.8 }, svg);
+  // Legend bar swatches.
+  el("rect", { x: 115.5, y: 30.2, width: 30.8, height: 19.6, fill: "var(--frontier)", stroke: "var(--frontier-stroke)", "stroke-width": 1.5 }, svg);
+  el("rect", { x: 115.5, y: 57.8, width: 30.8, height: 19.6, fill: "var(--other)", stroke: "var(--other-stroke)", "stroke-width": 1.5 }, svg);
+  // Legend line samples.
+  el("line", { x1: 316.8, y1: 38.2, x2: 347.6, y2: 38.2, stroke: "var(--frontier-line)", "stroke-width": 2.5 }, svg);
+  el("circle", { cx: 338.2, cy: 38.2, r: 6, fill: "var(--paper)", stroke: "var(--frontier-line)", "stroke-width": 2.2 }, svg);
+  el("line", { x1: 316.8, y1: 65.8, x2: 347.6, y2: 65.8, stroke: "var(--other-line)", "stroke-width": 2.5 }, svg);
+  el("rect", { x: 326.2, y: 59.8, width: 12, height: 12, fill: "var(--paper)", stroke: "var(--other-line)", "stroke-width": 2.2 }, svg);
+  label("Frontier (tokens)", 155.1, 46.88, 22, "start");
+  label("Other (tokens)", 155.1, 74.46, 22, "start");
+  label("Frontier $/trial", 356.4, 46.88, 22, "start");
+  label("Other $/trial", 356.4, 74.46, 22, "start");
+
+  // Clip for the line reveal.
+  const defs = el("defs", {}, svg);
+  const clip = el("clipPath", { id: "line-reveal" }, defs);
+  const reveal = el("rect", { x: X0, y: Y_TOP, width: 0, height: Y_BASE - Y_TOP }, clip);
+
+  // Bars.
+  const barNodes = [];
+  for (let i = 0; i < 10; i++) {
+    const fh = FRONTIER_TOP[i] - TOP_D;
+    const oh = OTHER_TOP[i] - TOP_D;
+    const f = el("rect", { x: BAR_X[i][0], y: Y_BASE, width: BAR_W, height: 0, fill: "var(--frontier)", stroke: "var(--frontier-stroke)", "stroke-width": 1.5, "stroke-opacity": 0 }, svg);
+    const o = el("rect", { x: BAR_X[i][1], y: Y_BASE, width: BAR_W, height: 0, fill: "var(--other)", stroke: "var(--other-stroke)", "stroke-width": 1.5, "stroke-opacity": 0 }, svg);
+    barNodes.push({ f, o, fh, oh });
+  }
+
+  // Lines and markers, clipped for the left-to-right reveal.
+  const lineGroup = el("g", { "clip-path": "url(#line-reveal)" }, svg);
+  function linePath(ys) {
+    return LINE_X.map((x, i) => (i ? "L" : "M") + x + " " + (FLIP - ys[i])).join(" ");
+  }
+  el("path", { d: linePath(FRONTIER_Y), fill: "none", stroke: "var(--frontier-line)", "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, lineGroup);
+  el("path", { d: linePath(OTHER_Y), fill: "none", stroke: "var(--other-line)", "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, lineGroup);
+  for (let i = 0; i < 10; i++) {
+    el("circle", { cx: LINE_X[i], cy: FLIP - FRONTIER_Y[i], r: 6, fill: "var(--paper)", stroke: "var(--frontier-line)", "stroke-width": 2.2 }, lineGroup);
+    el("rect", { x: LINE_X[i] - 6, y: FLIP - OTHER_Y[i] - 6, width: 12, height: 12, fill: "var(--paper)", stroke: "var(--other-line)", "stroke-width": 2.2 }, lineGroup);
+  }
+
+  function draw(t) {
+    const time = t % TOTAL;
+    for (let i = 0; i < 10; i++) {
+      const b = barNodes[i];
+      const p = easeOutCubic(clamp((time - i * BAR_STAGGER) / BAR_DUR, 0, 1));
+      const fNow = b.fh * p;
+      const oNow = b.oh * p;
+      b.f.setAttribute("y", Y_BASE - fNow);
+      b.f.setAttribute("height", fNow);
+      b.f.setAttribute("stroke-opacity", p > 0 ? 1 : 0);
+      b.o.setAttribute("y", Y_BASE - oNow);
+      b.o.setAttribute("height", oNow);
+      b.o.setAttribute("stroke-opacity", p > 0 ? 1 : 0);
+    }
+    const q = easeInOutCubic(clamp((time - LINE_START) / LINE_DUR, 0, 1));
+    reveal.setAttribute("width", (X1 - X0) * q);
+  }
+
+  let startTime = 0;
+  function loop(now) {
+    if (!startTime) startTime = now;
+    draw((now - startTime) / 1000);
+    raf = requestAnimationFrame(loop);
+  }
+
+  function replay() {
+    cancelAnimationFrame(raf);
+    startTime = 0;
+    raf = requestAnimationFrame(loop);
+  }
+
+  svg.addEventListener("click", replay);
+  document.getElementById("replay").addEventListener("click", replay);
+  replay();
+
+  // Expose a frame function for review screenshots.
+  window.HARBOR_CHART = {
+    drawAt: (seconds) => {
+      cancelAnimationFrame(raf);
+      draw(seconds);
+    },
+    duration: TOTAL,
+  };
+})();
+</script>
+</body>
+</html>

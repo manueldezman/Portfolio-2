@@ -1,5 +1,21 @@
 [
   {
+    "title": "Efficient outcomes",
+    "shortTitle": "efficient outcomes",
+    "href": "/blog/efficient-outcomes/",
+    "date": "2026-12-15",
+    "description": "Why cost is the next constraint for coding agents, and how delegation between a lead and a sidekick routes work without guessing task difficulty.",
+    "tags": [
+      "ai agents",
+      "cost",
+      "delegation",
+      "context"
+    ],
+    "type": "Essay",
+    "preview": "/blog/previews/efficient-outcomes.png",
+    "previewAnim": "/blog/previews/efficient-outcomes.webp"
+  },
+  {
     "title": "Case Study: How I Made Mezo's Documentation Agent-Ready",
     "shortTitle": "making Mezo's documentation agent-ready",
     "href": "/blog/how-i-made-mezo-documentation-agent-ready/",
